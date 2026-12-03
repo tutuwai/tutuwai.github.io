@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <title>RoboSynChallenge · Bimanual manipulation on real hardware</title>
+    <meta
+      name="description"
+      content="The PiPER ten-task platform, a 46-second robot demonstration, bell trials and an analysis of synthetic data coverage."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="RoboSynChallenge · Bimanual manipulation on real hardware" />
+    <meta
+      property="og:description"
+      content="The PiPER ten-task platform, a 46-second robot demonstration, bell trials and an analysis of synthetic data coverage."
+    />
+    <meta property="og:image" content="https://tutuwai.github.io/assets/project/robosyn-demo-poster.webp" />
+    <meta property="og:url" content="https://tutuwai.github.io/research/robosyn/" />
+    <link rel="canonical" href="https://tutuwai.github.io/research/robosyn/" />
+    <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/research/robosyn/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
+    <link rel="icon" type="image/webp" href="../../assets/images/haiwei-portrait.webp" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=folio1" />
+    <script defer src="../../assets/profile.js?v=folio1"></script>
+    <script defer src="../../assets/sequence.js?v=5"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="brand" href="../../index.html#main"
+          ><span class="monogram" aria-hidden="true">hc<span>.</span></span
+          ><span>Haiwei Chen</span></a
+        >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html#projects">Projects</a><a href="../../index.html#writing">Research</a
+          ><a href="../../index.html#about">About</a>
+        </nav>
+        <div class="languages" role="group" aria-label="Page language">
+          <a class="language" href="./zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换为中文">中文</a
+          ><span aria-hidden="true" class="slash">/</span><span lang="en" aria-current="true">EN</span>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="case-page">
+      <header class="paper-head wrap">
+        <p class="breadcrumb">
+          <a href="../../index.html#projects">Selected work</a><span aria-hidden="true">/</span>Competition
+          project
+        </p>
+        <div class="paper-heading">
+          <div>
+            <p class="eyebrow"><span class="short-rule"></span>NeurIPS competition · Aug – Nov 2026</p>
+            <h1>RoboSynChallenge</h1>
+            <p class="paper-subtitle">Ten bimanual manipulation tasks on real hardware</p>
+            <p class="byline">
+              <a href="../../index.html">Haiwei Chen</a><span aria-hidden="true"> / </span>Team report
+              co-author · PiPER platform and deployment
+            </p>
+          </div>
+          <dl class="instrument">
+            <div>
+              <dt>Hardware</dt>
+              <dd>PiPER</dd>
+            </div>
+            <div>
+              <dt>Vision</dt>
+              <dd>3 RGB views</dd>
+            </div>
+            <div>
+              <dt>Policy</dt>
+              <dd>π0.5</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="paper-actions">
+          <a class="button primary" href="#demo"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m8 4 12 8-12 8z" fill="currentColor" stroke="none" /></svg
+            >Watch demo</a
+          ><a
+            class="button outline"
+            href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7 4.8l9.2 5" /></svg
+            >Checkpoints</a
+          ><a class="button outline" href="../../assets/project/bell-2026-11-10.csv" download
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" /></svg
+            >Trial log CSV</a
+          >
+        </div>
+      </header>
+      <div class="wrap paper-layout">
+        <aside class="contents">
+          <nav aria-label="Project contents">
+            <p>On this page</p>
+            <a href="#demo">Robot demo</a><a href="#method">Platform & method</a
+            ><a href="#team-report">Report summary</a><a href="#results">Evaluation</a
+            ><a href="#replays">Task recordings</a><a href="#data-coverage">Data retrospective</a>
+          </nav>
+        </aside>
+        <div class="paper-body">
+          <section id="demo">
+            <div class="paper-section-head">
+              <h2>Hardware demonstration</h2>
+              <span class="year-span">00:46</span>
+            </div>
+            <figure class="video-figure">
+              <video
+                controls
+                playsinline
+                preload="none"
+                width="1280"
+                height="720"
+                poster="../../assets/project/robosyn-demo-poster.webp"
+                aria-label="PiPER bimanual robot demonstration"
+              >
+                <source src="../../assets/project/robosyn-demo.mp4" type="video/mp4" />
+                <track
+                  kind="subtitles"
+                  srclang="en"
+                  label="English"
+                  src="../../assets/project/robosyn-demo.en.vtt"
+                  default
+                />
+              </video>
+              <figcaption>
+                Table setting, basket handling, bell pressing and a dropped fork investigated through gripper
+                commands. <a href="../../assets/project/robosyn-demo.mp4" download>Download MP4</a>
+              </figcaption>
+            </figure>
+          </section>
+          <section id="method">
+            <h2>Platform and method</h2>
+            <p>
+              I built the PiPER deployment and evaluation system for all ten tasks, synchronizing three RGB
+              views, 14-dimensional robot state and CAN commands. I generated 1,000 simulation demonstrations
+              for table rearrangement and tuned the number of actions sent to the arms from each predicted
+              chunk.
+            </p>
+            <p>
+              The policy takes an overhead image and two wrist views and predicts a chunk of 50 actions. Each
+              task has its own execution prefix before another observation is used for inference.
+            </p>
+          </section>
+          <section id="team-report">
+            <p class="section-kind">Team technical report summary</p>
+            <h2>Synthetic data coverage and two-stage adaptation</h2>
+            <p>
+              Each task used 1,000 simulated trajectories and 60 official real-robot demonstrations. Our
+              scripted expert succeeded more often at some object placements, so those placements dominated
+              the training set. We randomized object and camera poses and lighting, then used Qwen offline to
+              select demonstrations with the aim of reducing the bias toward common placements.
+            </p>
+            <p>
+              We observed improvements at some placements near the edge of the sampled region. Continued
+              training on real demonstrations sometimes hurt performance at other placements, so we used that
+              second stage selectively. I co-authored the report, built the ten-task deployment platform, and
+              generated the table-rearrangement simulations.
+            </p>
+            <p>
+              The first stage mixed simulated and real demonstrations at a 77:23 sampling ratio to fine-tune
+              π0.5. For selected tasks, the team continued training on real demonstrations alone.
+            </p>
+          </section>
+          <section id="results">
+            <h2>Evaluation</h2>
+            <div class="result-callout">
+              <div class="result-value">20<span>/</span>20</div>
+              <div>
+                <h3>Bell ringing · Hardware grid test</h3>
+                <p>
+                  On November 10, 2026, the team ran one trial at each position on a 4 × 5 grid. With π0.5 and
+                  a left-arm press-depth correction, the operator marked all 20 trials as successful.
+                </p>
+                <a href="../../assets/project/bell-2026-11-10.csv" download
+                  >Download the 20 placement records (CSV)</a
+                >
+              </div>
+            </div>
+            <p>
+              Our team placed third out of 47 in the simulation preliminaries. The pipette task I led ranked
+              first by overall score for that task in the same round.
+            </p>
+            <div class="resource-links">
+              <a href="https://robosyn-bench.net/#/leaderboard">Team standings</a
+              ><a href="https://robosyn-bench.net/#/leaderboard/manipulate_pipette">Pipette standings</a>
+            </div>
+          </section>
+          <section id="replays">
+            <h2>Ten tasks, frame by frame</h2>
+            <p>
+              Each task shows one real-robot run. Choose a task and move the slider to inspect its
+              synchronized overhead and wrist views.
+            </p>
+            <details id="recordings" class="recording-panel">
+              <summary>Choose a task and explore frames</summary>
+              <figure class="replay-figure">
+                <div class="viewer-stage">
+                  <img
+                    id="still"
+                    src="../../assets/project/robosyn-table.webp"
+                    width="960"
+                    height="480"
+                    alt="Overhead and wrist views of two arms arranging cutlery around a plate."
+                  /><canvas
+                    id="sequence"
+                    width="768"
+                    height="384"
+                    hidden
+                    role="img"
+                    aria-label="Selected frame from a real PiPER evaluation, shown from three cameras."
+                  ></canvas>
+                </div>
+                <div class="viewer-controls" id="controls" hidden>
+                  <label class="replay-task" for="replay-task"
+                    >Task
+                    <select id="replay-task">
+                      <option value="bell">Ring a bell</option>
+                      <option value="table" selected>Set a table</option>
+                      <option value="pour">Pour water</option>
+                      <option value="basket">Load and lift a basket</option>
+                      <option value="handover">Pass a pen into a holder</option>
+                      <option value="drawer">Put a tomato in a drawer</option>
+                      <option value="mixer">Operate a mixer</option>
+                      <option value="assembly">Join centrifuge tube parts</option>
+                      <option value="pipette">Operate a pipette</option>
+                      <option value="loading">Load a tube into a rack</option>
+                    </select></label
+                  >
+                  <div class="scrub">
+                    <label for="frame">Frame</label
+                    ><input id="frame" type="range" min="0" max="11" value="8" step="1" /><output
+                      id="frame-time"
+                      for="frame"
+                      >28.1 s</output
+                    >
+                  </div>
+                </div>
+                <figcaption>
+                  Overhead and wrist cameras, synchronized. Each task shows one selected run.
+                  <span id="run-result" aria-live="polite"></span>
+                </figcaption>
+              </figure>
+            </details>
+            <details id="competition-tasks" class="reveal catalog">
+              <summary>Tasks supported by the platform</summary>
+              <ul>
+                <li><a href="?task=bell#recordings">Ring a bell</a></li>
+                <li><a href="?task=table#recordings">Set a table</a></li>
+                <li><a href="?task=pour#recordings">Pour water</a></li>
+                <li><a href="?task=basket#recordings">Load and lift a basket</a></li>
+                <li><a href="?task=handover#recordings">Pass a pen into a holder</a></li>
+                <li><a href="?task=drawer#recordings">Put a tomato in a drawer</a></li>
+                <li><a href="?task=mixer#recordings">Operate a mixer</a></li>
+                <li><a href="?task=assembly#recordings">Join centrifuge tube parts</a></li>
+                <li><a href="?task=pipette#recordings">Operate a pipette</a></li>
+                <li><a href="?task=loading#recordings">Load a tube into a rack</a></li>
+              </ul>
+            </details>
+          </section>
+          <section id="data-coverage">
+            <p class="section-kind">Post-competition research note</p>
+            <h2>How many pairs of placements survived?</h2>
+            <p>
+              After filtering 600 simulated mixer demonstrations down to 449, all 25 position bins for each
+              object still contained samples. Counting the two objects together gave a different picture: only
+              271 of the 309 observed placement pairs remained. Each orange square is one pair lost from the
+              subset.
+            </p>
+            <figure class="chart-figure">
+              <a href="../../assets/project/mixer-layouts.webp"
+                ><img
+                  loading="lazy"
+                  width="1908"
+                  height="1007"
+                  src="../../assets/project/mixer-layouts.webp"
+                  alt="All 25 position bins survive for each object individually. Counting beaker and mixer bins together reveals that 38 of the 309 original pairs disappeared."
+              /></a>
+              <figcaption>
+                Two views of the same simulated starting positions. Real-robot success on these placements
+                remains an open evaluation question.
+              </figcaption>
+            </figure>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap footer-inner">
+        <div>
+          <span class="footer-name">Haiwei Chen</span
+          ><span class="footer-role">Robot manipulation & embedded systems</span>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:chenhaiwai@foxmail.com"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" /></svg
+            >chenhaiwai@foxmail.com</a
+          ><a href="https://github.com/tutuwai"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 19c-3 .9-3-1.5-4.3-1.8m8.6 4v-3.4c0-1 .2-1.4-.5-2 2.9-.3 5.8-1.4 5.8-6.4 0-1.4-.4-2.4-1.3-3.4.1-.4.5-1.8-.2-3.4 0 0-1.1-.3-3.7 1.3a12.4 12.4 0 0 0-6.4 0C4.4 2.3 3.3 2.6 3.3 2.6c-.7 1.6-.3 3-.2 3.4C2.3 7 2 8.1 2 9.4c0 5 2.9 6.1 5.8 6.4-.5.5-.8 1.1-.8 2v3.4"
+                transform="translate(1.5 .2)"
+              /></svg
+            >GitHub</a
+          ><button type="button" id="show-wechat">WeChat</button>
+        </div>
+      </div>
+    </footer>
+    <dialog id="wechat" aria-labelledby="wechat-title">
+      <div class="dialog-head">
+        <h2 id="wechat-title">WeChat</h2>
+        <button type="button" id="close-wechat" aria-label="Close">
+          <svg
+            class="icon"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <img
+        loading="lazy"
+        width="260"
+        height="350"
+        src="../../assets/images/wechat.jpg"
+        alt="Scan to contact Haiwei Chen on WeChat"
+      />
+    </dialog>
+  </body>
+</html>

@@ -37,7 +37,7 @@ function draw() {
 async function selectTask(id, updateUrl) {
   const request = ++pending;
   const img = new Image();
-  img.src = "./assets/project/" + id + "-sequence.webp";
+  img.src = new URL(id + "-sequence.webp", still.src).href;
   try {
     await img.decode();
   } catch {

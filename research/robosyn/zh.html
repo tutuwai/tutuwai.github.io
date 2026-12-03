@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <title>RoboSynChallenge · 十项双臂操作任务的真机部署与评测</title>
+    <meta
+      name="description"
+      content="PiPER 双臂平台的十项操作任务、46 秒真机演示、按铃评测与合成数据复盘。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="RoboSynChallenge · 十项双臂操作任务的真机部署与评测" />
+    <meta
+      property="og:description"
+      content="PiPER 双臂平台的十项操作任务、46 秒真机演示、按铃评测与合成数据复盘。"
+    />
+    <meta property="og:image" content="https://tutuwai.github.io/assets/project/robosyn-demo-poster.webp" />
+    <meta property="og:url" content="https://tutuwai.github.io/research/robosyn/zh.html" />
+    <link rel="canonical" href="https://tutuwai.github.io/research/robosyn/zh.html" />
+    <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/research/robosyn/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
+    <link rel="icon" type="image/webp" href="../../assets/images/haiwei-portrait.webp" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=folio1" />
+    <script defer src="../../assets/profile.js?v=folio1"></script>
+    <script defer src="../../assets/sequence.js?v=5"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="brand" href="../../zh.html#main"
+          ><span class="monogram" aria-hidden="true">hc<span>.</span></span
+          ><span>陈海崴</span></a
+        >
+        <nav class="main-nav" aria-label="主导航">
+          <a href="../../zh.html#projects">项目</a><a href="../../zh.html#writing">论文与报告</a
+          ><a href="../../zh.html#about">经历</a>
+        </nav>
+        <div class="languages" role="group" aria-label="页面语言">
+          <span lang="zh-CN" aria-current="true">中文</span><span aria-hidden="true" class="slash">/</span
+          ><a class="language" href="./index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="case-page">
+      <header class="paper-head wrap">
+        <p class="breadcrumb">
+          <a href="../../zh.html#projects">项目选集</a><span aria-hidden="true">/</span>竞赛项目
+        </p>
+        <div class="paper-heading">
+          <div>
+            <p class="eyebrow"><span class="short-rule"></span>NeurIPS 竞赛 · 2026.08 – 11</p>
+            <h1>RoboSynChallenge</h1>
+            <p class="paper-subtitle">十项双臂操作任务的真机部署与评测</p>
+            <p class="byline">
+              <a href="../../zh.html">陈海崴</a><span aria-hidden="true"> / </span>团队技术报告共同作者 · 负责
+              PiPER 真机平台与部署
+            </p>
+          </div>
+          <dl class="instrument">
+            <div>
+              <dt>硬件平台</dt>
+              <dd>PiPER</dd>
+            </div>
+            <div>
+              <dt>视觉输入</dt>
+              <dd>3 路 RGB</dd>
+            </div>
+            <div>
+              <dt>策略模型</dt>
+              <dd>π0.5</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="paper-actions">
+          <a class="button primary" href="#demo"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m8 4 12 8-12 8z" fill="currentColor" stroke="none" /></svg
+            >观看演示</a
+          ><a
+            class="button outline"
+            href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7 4.8l9.2 5" /></svg
+            >模型权重</a
+          ><a class="button outline" href="../../assets/project/bell-2026-11-10.csv" download
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" /></svg
+            >逐次记录 CSV</a
+          >
+        </div>
+      </header>
+      <div class="wrap paper-layout">
+        <aside class="contents">
+          <nav aria-label="项目页目录">
+            <p>页内目录</p>
+            <a href="#demo">真机演示</a><a href="#method">平台与方法</a><a href="#team-report">技术报告摘要</a
+            ><a href="#results">评测结果</a><a href="#replays">任务回放</a
+            ><a href="#data-coverage">数据复盘</a>
+          </nav>
+        </aside>
+        <div class="paper-body">
+          <section id="demo">
+            <div class="paper-section-head">
+              <h2>真机演示</h2>
+              <span class="year-span">00:46</span>
+            </div>
+            <figure class="video-figure">
+              <video
+                controls
+                playsinline
+                preload="none"
+                width="1280"
+                height="720"
+                poster="../../assets/project/robosyn-demo-poster.webp"
+                aria-label="PiPER 双臂机器人真机演示"
+              >
+                <source src="../../assets/project/robosyn-demo.mp4" type="video/mp4" />
+                <track
+                  kind="subtitles"
+                  srclang="en"
+                  label="English"
+                  src="../../assets/project/robosyn-demo.en.vtt"
+                />
+              </video>
+              <figcaption>
+                桌面整理、提篮、按铃，以及一次餐叉滑落的日志复盘。
+                <a href="../../assets/project/robosyn-demo.mp4" download>下载 MP4</a>
+              </figcaption>
+            </figure>
+          </section>
+          <section id="method">
+            <h2>平台与方法</h2>
+            <p>
+              我搭建了覆盖十项任务的 PiPER 双臂真机部署与评测平台，接入三视角 RGB、14
+              维关节及夹爪状态、模型推理与 CAN 控制。为桌面整理生成 1,000
+              条仿真示范，并按任务调整每次推理后实际执行的动作步数与阶段规则。
+            </p>
+            <p>
+              策略从顶视和双腕画面读取当前状态，预测一个 50
+              步的动作块。执行其中多少步取决于任务，平台会在取得新观测后重新推理。
+            </p>
+          </section>
+          <section id="team-report">
+            <p class="section-kind">团队技术报告摘要</p>
+            <h2>合成数据覆盖与两阶段适配</h2>
+            <p>
+              每项任务使用 1,000 条仿真轨迹和 60
+              条官方真机示范。专家脚本在部分摆位更容易成功，这些摆位在训练集中也就出现得更频繁。团队随机化物体位姿、相机和光照，再用
+              Qwen 离线筛选示范，希望减少常见摆位在训练集中的占比。
+            </p>
+            <p>
+              我们在部分边界摆位上观察到改善。仅用真机示范继续训练，有时会削弱策略对其他摆位的适应能力，因此只在部分任务上采用第二阶段。报告记录了这些定性观察。我是报告共同作者，负责十任务真机平台与部署，并为桌面整理生成仿真轨迹。
+            </p>
+            <p>
+              第一阶段按 77∶23 混合采样仿真与真机示范，微调 π0.5。第二阶段在选定的任务上仅使用真机示范续训。
+            </p>
+          </section>
+          <section id="results">
+            <h2>评测结果</h2>
+            <div class="result-callout">
+              <div class="result-value">20<span>/</span>20</div>
+              <div>
+                <h3>按铃任务 · 真机摆位测试</h3>
+                <p>
+                  2026 年 11 月 10 日，在 4 行 × 5 列网格中，每个摆位测试一次。使用 π0.5
+                  和左臂下压补偿，操作员判定 20 次均成功。
+                </p>
+                <a href="../../assets/project/bell-2026-11-10.csv" download
+                  >查看 20 个摆位的逐次记录（CSV）</a
+                >
+              </div>
+            </div>
+            <p>团队在 47 支参赛队中取得仿真预赛第 3 名。我负责的移液器任务在该轮单项综合排名第 1。</p>
+            <div class="resource-links">
+              <a href="https://robosyn-bench.net/#/leaderboard">团队排名</a
+              ><a href="https://robosyn-bench.net/#/leaderboard/manipulate_pipette">移液器单项成绩</a>
+            </div>
+          </section>
+          <section id="replays">
+            <h2>十项任务的逐帧回放</h2>
+            <p>每项任务选取一个真机回合。选择任务后，拖动滑块查看同一时刻的顶视画面和双腕画面。</p>
+            <details id="recordings" class="recording-panel">
+              <summary>选择任务并查看回放</summary>
+              <figure class="replay-figure">
+                <div class="viewer-stage">
+                  <img
+                    alt="双臂围绕盘子整理餐具的顶视与腕部画面"
+                    height="480"
+                    id="still"
+                    src="../../assets/project/robosyn-table.webp"
+                    width="960"
+                  /><canvas
+                    aria-label="PiPER 真机评测的三机位同步画面"
+                    height="384"
+                    hidden=""
+                    id="sequence"
+                    role="img"
+                    width="768"
+                  ></canvas>
+                </div>
+                <div class="viewer-controls" hidden="" id="controls">
+                  <label class="replay-task" for="replay-task"
+                    >选择任务
+                    <select id="replay-task">
+                      <option value="bell">按铃</option>
+                      <option value="table" selected>桌面整理</option>
+                      <option value="pour">倒水</option>
+                      <option value="basket">装奶盒并提篮</option>
+                      <option value="handover">交接笔入筒</option>
+                      <option value="drawer">开抽屉放番茄</option>
+                      <option value="mixer">操作搅拌器</option>
+                      <option value="assembly">离心管对接</option>
+                      <option value="pipette">操作移液器</option>
+                      <option value="loading">试管入架</option>
+                    </select></label
+                  >
+                  <div class="scrub">
+                    <label for="frame">回放帧</label
+                    ><input id="frame" max="11" min="0" step="1" type="range" value="8" /><output
+                      for="frame"
+                      id="frame-time"
+                      >28.1 s</output
+                    >
+                  </div>
+                </div>
+                <figcaption>
+                  顶视与双腕相机同步录像，每项选取一个回合。<span id="run-result" aria-live="polite"></span>
+                </figcaption>
+              </figure>
+            </details>
+            <details id="competition-tasks" class="reveal catalog">
+              <summary>查看双臂平台支持的十项任务</summary>
+              <ul>
+                <li><a href="?task=bell#recordings">按铃</a></li>
+                <li><a href="?task=table#recordings">桌面整理</a></li>
+                <li><a href="?task=pour#recordings">倒水</a></li>
+                <li><a href="?task=basket#recordings">装奶盒并提篮</a></li>
+                <li><a href="?task=handover#recordings">交接笔入筒</a></li>
+                <li><a href="?task=drawer#recordings">开抽屉放番茄</a></li>
+                <li><a href="?task=mixer#recordings">操作搅拌器</a></li>
+                <li><a href="?task=assembly#recordings">离心管对接</a></li>
+                <li><a href="?task=pipette#recordings">操作移液器</a></li>
+                <li><a href="?task=loading#recordings">试管入架</a></li>
+              </ul>
+            </details>
+          </section>
+          <section id="data-coverage">
+            <p class="section-kind">赛后实验笔记</p>
+            <h2>两件物体能组成多少种摆位？</h2>
+            <p>
+              从一批 600 条搅拌器仿真示范中筛出 449 条后，烧杯和搅拌器各自的 25
+              个位置格都有样本。把两件物体放在一起看，原有的 309 种位置组合只剩下 271
+              种。图中每个橙色方格，都是筛选后消失的一种组合。
+            </p>
+            <figure class="chart-figure">
+              <a href="../../assets/project/mixer-layouts.webp"
+                ><img
+                  loading="lazy"
+                  width="1908"
+                  height="1007"
+                  src="../../assets/project/mixer-layouts.webp"
+                  alt="两张单物体位置表均保留全部 25 格；按烧杯和搅拌器位置交叉统计，309 个组合中有 38 个在筛选后消失。"
+              /></a>
+              <figcaption>
+                同一批示范的两种统计方式。这里统计仿真初始摆位，策略在对应真机摆位上的成功率仍待评测。
+              </figcaption>
+            </figure>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap footer-inner">
+        <div>
+          <span class="footer-name">陈海崴</span><span class="footer-role">机器人操作与嵌入式系统</span>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:chenhaiwai@foxmail.com"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" /></svg
+            >chenhaiwai@foxmail.com</a
+          ><a href="https://github.com/tutuwai"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 19c-3 .9-3-1.5-4.3-1.8m8.6 4v-3.4c0-1 .2-1.4-.5-2 2.9-.3 5.8-1.4 5.8-6.4 0-1.4-.4-2.4-1.3-3.4.1-.4.5-1.8-.2-3.4 0 0-1.1-.3-3.7 1.3a12.4 12.4 0 0 0-6.4 0C4.4 2.3 3.3 2.6 3.3 2.6c-.7 1.6-.3 3-.2 3.4C2.3 7 2 8.1 2 9.4c0 5 2.9 6.1 5.8 6.4-.5.5-.8 1.1-.8 2v3.4"
+                transform="translate(1.5 .2)"
+              /></svg
+            >GitHub</a
+          ><button type="button" id="show-wechat">微信</button>
+        </div>
+      </div>
+    </footer>
+    <dialog id="wechat" aria-labelledby="wechat-title">
+      <div class="dialog-head">
+        <h2 id="wechat-title">微信</h2>
+        <button type="button" id="close-wechat" aria-label="关闭">
+          <svg
+            class="icon"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <img
+        loading="lazy"
+        width="260"
+        height="350"
+        src="../../assets/images/wechat.jpg"
+        alt="用微信扫码联系陈海崴"
+      />
+    </dialog>
+  </body>
+</html>
