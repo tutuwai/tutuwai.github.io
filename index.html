@@ -15,20 +15,60 @@
       property="og:description"
       content="Haiwei Chen, MSc student at the Institute of Computing Technology, Chinese Academy of Sciences. Robot learning on real hardware, research reports and embedded systems."
     />
-    <meta property="og:image" content="https://tutuwai.github.io/assets/project/basket-run.webp" />
+    <meta property="og:image" content="https://tutuwai.github.io/assets/project/preview-pipette.webp" />
     <meta property="og:url" content="https://tutuwai.github.io/" />
     <link rel="canonical" href="https://tutuwai.github.io/" />
     <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/" />
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/zh.html" />
     <link rel="icon" type="image/webp" href="./assets/images/haiwei-portrait.webp" />
     <link rel="stylesheet" href="./assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./assets/css/home.css?v=grid3" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=studio4" />
     <script defer src="./assets/profile.js?v=grid3"></script>
+    <script defer src="./assets/capture.js?v=studio4"></script>
   </head>
   <body data-project-page="./research/robosyn/index.html">
     <a class="skip" href="#main">Skip to content</a>
     <main id="main" class="portfolio">
       <div class="top-strip">
+        <div class="contact-actions">
+          <a href="./Resume.pdf"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 3h8l4 4v14H6z"></path>
+              <path d="M14 3v5h4M9 12h6m-6 4h6"></path></svg
+            >CV (Chinese PDF)</a
+          ><a href="https://github.com/tutuwai"
+            ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.76.08-.74.08-.74 1.2.09 1.84 1.24 1.84 1.24 1.08 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.23 2.88.11 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 24 12C24 5.37 18.63 0 12 0Z"
+              /></svg
+            >GitHub</a
+          ><a href="mailto:chenhaiwai@foxmail.com"
+            ><svg
+              class="icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m4 7 8 6 8-6"></path></svg
+            >Email</a
+          >
+        </div>
         <div class="languages" role="group" aria-label="Page language">
           <a class="language" href="./zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换为中文">中文</a
           ><span aria-hidden="true" class="slash">/</span><span lang="en" aria-current="true">EN</span>
@@ -37,21 +77,24 @@
       <div class="portfolio-grid">
         <aside class="identity" aria-labelledby="name">
           <div class="identity-inner">
-            <div class="nameplate">
-              <div>
-                <h1 id="name">Haiwei Chen</h1>
-                <p class="second-name" lang="zh-CN">陈海崴</p>
-              </div>
-              <a class="signature" href="./assets/images/haiwei-portrait.png" aria-label="View pixel portrait"
-                ><img
-                  class="signature-pixel"
-                  src="./assets/images/haiwei-portrait.webp"
-                  width="960"
-                  height="960"
-                  alt="Pixel illustration of Haiwei Chen"
-              /></a>
-            </div>
             <p class="discipline">Robot learning & embedded systems</p>
+            <div class="nameplate">
+              <div class="name-signature">
+                <h1 id="name">Haiwei Chen</h1>
+                <a
+                  class="signature"
+                  href="./assets/images/haiwei-portrait.png"
+                  aria-label="View pixel portrait"
+                  ><img
+                    class="signature-pixel"
+                    src="./assets/images/haiwei-portrait.webp"
+                    width="960"
+                    height="960"
+                    alt="Pixel illustration of Haiwei Chen"
+                /></a>
+              </div>
+              <p class="second-name" lang="zh-CN">陈海崴</p>
+            </div>
             <p class="identity-bio">
               I’m a master’s student at the Institute of Computing Technology, Chinese Academy of Sciences. I
               train manipulation policies and test them on real robot arms. Previously, I built production
@@ -63,56 +106,6 @@
               ><a href="#about"><span aria-hidden="true"></span>Experience</a
               ><a href="#honors"><span aria-hidden="true"></span>Honors & patents</a>
             </nav>
-            <div class="contact-actions">
-              <a href="./Resume.pdf"
-                ><svg
-                  class="icon"
-                  aria-hidden="true"
-                  focusable="false"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M6 3h8l4 4v14H6z"></path>
-                  <path d="M14 3v5h4M9 12h6m-6 4h6"></path></svg
-                >CV (Chinese PDF)</a
-              ><a href="https://github.com/tutuwai"
-                ><svg
-                  class="icon"
-                  aria-hidden="true"
-                  focusable="false"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M9 19c-3 .9-3-1.5-4.3-1.8m8.6 4v-3.4c0-1 .2-1.4-.5-2 2.9-.3 5.8-1.4 5.8-6.4 0-1.4-.4-2.4-1.3-3.4.1-.4.5-1.8-.2-3.4 0 0-1.1-.3-3.7 1.3a12.4 12.4 0 0 0-6.4 0C4.4 2.3 3.3 2.6 3.3 2.6c-.7 1.6-.3 3-.2 3.4C2.3 7 2 8.1 2 9.4c0 5 2.9 6.1 5.8 6.4-.5.5-.8 1.1-.8 2v3.4"
-                    transform="translate(1.5 .2)"
-                  ></path></svg
-                >GitHub</a
-              ><a href="mailto:chenhaiwai@foxmail.com"
-                ><svg
-                  class="icon"
-                  aria-hidden="true"
-                  focusable="false"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                  <path d="m4 7 8 6 8-6"></path></svg
-                >Email</a
-              >
-            </div>
           </div>
         </aside>
         <div class="work-column">
@@ -124,18 +117,92 @@
                 <span class="work-year">2026</span>
               </div>
               <p class="work-sub">PiPER bimanual manipulation · Simulation to hardware</p>
-              <figure class="camera-figure">
-                <a class="camera-image" href="./research/robosyn/index.html?task=basket#recordings">
+              <figure id="capture-viewer" class="camera-figure" aria-label="Synchronized robot camera views">
+                <div class="capture-toolbar">
+                  <div class="capture-heading">
+                    <span class="capture-mark" aria-hidden="true"></span>Hardware footage
+                  </div>
+                  <div class="run-picker" role="group" aria-label="Choose a task preview" hidden>
+                    <button
+                      type="button"
+                      data-run="pipette"
+                      data-time="38.0"
+                      data-src="./assets/project/preview-pipette.webp"
+                      data-label="Operating a pipette"
+                      data-alt="Overhead, left-wrist and right-wrist cameras showing the robot operating a pipette."
+                      aria-pressed="true"
+                    >
+                      Pipette</button
+                    ><button
+                      type="button"
+                      data-run="pour"
+                      data-time="31.8"
+                      data-src="./assets/project/preview-pour.webp"
+                      data-label="Pouring water"
+                      data-alt="Overhead, left-wrist and right-wrist cameras showing the robot pouring water."
+                      aria-pressed="false"
+                    >
+                      Pour</button
+                    ><button
+                      type="button"
+                      data-run="basket"
+                      data-time="27.4"
+                      data-src="./assets/project/preview-basket.webp"
+                      data-label="Loading and lifting the basket"
+                      data-alt="Overhead, left-wrist and right-wrist cameras showing the robot loading and lifting the basket."
+                      aria-pressed="false"
+                    >
+                      Basket
+                    </button>
+                  </div>
+                  <span class="sample-time"
+                    ><svg
+                      class="clock-icon"
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <circle cx="10" cy="10" r="7" />
+                      <path d="M10 5.5V10l3 2" /></svg
+                    ><time datetime="PT38S" id="capture-time">38.0 s</time></span
+                  >
+                </div>
+                <a
+                  id="capture-link"
+                  class="camera-image"
+                  href="./research/robosyn/index.html?task=pipette#recordings"
+                >
                   <img
-                    src="./assets/project/basket-run.webp"
+                    id="capture-image"
+                    src="./assets/project/preview-pipette.webp"
                     width="768"
                     height="384"
                     fetchpriority="high"
-                    alt="Overhead and two wrist-camera views from the basket-handling run"
-                /></a>
+                    alt="Overhead, left-wrist and right-wrist cameras showing the robot operating a pipette."
+                  />
+                  <span class="camera-guides" aria-hidden="true"
+                    ><span class="feed-label"><b>Overhead</b></span
+                    ><span class="feed-label"><b>Left wrist</b></span
+                    ><span class="feed-label"><b>Right wrist</b></span></span
+                  >
+                </a>
                 <figcaption>
-                  <span>Hardware recording / Basket handling</span><span>Three camera views</span>
+                  <span
+                    ><span id="capture-name" aria-live="polite">Operating a pipette</span
+                    ><span class="caption-divider" aria-hidden="true">/</span>Three cameras in sync</span
+                  >
+                  <a id="recordings" href="./research/robosyn/index.html?task=pipette#recordings"
+                    >Browse frames</a
+                  >
                 </figcaption>
+                <p
+                  id="capture-error"
+                  role="status"
+                  data-message="Could not load this preview. Please try again."
+                  hidden
+                ></p>
               </figure>
               <p>
                 I built the deployment platform for ten tasks, synchronizing three RGB cameras, 14 robot state
@@ -143,9 +210,30 @@
                 pipette task I led ranked first in that round.
               </p>
               <div class="lead-links">
-                <a href="./research/robosyn/index.html">Project page</a
-                ><a id="demo" href="./research/robosyn/index.html#demo">46-second demo</a
-                ><a id="recordings" href="./research/robosyn/index.html#recordings">Task recordings</a>
+                <a class="open-project" href="./research/robosyn/index.html"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <path
+                      d="M3 5c4-1 6-.3 9 1.5 3-1.8 5-2.5 9-1.5v14c-3.6-1-6-.3-9 1.5-3-1.8-5.4-2.5-9-1.5V5Zm9 1.5v14"
+                    /></svg
+                  >Project page</a
+                ><a class="open-film" id="demo" href="./research/robosyn/index.html#demo"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none" /></svg
+                  >46-second demo</a
+                >
               </div>
             </article>
             <article class="publication" id="openvla">
@@ -156,10 +244,15 @@
                   alt="RoboTwin simulation views from a bimanual manipulation episode"
               /></a>
               <div class="work-text">
-                <h3>
-                  <a href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning">OpenVLA-OFT × RoboTwin</a>
-                </h3>
-                <p class="citation">Policy training · 2026</p>
+                <div class="publication-heading">
+                  <h3>
+                    <a href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning"
+                      >OpenVLA-OFT × RoboTwin</a
+                    >
+                  </h3>
+                  <time>2026</time>
+                </div>
+                <p class="citation">Policy training</p>
                 <p>
                   I trained a policy to pick up a hammer and strike a block at a randomized position. I
                   generated about 500 expert trajectories, converted them to RLDS and fine-tuned a
@@ -200,12 +293,15 @@
                   alt="Competition vehicle with its camera, electronics and wiring"
               /></a>
               <div class="work-text">
-                <h3>
-                  <a href="https://www.bilibili.com/video/BV1eRfGBgEpp/"
-                    >National Intelligent Vehicle Competition</a
-                  >
-                </h3>
-                <p class="citation">On-device vision · 2023</p>
+                <div class="publication-heading">
+                  <h3>
+                    <a href="https://www.bilibili.com/video/BV1eRfGBgEpp/"
+                      >National Intelligent Vehicle Competition</a
+                    >
+                  </h3>
+                  <time>2023</time>
+                </div>
+                <p class="citation">On-device vision</p>
                 <p>
                   <strong>National second prize.</strong> I collected vision data and deployed the detector on
                   the car. Our team used distillation and pruning to raise YOLOv3-MobileNetV3 inference from 3
@@ -472,7 +568,10 @@
       <div class="wrap footer-inner">
         <div>
           <span class="footer-name">Haiwei Chen</span>
-          <span class="footer-role">Seeking an internship in manipulation, sim-to-real transfer or real-world reinforcement learning.</span>
+          <span class="footer-role"
+            >Seeking an internship in manipulation, sim-to-real transfer or real-world reinforcement
+            learning.</span
+          >
         </div>
         <div class="footer-links">
           <a href="mailto:chenhaiwai@foxmail.com"

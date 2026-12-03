@@ -36,17 +36,30 @@
 }
 .project-venue {
   grid-column: 1 / -1;
-  color: var(--project-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--project-rule);
+  padding-bottom: .6rem;
+  color: var(--project-ink);
   font-size: .94rem;
-  font-weight: 550;
+  font-weight: 650;
+}
+.venue-date, .film-heading time {
+  color: var(--project-muted);
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 .project-title h1 {
   grid-column: 1 / -1;
-  margin: .65rem 0 .48rem;
+  margin: clamp(.85rem, 2vw, 1.55rem) 0 .62rem;
   font: 680 clamp(2.05rem, 6.4vw, 5.85rem)/1.04 "DM Sans", Arial, sans-serif;
   letter-spacing: -.06em;
   overflow-wrap: anywhere;
 }
+.title-suffix { font-weight: 440; }
 .project-title .project-subtitle {
   margin-top: .24rem;
   font-size: clamp(1.17rem, 2.4vw, 1.82rem);
@@ -56,11 +69,12 @@
 .project-title .project-author {
   grid-column: 2;
   grid-row: 3 / 5;
-  align-self: end;
+  align-self: start;
   display: flex;
   flex-direction: column;
   align-items: baseline;
-  gap: .22rem;
+  gap: .18rem;
+  margin-top: .38rem;
   border-left: 1px solid var(--project-rule);
   padding-left: 1.15rem;
 }
@@ -68,7 +82,7 @@
   font-weight: 650;
   text-decoration: none;
 }
-.project-author span { color: var(--project-muted); font-size: .94rem; }
+.project-author span { max-width: 28ch; color: var(--project-muted); font-size: .92rem; line-height: 1.55; }
 .project-materials {
   grid-column: 1;
   margin-top: 1.1rem;
@@ -98,15 +112,22 @@
 }
 .project-screen figcaption {
   display: grid;
-  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.5fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: .18rem .72rem;
-  margin-top: .55rem;
+  gap: .28rem clamp(.75rem, 2vw, 1.45rem);
+  padding-block: .65rem;
+  border-bottom: 1px solid var(--project-rule);
   color: var(--project-muted);
   line-height: 1.55;
   font-size: .92rem;
 }
 .project-screen figcaption strong { color: var(--project-ink); }
+.film-heading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55rem;
+}
+.film-heading time { padding-left: .55rem; border-left: 1px solid var(--project-rule); }
 .project-screen figcaption a { margin-left: auto; }
 
 .project-contents { margin-top: clamp(1.45rem, 3vw, 2.5rem); }
@@ -117,9 +138,8 @@
   justify-content: flex-start;
   align-items: center;
   gap: .2rem 1.4rem;
-  padding: .57rem .2rem;
-  border: 0;
-  border-block: 1px solid var(--project-rule);
+  padding: .53rem 0;
+  border-bottom: 1px solid var(--project-rule);
 }
 .project-contents nav a {
   padding: .36rem 0;
@@ -128,10 +148,19 @@
   font-weight: 550;
   text-decoration: none;
 }
-.project-contents nav a[aria-current], .project-contents nav a:hover { color: var(--project-blue); }
+.project-contents nav a[aria-current], .project-contents nav a:hover {
+  color: var(--project-blue);
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
 
 .project-reading { width: min(calc(100% - 2 * var(--gutter, 1.2rem)), 46rem); }
-.project-reading > section { padding-top: clamp(2.4rem, 4.7vw, 3.85rem); }
+.project-reading > section { padding-top: clamp(1.4rem, 2.8vw, 2.1rem); }
+.project-reading > section:first-child { padding-top: clamp(2.4rem, 4.7vw, 3.85rem); }
+.project-reading > section + section {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid #dce0e5;
+}
 .case-page .project-reading h2 {
   margin: 0;
   color: var(--project-ink);
@@ -155,7 +184,7 @@
   margin-bottom: .36rem;
   font-size: .89rem;
   font-weight: 600;
-  color: var(--project-muted);
+  color: var(--project-blue);
 }
 .trial-result {
   display: grid;
@@ -260,9 +289,10 @@
     border: 0;
   }
   .project-materials { margin-top: .75rem; }
-  .project-screen figcaption { display: block; }
-  .project-screen figcaption strong { display: block; }
-  .project-screen figcaption a { display: inline-block; margin-left: .18rem; }
+  .project-author span { max-width: none; }
+  .project-screen figcaption { grid-template-columns: minmax(0, 1fr) auto; }
+  .project-screen figcaption > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .project-screen figcaption a { grid-column: 2; grid-row: 1; }
   .project-contents nav { column-gap: 1rem; justify-content: flex-start; }
   .trial-result { grid-template-columns: 1fr; gap: .58rem; }
 }
