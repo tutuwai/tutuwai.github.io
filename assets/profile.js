@@ -50,7 +50,7 @@ wechat.addEventListener("click", (event) => {
   }
 });
 
-const tableOfContents = document.querySelector(".contents nav");
+const tableOfContents = document.querySelector(".contents nav, .section-index");
 if (tableOfContents && "IntersectionObserver" in window) {
   const sectionLinks = [...tableOfContents.querySelectorAll("a")];
   const visibleSections = new Set();
