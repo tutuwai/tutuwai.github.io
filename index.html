@@ -15,25 +15,24 @@
       property="og:description"
       content="Haiwei Chen, MSc student at the Institute of Computing Technology, Chinese Academy of Sciences. Robot learning on real hardware, research reports and embedded systems."
     />
-    <meta property="og:image" content="https://tutuwai.github.io/assets/images/piper-plate.webp" />
+    <meta property="og:image" content="https://tutuwai.github.io/assets/images/haiwei-photo.webp" />
     <meta property="og:url" content="https://tutuwai.github.io/" />
     <link rel="canonical" href="https://tutuwai.github.io/" />
     <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/" />
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/zh.html" />
     <link rel="icon" type="image/webp" href="./assets/images/haiwei-portrait.webp" />
     <link rel="stylesheet" href="./assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./assets/css/home.css?v=paper-plate2" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=academic3" />
     <script defer src="./assets/profile.js?v=grid3"></script>
+    <script defer src="./assets/project-previews.js"></script>
   </head>
   <body data-project-page="./research/robosyn/index.html">
     <a class="skip" href="#main">Skip to content</a>
     <div class="page">
       <header class="mast">
-        <a class="wordmark" href="#main" aria-label="Haiwei Chen, back to top"
-          ><span class="monogram" aria-hidden="true">hc</span><span lang="zh-CN">陈海崴</span></a
-        >
+        <a class="wordmark" href="#main">Haiwei Chen</a>
         <nav aria-label="Homepage navigation">
-          <a href="#projects">Projects</a><a href="#about">Experience</a>
+          <a href="#writing">Research</a><a href="#projects">Projects</a><a href="#about">Experience</a>
           <a href="./Resume.pdf" type="application/pdf" hreflang="zh-CN"
             >CV (PDF) <span aria-hidden="true">↗</span></a
           >
@@ -45,59 +44,140 @@
       <main id="main">
         <section class="hero" aria-labelledby="name">
           <div class="intro">
-            <p class="field" lang="en">Robot learning &amp; manipulation</p>
-            <h1 id="name" lang="en">Haiwei Chen</h1>
+            <p class="field">Embodied AI &amp; robot learning</p>
+            <h1 id="name" lang="en">Haiwei Chen <span lang="zh-CN">陈海崴</span></h1>
             <p class="lead">
               I’m a master’s student at the Institute of Computing Technology, Chinese Academy of
-              Sciences. I study how robots transfer manipulation skills from simulation to real hardware.
+              Sciences, advised by Yunji Chen. I study how embodied agents learn from data and act in the
+              physical world. My recent work spans robot learning, simulation, and hardware deployment.
             </p>
-            <p class="previous">
-              My advisor is Yunji Chen. Previously, I developed embedded firmware at Xiaomi.
-            </p>
+            <p class="previous">Previously, I developed production firmware at Xiaomi.</p>
             <div class="links">
-              <a href="mailto:chenhaiwai@foxmail.com">Email <span aria-hidden="true">↗</span></a
-              ><a href="https://github.com/tutuwai">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="mailto:chenhaiwai@foxmail.com">Email</a>
+              <a href="https://github.com/tutuwai">GitHub</a>
+              <a href="./Resume.pdf" type="application/pdf">CV (Chinese PDF)</a>
             </div>
           </div>
-          <figure class="plate">
-            <a
-              class="visual"
-              href="https://github.com/agilexrobotics/piper_ros/tree/noetic/src/piper_description"
-              ><img
-                width="900"
-                height="836"
-                src="./assets/images/piper-studio.webp"
-                alt="Side view of the PiPER arm with its gripper open, rendered from the AgileX robot model."
-              />
-              <span class="projections" aria-hidden="true">
-                <span><img src="./assets/images/piper-elevation.webp" alt="" />Side</span>
-                <span><img src="./assets/images/piper-plan.webp" alt="" />Top</span>
-              </span>
-            </a>
-            <figcaption>
-              <span>PiPER arm · Model rendering</span
-              ><a
-                href="https://github.com/agilexrobotics/piper_ros/tree/noetic/src/piper_description"
-                lang="en"
-                >AgileX Robotics ↗</a
-              >
-            </figcaption>
-          </figure>
+          <img
+            class="portrait"
+            src="./assets/images/haiwei-photo.webp"
+            width="510"
+            height="700"
+            alt="Portrait of Haiwei Chen"
+          />
+        </section>
+        <section id="writing" class="section" aria-labelledby="writing-title">
+          <div class="section-name">
+            <h2 id="writing-title">Research &amp; patents</h2>
+            <span lang="zh-CN">研究成果与专利</span>
+          </div>
+          <div class="writing-list">
+            <article class="writing-row" id="team-report">
+              <div class="entry-main">
+                <h3>
+                  <a href="./research/robosyn/index.html#team-report"
+                    >Synthetic Data Coverage and Two-Stage Adaptation of π0.5 for RoboSynChallenge</a
+                  >
+                </h3>
+                <p class="authors">
+                  Zeshi Zhang, Yihang Zhang, <strong>Haiwei Chen</strong>, Xinzhe Wei, Haoxuan Wu
+                </p>
+                <p>Team technical report · NeurIPS 2026 RoboSynChallenge</p>
+                <div class="resource-links">
+                  <a href="./research/robosyn/index.html#team-report">Report summary</a>
+                  <a href="./research/robosyn/index.html#results">Competition results</a>
+                  <a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT"
+                    >Model checkpoints</a
+                  >
+                </div>
+              </div>
+              <time datetime="2026">2026</time>
+            </article>
+          </div>
+          <div class="patents" id="patents">
+            <h3>Patents</h3>
+            <article class="writing-row">
+              <div class="entry-main">
+                <h4>
+                  <a href="https://eureka.patsnap.com/patent/CN120466783B"
+                    >Silent software updates for air conditioners</a
+                  >
+                </h4>
+                <p>CN120466783B · Granted · First inventor</p>
+              </div>
+              <time datetime="2026-09-11">2026</time>
+            </article>
+            <article class="writing-row">
+              <div class="entry-main">
+                <h4>
+                  <a href="https://patents.google.com/patent/CN120751358A/en"
+                    >NFC-based control parameter updates</a
+                  >
+                </h4>
+                <p>CN120751358A · Published application · First inventor</p>
+              </div>
+              <time datetime="2025-10-03">2025</time>
+            </article>
+          </div>
+          <details class="reveal related-writing">
+            <summary>Research notes and thesis</summary>
+            <div class="writing-list">
+              <article class="writing-row" id="data-coverage">
+                <time>2026</time>
+                <div class="entry-main">
+                  <div class="entry-type"><span>Research note</span></div>
+                  <h3>
+                    <a href="./research/robosyn/index.html#data-coverage"
+                      >Which pairs of object placements survived filtering?</a
+                    >
+                  </h3>
+                  <p>Mixer task · An audit of 600 simulated demonstrations</p>
+                </div>
+              </article>
+              <article class="writing-row">
+                <time>2024</time>
+                <div class="entry-main">
+                  <div class="entry-type"><span>Bachelor’s thesis</span></div>
+                  <h3>
+                    <a
+                      href="./assets/project/Graduation_Project/%E9%99%88%E6%B5%B7%E5%B4%B4-%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%E7%AD%94%E8%BE%A9.pdf"
+                      >Design and implementation of a knowledge-graph system for patent valuation</a
+                    >
+                  </h3>
+                  <p>Haiwei Chen · Southwest Jiaotong University · Thesis defense</p>
+                </div>
+              </article>
+            </div>
+          </details>
         </section>
         <section id="projects" class="section" aria-labelledby="project-title">
           <div class="section-name">
             <h2 id="project-title">Selected work</h2>
-            <span lang="zh-CN">代表项目</span>
+            <button
+              class="motion-toggle"
+              type="button"
+              hidden
+              data-play="Play previews"
+              data-pause="Pause previews"
+            >
+              Play previews
+            </button>
           </div>
           <div class="entries">
             <a id="robosynchallenge" class="entry" href="./research/robosyn/index.html">
-              <img
-                width="104"
-                height="64"
-                loading="lazy"
-                src="./assets/project/piper-handover.webp"
-                alt="Two PiPER grippers passing a pen"
-              />
+              <video
+                class="project-preview"
+                width="400"
+                height="266"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="./assets/project/robosyn-basket.webp"
+                aria-hidden="true"
+              >
+                <source src="./assets/project/robosyn-motion.mp4" type="video/mp4" />
+              </video>
               <div>
                 <h3 lang="en">RoboSynChallenge</h3>
                 <p>NeurIPS bimanual manipulation challenge · Finals silver</p>
@@ -105,13 +185,19 @@
               <time datetime="2026">2026</time><span class="arrow" aria-hidden="true">↗</span>
             </a>
             <a id="openvla" class="entry" href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning">
-              <img
-                width="104"
-                height="64"
-                loading="lazy"
-                src="./assets/images/previews/openvla.webp"
-                alt="Simulated bimanual hammer task in RoboTwin"
-              />
+              <video
+                class="project-preview"
+                width="400"
+                height="266"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="./assets/images/previews/openvla.webp"
+                aria-hidden="true"
+              >
+                <source src="./assets/project/openvla-motion.mp4" type="video/mp4" />
+              </video>
               <div>
                 <h3 lang="en">OpenVLA-OFT × RoboTwin</h3>
                 <p>Bimanual policy training · 83% success in simulation</p>
@@ -333,51 +419,6 @@
             </details>
           </div>
         </section>
-        <section id="writing" class="section" aria-labelledby="writing-title">
-          <div class="section-name">
-            <h2 id="writing-title">Technical writing</h2>
-            <span lang="zh-CN">技术写作</span>
-          </div>
-          <div class="writing-list">
-            <article class="writing-row" id="team-report">
-              <time>2026</time>
-              <div class="entry-main">
-                <div class="entry-type"><span>Team report</span></div>
-                <h3>
-                  <a href="./research/robosyn/index.html#team-report"
-                    >Synthetic data coverage and two-stage adaptation of π0.5</a
-                  >
-                </h3>
-                <p>RoboSynChallenge team · Co-author of the technical report</p>
-              </div>
-            </article>
-            <article class="writing-row" id="data-coverage">
-              <time>2026</time>
-              <div class="entry-main">
-                <div class="entry-type"><span>Research note</span></div>
-                <h3>
-                  <a href="./research/robosyn/index.html#data-coverage"
-                    >Which pairs of object placements survived filtering?</a
-                  >
-                </h3>
-                <p>Mixer task · An audit of 600 simulated demonstrations</p>
-              </div>
-            </article>
-            <article class="writing-row">
-              <time>2024</time>
-              <div class="entry-main">
-                <div class="entry-type"><span>Bachelor’s thesis</span></div>
-                <h3>
-                  <a
-                    href="./assets/project/Graduation_Project/%E9%99%88%E6%B5%B7%E5%B4%B4-%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%E7%AD%94%E8%BE%A9.pdf"
-                    >Design and implementation of a knowledge-graph system for patent valuation</a
-                  >
-                </h3>
-                <p>Haiwei Chen · Southwest Jiaotong University · Thesis defense</p>
-              </div>
-            </article>
-          </div>
-        </section>
         <section id="honors" class="section" aria-labelledby="honors-title">
           <div class="section-name">
             <h2 id="honors-title">Qualifications</h2>
@@ -409,24 +450,6 @@
                 </dl>
               </div>
             </details>
-            <details class="reveal record-group" id="patents">
-              <summary>Patents</summary>
-              <div class="reveal-body">
-                <dl class="records">
-                  <dt><a href="https://eureka.patsnap.com/patent/CN120466783B">CN120466783B</a></dt>
-                  <dd>
-                    <strong>Grant published September 11, 2026 · first inventor.</strong> Selecting a
-                    quiet OTA update window for an air conditioner using operating history, environmental
-                    data and incoming controls.
-                  </dd>
-                  <dt><a href="https://patents.google.com/patent/CN120751358A/en">CN120751358A</a></dt>
-                  <dd>
-                    <strong>Application published October 3, 2025 · first inventor.</strong> Writing
-                    control parameters through NFC and validating the packet before applying the update.
-                  </dd>
-                </dl>
-              </div>
-            </details>
             <details class="reveal record-group" id="skills">
               <summary>Technical skills</summary>
               <div class="reveal-body">
@@ -449,7 +472,7 @@
       </main>
       <footer id="contact">
         <div>
-          <p>Open to internships in robot learning and manipulation.</p>
+          <p>Open to internships and collaborations in embodied AI.</p>
           <a href="mailto:chenhaiwai@foxmail.com">chenhaiwai@foxmail.com</a>
         </div>
         <div class="footer-actions">

@@ -2,6 +2,8 @@
 assets/videos/
 *.mp4
 !assets/project/robosyn-demo.mp4
+!assets/project/robosyn-motion.mp4
+!assets/project/openvla-motion.mp4
 
 # 内部文档与参考资料（不需上线）
 应届生转正述职-陈海崴.pdf

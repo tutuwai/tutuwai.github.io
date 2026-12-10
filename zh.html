@@ -15,25 +15,24 @@
       property="og:description"
       content="陈海崴，中国科学院计算技术研究所硕士。机器人操作策略训练、真机评测、研究报告与嵌入式项目。"
     />
-    <meta property="og:image" content="https://tutuwai.github.io/assets/images/piper-plate.webp" />
+    <meta property="og:image" content="https://tutuwai.github.io/assets/images/haiwei-photo.webp" />
     <meta property="og:url" content="https://tutuwai.github.io/zh.html" />
     <link rel="canonical" href="https://tutuwai.github.io/zh.html" />
     <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/" />
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/zh.html" />
     <link rel="icon" type="image/webp" href="./assets/images/haiwei-portrait.webp" />
     <link rel="stylesheet" href="./assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./assets/css/home.css?v=paper-plate2" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=academic3" />
     <script defer src="./assets/profile.js?v=grid3"></script>
+    <script defer src="./assets/project-previews.js"></script>
   </head>
   <body data-project-page="./research/robosyn/zh.html">
     <a class="skip" href="#main">跳到正文</a>
     <div class="page">
       <header class="mast">
-        <a class="wordmark" href="#main" aria-label="陈海崴，回到页首"
-          ><span class="monogram" aria-hidden="true">hc</span><span lang="zh-CN">陈海崴</span></a
-        >
+        <a class="wordmark" href="#main">陈海崴</a>
         <nav aria-label="主页导航">
-          <a href="#projects">项目</a><a href="#about">经历</a>
+          <a href="#writing">研究</a><a href="#projects">项目</a><a href="#about">经历</a>
           <a href="./Resume.pdf" type="application/pdf" hreflang="zh-CN"
             >简历 PDF <span aria-hidden="true">↗</span></a
           >
@@ -45,56 +44,132 @@
       <main id="main">
         <section class="hero" aria-labelledby="name">
           <div class="intro">
-            <p class="field" lang="en">Robot learning &amp; manipulation</p>
-            <h1 id="name" lang="en">Haiwei Chen</h1>
+            <p class="field">具身智能 · 机器人学习</p>
+            <h1 id="name" lang="en">Haiwei Chen <span lang="zh-CN">陈海崴</span></h1>
             <p class="lead">
-              我在中国科学院计算技术研究所读人工智能硕士，研究如何把仿真中学到的操作迁移到真实的双臂机器人上。
+              我在中国科学院计算技术研究所攻读人工智能硕士，导师是陈云霁。我关注具身智能体如何从数据中学习并在真实环境中行动，近期工作涉及机器人学习、仿真和真机部署。
             </p>
-            <p class="previous">导师陈云霁。此前在小米开发量产空调固件。</p>
+            <p class="previous">此前，我在小米从事量产固件研发。</p>
             <div class="links">
-              <a href="mailto:chenhaiwai@foxmail.com">Email <span aria-hidden="true">↗</span></a
-              ><a href="https://github.com/tutuwai">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="mailto:chenhaiwai@foxmail.com">邮箱</a>
+              <a href="https://github.com/tutuwai">GitHub</a>
+              <a href="./Resume.pdf" type="application/pdf">简历 PDF</a>
             </div>
           </div>
-          <figure class="plate">
-            <a
-              class="visual"
-              href="https://github.com/agilexrobotics/piper_ros/tree/noetic/src/piper_description"
-              ><img
-                width="900"
-                height="836"
-                src="./assets/images/piper-studio.webp"
-                alt="根据 AgileX 机械模型渲染的 PiPER，侧面可见关节与张开的双指夹爪。"
-              />
-              <span class="projections" aria-hidden="true">
-                <span><img src="./assets/images/piper-elevation.webp" alt="" />侧视</span>
-                <span><img src="./assets/images/piper-plan.webp" alt="" />俯视</span>
-              </span>
-            </a>
-            <figcaption>
-              <span>PiPER 机械臂 · 模型渲染</span
-              ><a
-                href="https://github.com/agilexrobotics/piper_ros/tree/noetic/src/piper_description"
-                lang="en"
-                >AgileX Robotics ↗</a
-              >
-            </figcaption>
-          </figure>
+          <img
+            class="portrait"
+            src="./assets/images/haiwei-photo.webp"
+            width="510"
+            height="700"
+            alt="陈海崴的照片"
+          />
+        </section>
+        <section id="writing" class="section" aria-labelledby="writing-title">
+          <div class="section-name">
+            <h2 id="writing-title">研究成果</h2>
+            <span lang="en">Research &amp; patents</span>
+          </div>
+          <div class="writing-list">
+            <article class="writing-row" id="team-report">
+              <div class="entry-main">
+                <h3>
+                  <a href="./research/robosyn/zh.html#team-report"
+                    >面向 RoboSynChallenge 的合成数据覆盖与 π0.5 两阶段适配</a
+                  >
+                </h3>
+                <p class="authors">
+                  Zeshi Zhang, Yihang Zhang, <strong>Haiwei Chen</strong>, Xinzhe Wei, Haoxuan Wu
+                </p>
+                <p>团队技术报告 · NeurIPS 2026 RoboSynChallenge</p>
+                <div class="resource-links">
+                  <a href="./research/robosyn/zh.html#team-report">报告摘要</a>
+                  <a href="./research/robosyn/zh.html#results">比赛结果</a>
+                  <a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT"
+                    >模型权重</a
+                  >
+                </div>
+              </div>
+              <time datetime="2026">2026</time>
+            </article>
+          </div>
+          <div class="patents" id="patents">
+            <h3>发明专利</h3>
+            <article class="writing-row">
+              <div class="entry-main">
+                <h4><a href="https://eureka.patsnap.com/patent/CN120466783B">空调静默 OTA 升级</a></h4>
+                <p>CN120466783B · 已授权 · 第一发明人</p>
+              </div>
+              <time datetime="2026-09-11">2026</time>
+            </article>
+            <article class="writing-row">
+              <div class="entry-main">
+                <h4>
+                  <a href="https://patents.google.com/patent/CN120751358A/zh">基于 NFC 的控制参数升级</a>
+                </h4>
+                <p>CN120751358A · 申请已公开 · 第一发明人</p>
+              </div>
+              <time datetime="2025-10-03">2025</time>
+            </article>
+          </div>
+          <details class="reveal related-writing">
+            <summary>实验笔记与毕业设计</summary>
+            <div class="writing-list">
+              <article class="writing-row" id="data-coverage">
+                <time>2026</time>
+                <div class="entry-main">
+                  <div class="entry-type"><span>实验笔记</span></div>
+                  <h3>
+                    <a href="./research/robosyn/zh.html#data-coverage"
+                      >示范筛选后，还剩下哪些双物体摆位？</a
+                    >
+                  </h3>
+                  <p>搅拌器任务 · 600 条仿真示范的数据复盘</p>
+                </div>
+              </article>
+              <article class="writing-row">
+                <time>2024</time>
+                <div class="entry-main">
+                  <div class="entry-type"><span>本科毕业设计</span></div>
+                  <h3>
+                    <a
+                      href="./assets/project/Graduation_Project/%E9%99%88%E6%B5%B7%E5%B4%B4-%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%E7%AD%94%E8%BE%A9.pdf"
+                      >一种基于知识图谱的专利价值分析系统设计实现</a
+                    >
+                  </h3>
+                  <p>陈海崴 · 西南交通大学 · 毕业答辩</p>
+                </div>
+              </article>
+            </div>
+          </details>
         </section>
         <section id="projects" class="section" aria-labelledby="project-title">
           <div class="section-name">
             <h2 id="project-title">代表项目</h2>
-            <span lang="en">Selected work</span>
+            <button
+              class="motion-toggle"
+              type="button"
+              hidden
+              data-play="播放预览"
+              data-pause="暂停预览"
+            >
+              播放预览
+            </button>
           </div>
           <div class="entries">
             <a id="robosynchallenge" class="entry" href="./research/robosyn/zh.html">
-              <img
-                width="104"
-                height="64"
-                loading="lazy"
-                src="./assets/project/piper-handover.webp"
-                alt="真机双臂在桌面上方交接笔"
-              />
+              <video
+                class="project-preview"
+                width="400"
+                height="266"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="./assets/project/robosyn-basket.webp"
+                aria-hidden="true"
+              >
+                <source src="./assets/project/robosyn-motion.mp4" type="video/mp4" />
+              </video>
               <div>
                 <h3 lang="en">RoboSynChallenge</h3>
                 <p>NeurIPS 双臂操作挑战赛 · 决赛银奖</p>
@@ -102,13 +177,19 @@
               <time datetime="2026">2026</time><span class="arrow" aria-hidden="true">↗</span>
             </a>
             <a id="openvla" class="entry" href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning">
-              <img
-                width="104"
-                height="64"
-                loading="lazy"
-                src="./assets/images/previews/openvla.webp"
-                alt="RoboTwin 双臂敲击方块的仿真画面"
-              />
+              <video
+                class="project-preview"
+                width="400"
+                height="266"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="./assets/images/previews/openvla.webp"
+                aria-hidden="true"
+              >
+                <source src="./assets/project/openvla-motion.mp4" type="video/mp4" />
+              </video>
               <div>
                 <h3 lang="en">OpenVLA-OFT × RoboTwin</h3>
                 <p>双臂仿真训练 · 测试成功率 83%</p>
@@ -316,51 +397,6 @@
             </details>
           </div>
         </section>
-        <section id="writing" class="section" aria-labelledby="writing-title">
-          <div class="section-name">
-            <h2 id="writing-title">技术写作</h2>
-            <span lang="en">Writing</span>
-          </div>
-          <div class="writing-list">
-            <article class="writing-row" id="team-report">
-              <time>2026</time>
-              <div class="entry-main">
-                <div class="entry-type"><span>团队技术报告</span></div>
-                <h3>
-                  <a href="./research/robosyn/zh.html#team-report"
-                    >合成示范的摆位覆盖与 π0.5 两阶段适配</a
-                  >
-                </h3>
-                <p>RoboSynChallenge 团队 · 技术报告共同作者</p>
-              </div>
-            </article>
-            <article class="writing-row" id="data-coverage">
-              <time>2026</time>
-              <div class="entry-main">
-                <div class="entry-type"><span>实验笔记</span></div>
-                <h3>
-                  <a href="./research/robosyn/zh.html#data-coverage"
-                    >示范筛选后，还剩下哪些双物体摆位？</a
-                  >
-                </h3>
-                <p>搅拌器任务 · 600 条仿真示范的数据复盘</p>
-              </div>
-            </article>
-            <article class="writing-row">
-              <time>2024</time>
-              <div class="entry-main">
-                <div class="entry-type"><span>本科毕业设计</span></div>
-                <h3>
-                  <a
-                    href="./assets/project/Graduation_Project/%E9%99%88%E6%B5%B7%E5%B4%B4-%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%E7%AD%94%E8%BE%A9.pdf"
-                    >一种基于知识图谱的专利价值分析系统设计实现</a
-                  >
-                </h3>
-                <p>陈海崴 · 西南交通大学 · 毕业答辩</p>
-              </div>
-            </article>
-          </div>
-        </section>
         <section id="honors" class="section" aria-labelledby="honors-title">
           <div class="section-name">
             <h2 id="honors-title">荣誉与技能</h2>
@@ -381,23 +417,6 @@
                   </dd>
                   <dt>2021</dt>
                   <dd>西南交通大学三等综合奖学金、优秀学生干部。</dd>
-                </dl>
-              </div>
-            </details>
-            <details class="reveal record-group" id="patents">
-              <summary>发明专利</summary>
-              <div class="reveal-body">
-                <dl class="records">
-                  <dt><a href="https://eureka.patsnap.com/patent/CN120466783B">CN120466783B</a></dt>
-                  <dd>
-                    <strong>第一发明人 · 2026.09.11 授权公告。</strong>空调静默 OTA
-                    升级。根据历史运行与环境数据预测空闲时段，再根据控制指令动态调整升级窗口。
-                  </dd>
-                  <dt><a href="https://patents.google.com/patent/CN120751358A/zh">CN120751358A</a></dt>
-                  <dd>
-                    <strong>第一发明人 · 2025.10.03 公开。</strong>空调控制参数升级。终端通过 NFC
-                    下发控制参数，经数据包校验后写入。
-                  </dd>
                 </dl>
               </div>
             </details>
@@ -423,7 +442,7 @@
       </main>
       <footer id="contact">
         <div>
-          <p>正在寻找机器人学习与具身操作方向的实习。</p>
+          <p>欢迎交流具身智能相关的实习与合作机会。</p>
           <a href="mailto:chenhaiwai@foxmail.com">chenhaiwai@foxmail.com</a>
         </div>
         <div class="footer-actions">
