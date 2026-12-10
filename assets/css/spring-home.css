@@ -88,39 +88,12 @@ body {
     transform: scale(1.2);
 }
 
-.profile-photos {
-    width: min(270px, 100%);
-    margin-inline: auto;
-    text-align: left;
-}
-
-.profile-photo {
-    display: block;
-    color: #245b88;
-}
-
-.profile-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 4px;
-}
-
-.profile-photo-secondary {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-top: 0.55rem;
-    font-size: 0.88rem;
-    text-decoration: none;
-}
-
-.profile-photo-secondary img {
-    width: 76px;
-}
-
-.profile-photo-secondary:hover span {
-    text-decoration: underline;
+.avatar-img {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3498db;
 }
 
 /* Section样式 */
@@ -435,6 +408,11 @@ section {
 
     .chinese-name {
         font-size: 1.4rem;
+    }
+
+    .avatar-img {
+        width: 200px;
+        height: 200px;
     }
 
     .institution-table {
