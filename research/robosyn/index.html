@@ -7,13 +7,13 @@
     <title>RoboSynChallenge · Bimanual manipulation on real hardware</title>
     <meta
       name="description"
-      content="The PiPER ten-task platform, a 46-second robot demonstration, bell trials and an analysis of synthetic data coverage."
+      content="RoboSynChallenge 2026 finals silver award. Results from three real-robot tasks, a ten-task PiPER deployment platform and recordings of bimanual manipulation."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="RoboSynChallenge · Bimanual manipulation on real hardware" />
     <meta
       property="og:description"
-      content="The PiPER ten-task platform, a 46-second robot demonstration, bell trials and an analysis of synthetic data coverage."
+      content="RoboSynChallenge 2026 finals silver award. Results from three real-robot tasks, a ten-task PiPER deployment platform and recordings of bimanual manipulation."
     />
     <meta property="og:image" content="https://tutuwai.github.io/assets/project/robosyn-demo-poster.webp" />
     <meta property="og:url" content="https://tutuwai.github.io/research/robosyn/" />
@@ -22,7 +22,7 @@
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
     <link rel="icon" type="image/webp" href="../../assets/images/haiwei-portrait.webp" />
     <link rel="stylesheet" href="../../assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./project.css?v=studio4" />
+    <link rel="stylesheet" href="./project.css?v=finals1" />
     <script defer src="../../assets/profile.js?v=folio1"></script>
     <script defer src="../../assets/sequence.js?v=5"></script>
   </head>
@@ -57,9 +57,10 @@
           <span>Team report co-author<br />PiPER platform and deployment</span>
         </p>
         <div class="project-materials">
+          <a href="#results">Finals results</a>
           <a href="#team-report">Report summary</a>
           <a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT">Model weights</a>
-          <a href="../../assets/project/bell-2026-11-10.csv" download>Trial log CSV</a>
+          <a href="../../assets/project/bell-2026-11-10.csv" download>Bell practice log</a>
         </div>
       </header>
       <section id="demo" class="project-screen" aria-label="Hardware demonstration">
@@ -100,59 +101,67 @@
         <section id="method">
           <h2>Platform and method</h2>
           <p>
-            I built the PiPER deployment and evaluation system for all ten tasks, synchronizing three RGB
-            views, 14-dimensional robot state and CAN commands. I generated 1,000 simulation demonstrations
-            for table rearrangement and tuned the number of actions sent to the arms from each predicted
-            chunk.
+            We built a failure-driven training loop for ten bimanual tasks. We traced failed runs back to
+            the expert scripts, revised them and screened the resulting trajectories using both images and
+            actions before fine-tuning π0.5. Across development, the team generated more than 20,000
+            simulated trajectories in EmbodiChain.
           </p>
           <p>
-            The policy takes an overhead image and two wrist views and predicts a chunk of 50 actions. Each
-            task has its own execution prefix before another observation is used for inference.
+            I aligned three RGB views, the 14-dimensional robot state and the action sequences for training.
+            We began with alignment pretraining, mixed in real-robot demonstrations, then fine-tuned for
+            individual tasks. During training we sometimes withheld the robot state or the overhead view to
+            help the policy cope with missing observations.
+          </p>
+          <p>
+            I built the PiPER deployment and evaluation system for all ten tasks. Bypassing video decoding
+            and frame buffering brought inference time to 0.28 seconds per 50-action chunk. Minimum-jerk
+            smoothing and a 0.3-radian limit per joint step reduced the frequency of direction reversals
+            by 69%. I tuned the gripper closing threshold and hysteresis for each task.
           </p>
         </section>
         <section id="team-report">
           <p class="study-type">Team technical report summary</p>
           <h2>Synthetic data coverage and two-stage adaptation</h2>
           <p>
-            Each task used 1,000 simulated trajectories and 60 official real-robot demonstrations. Our
-            scripted expert succeeded more often at some object placements, so those placements dominated
-            the training set. We randomized object and camera poses and lighting, then used Qwen offline to
-            select demonstrations with the aim of reducing the bias toward common placements.
+            For the training runs in our team report, each task used 1,000 simulated trajectories and
+            60 official real-robot demonstrations. Our scripted expert succeeded more often at some object
+            placements, so those placements dominated the training set. We varied object and camera poses
+            and lighting, then used Qwen offline to select demonstrations.
           </p>
           <p>
-            We observed improvements at some placements near the edge of the sampled region. Continued
-            training on real demonstrations sometimes hurt performance at other placements, so we used that
-            second stage selectively. I co-authored the report, built the ten-task deployment platform, and
-            generated the table-rearrangement simulations.
-          </p>
-          <p>
-            The first stage mixed simulated and real demonstrations at a 77:23 sampling ratio to fine-tune
-            π0.5. For selected tasks, the team continued training on real demonstrations alone.
+            We mixed simulated and real demonstrations at a 77:23 sampling ratio to fine-tune π0.5.
+            For selected tasks, we continued training on real demonstrations alone. We saw improvements
+            at some edge placements and regressions at others. I co-authored the report and generated
+            the table-rearrangement simulations.
           </p>
         </section>
         <section id="results">
-          <h2>Evaluation</h2>
-          <div class="trial-result">
-            <div class="trial-count">20<span>/</span>20</div>
-            <div>
-              <h3>Bell ringing · Hardware grid test</h3>
-              <p>
-                On November 10, 2026, the team ran one trial at each position on a 4 × 5 grid. With π0.5 and
-                a left-arm press-depth correction, the operator marked all 20 trials as successful.
-              </p>
-              <a href="../../assets/project/bell-2026-11-10.csv" download
-                >Download the 20 placement records (CSV)</a
-              >
-            </div>
-          </div>
+          <h2>Competition results</h2>
+          <p>Our team won silver in the finals. I led three of the real-robot tasks.</p>
+          <table class="finals-scores">
+            <caption>Real-robot finals</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">Score</th><th scope="col">Task rank</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Table rearrangement</th><td>20/20</td><td>1st outright</td></tr>
+              <tr><th scope="row">Basket handling</th><td>20/20</td><td>1st outright</td></tr>
+              <tr><th scope="row">Water pouring</th><td>15/20</td><td>Tied for 1st</td></tr>
+            </tbody>
+          </table>
+          <h3>Simulation preliminaries</h3>
           <p>
-            Our team placed third out of 47 in the simulation preliminaries. The pipette task I led ranked
-            first by overall score for that task in the same round.
+            Our team placed third out of 47 teams. The pipette task I led ranked first by overall score
+            for that task.
           </p>
           <div class="resource-links">
-            <a href="https://robosyn-bench.net/#/leaderboard">Team standings</a
-            ><a href="https://robosyn-bench.net/#/leaderboard/manipulate_pipette">Pipette standings</a>
+            <a href="https://robosyn-bench.net/#/leaderboard">Preliminary team standings</a>
+            <a href="https://robosyn-bench.net/#/leaderboard/manipulate_pipette">Pipette standings</a>
           </div>
+          <h3>Bell ringing in practice</h3>
+          <p>
+            On November 10, we tested π0.5 with a left-arm press-depth correction on a 4 × 5 grid, ringing
+            the bell once at each placement. The operator recorded 20 successes in 20 practice trials.
+            <a href="../../assets/project/bell-2026-11-10.csv" download>Download the trial log (CSV)</a>.
+          </p>
         </section>
         <section id="replays">
           <h2>Ten tasks, frame by frame</h2>

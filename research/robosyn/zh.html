@@ -7,13 +7,13 @@
     <title>RoboSynChallenge · 十项双臂操作任务的真机部署与评测</title>
     <meta
       name="description"
-      content="PiPER 双臂平台的十项操作任务、46 秒真机演示、按铃评测与合成数据复盘。"
+      content="RoboSynChallenge 2026 决赛银奖。记录三项决赛真机成绩、十任务 PiPER 双臂部署平台与实机回放。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="RoboSynChallenge · 十项双臂操作任务的真机部署与评测" />
     <meta
       property="og:description"
-      content="PiPER 双臂平台的十项操作任务、46 秒真机演示、按铃评测与合成数据复盘。"
+      content="RoboSynChallenge 2026 决赛银奖。记录三项决赛真机成绩、十任务 PiPER 双臂部署平台与实机回放。"
     />
     <meta property="og:image" content="https://tutuwai.github.io/assets/project/robosyn-demo-poster.webp" />
     <meta property="og:url" content="https://tutuwai.github.io/research/robosyn/zh.html" />
@@ -22,7 +22,7 @@
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
     <link rel="icon" type="image/webp" href="../../assets/images/haiwei-portrait.webp" />
     <link rel="stylesheet" href="../../assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./project.css?v=studio4" />
+    <link rel="stylesheet" href="./project.css?v=finals1" />
     <script defer src="../../assets/profile.js?v=folio1"></script>
     <script defer src="../../assets/sequence.js?v=5"></script>
   </head>
@@ -57,9 +57,10 @@
           <span>团队技术报告共同作者<br />PiPER 真机平台与部署</span>
         </p>
         <div class="project-materials">
+          <a href="#results">决赛成绩</a>
           <a href="#team-report">报告摘要</a>
           <a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT">模型权重</a>
-          <a href="../../assets/project/bell-2026-11-10.csv" download>评测记录 CSV</a>
+          <a href="../../assets/project/bell-2026-11-10.csv" download>按铃练习记录</a>
         </div>
       </header>
       <section id="demo" class="project-screen" aria-label="真机演示">
@@ -99,50 +100,48 @@
         <section id="method">
           <h2>平台与方法</h2>
           <p>
-            我搭建了覆盖十项任务的 PiPER 双臂真机部署与评测平台，接入三视角 RGB、14
-            维关节及夹爪状态、模型推理与 CAN 控制。为桌面整理生成 1,000
-            条仿真示范，并按任务调整每次推理后实际执行的动作步数与阶段规则。
+            我们针对十项双臂任务复盘失败回合，修订专家脚本，再结合图像和动作筛选轨迹，用来微调 π0.5。整个开发期间，团队基于 EmbodiChain 生成了超过 20,000 条仿真轨迹。
           </p>
           <p>
-            策略从顶视和双腕画面读取当前状态，预测一个 50
-            步的动作块。执行其中多少步取决于任务，平台会在取得新观测后重新推理。
+            我负责对齐三视角 RGB、14 维本体状态与动作序列。训练从对齐预训练开始，随后混入真机示范共训，最后针对单项任务专训。我们在训练时随机移除本体状态或顶视图像，让策略在观测缺失时也能利用其余信息。
+          </p>
+          <p>
+            我搭建了覆盖十项任务的 PiPER 双臂真机部署与评测平台，跳过视频解码和帧缓存后，每个 50 步动作块的推理用时为 0.28 秒。通过最小加加速度平滑和 0.3 弧度的关节单步限幅，关节运动方向的反转频率降低了 69%。我也按任务调整了夹爪闭合阈值与迟滞控制。
           </p>
         </section>
         <section id="team-report">
           <p class="study-type">团队技术报告摘要</p>
           <h2>合成数据覆盖与两阶段适配</h2>
           <p>
-            每项任务使用 1,000 条仿真轨迹和 60
-            条官方真机示范。专家脚本在部分摆位更容易成功，这些摆位在训练集中也就出现得更频繁。团队随机化物体位姿、相机和光照，再用
-            Qwen 离线筛选示范，希望减少常见摆位在训练集中的占比。
+            团队技术报告中的训练配置为每项任务 1,000 条仿真轨迹和 60 条官方真机示范。专家脚本在部分摆位更容易成功，这些摆位在训练集中也出现得更频繁。我们随机化物体位姿、相机和光照，再用 Qwen 离线筛选示范。
           </p>
           <p>
-            我们在部分边界摆位上观察到改善。仅用真机示范继续训练，有时会削弱策略对其他摆位的适应能力，因此只在部分任务上采用第二阶段。报告记录了这些定性观察。我是报告共同作者，负责十任务真机平台与部署，并为桌面整理生成仿真轨迹。
-          </p>
-          <p>
-            第一阶段按 77∶23 混合采样仿真与真机示范，微调 π0.5。第二阶段在选定的任务上仅使用真机示范续训。
+            我们按 77∶23 混合采样仿真与真机示范来微调 π0.5，部分任务随后仅用真机示范续训。部分边界摆位的表现有所改善，其他摆位有时出现退化。我参与撰写了技术报告，并负责生成桌面整理任务的仿真轨迹。
           </p>
         </section>
         <section id="results">
-          <h2>评测结果</h2>
-          <div class="trial-result">
-            <div class="trial-count">20<span>/</span>20</div>
-            <div>
-              <h3>按铃任务 · 真机摆位测试</h3>
-              <p>
-                2026 年 11 月 10 日，在 4 行 × 5 列网格中，每个摆位测试一次。使用 π0.5
-                和左臂下压补偿，操作员判定 20 次均成功。
-              </p>
-              <a href="../../assets/project/bell-2026-11-10.csv" download
-                >查看 20 个摆位的逐次记录（CSV）</a
-              >
-            </div>
-          </div>
-          <p>团队在 47 支参赛队中取得仿真预赛第 3 名。我负责的移液器任务在该轮单项综合排名第 1。</p>
+          <h2>比赛成绩</h2>
+          <p>团队获得决赛银奖。我主要负责其中三项真机任务。</p>
+          <table class="finals-scores">
+            <caption>决赛真机评测</caption>
+            <thead><tr><th scope="col">任务</th><th scope="col">得分</th><th scope="col">单项排名</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">餐桌整理</th><td>20/20</td><td>独占第 1</td></tr>
+              <tr><th scope="row">提篮</th><td>20/20</td><td>独占第 1</td></tr>
+              <tr><th scope="row">倒水</th><td>15/20</td><td>并列第 1</td></tr>
+            </tbody>
+          </table>
+          <h3>仿真预赛</h3>
+          <p>团队在 47 支参赛队中排名第 3。我负责的移液器任务在该轮单项综合排名第 1。</p>
           <div class="resource-links">
-            <a href="https://robosyn-bench.net/#/leaderboard">团队排名</a
-            ><a href="https://robosyn-bench.net/#/leaderboard/manipulate_pipette">移液器单项成绩</a>
+            <a href="https://robosyn-bench.net/#/leaderboard">预赛团队排名</a>
+            <a href="https://robosyn-bench.net/#/leaderboard/manipulate_pipette">移液器单项成绩</a>
           </div>
+          <h3>按铃任务的练习记录</h3>
+          <p>
+            11 月 10 日，我们用 π0.5 和左臂下压补偿在 4 行 × 5 列的网格上测试按铃，每个摆位测试一次，操作员记录 20 次练习全部成功。
+            <a href="../../assets/project/bell-2026-11-10.csv" download>下载逐次记录（CSV）</a>。
+          </p>
         </section>
         <section id="replays">
           <h2>十项任务的逐帧回放</h2>
