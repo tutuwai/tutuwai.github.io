@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#1a1b18" />
     <title>RoboSynChallenge · Bimanual manipulation on real hardware</title>
     <meta
       name="description"
@@ -15,16 +15,17 @@
       property="og:description"
       content="RoboSynChallenge 2026 finals silver award. Results from three real-robot tasks, a ten-task PiPER deployment platform and recordings of bimanual manipulation."
     />
-    <meta property="og:image" content="https://tutuwai.github.io/assets/project/robosyn-demo-poster.webp" />
+    <meta property="og:image" content="https://tutuwai.github.io/assets/project/piper-handover.webp" />
     <meta property="og:url" content="https://tutuwai.github.io/research/robosyn/" />
     <link rel="canonical" href="https://tutuwai.github.io/research/robosyn/" />
     <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/research/robosyn/" />
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
     <link rel="icon" type="image/webp" href="../../assets/images/haiwei-portrait.webp" />
     <link rel="stylesheet" href="../../assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./project.css?v=finals1" />
+    <link rel="stylesheet" href="./project.css?v=gallery1" />
     <script defer src="../../assets/profile.js?v=folio1"></script>
     <script defer src="../../assets/sequence.js?v=5"></script>
+    <script defer src="gallery.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -46,23 +47,32 @@
     </header>
     <main id="main" class="case-page">
       <header class="project-title">
-        <p class="project-venue">
-          <span>NeurIPS competition</span>
-          <span class="venue-date"><time datetime="2026-08">August</time>–<time datetime="2026-11">November 2026</time></span>
-        </p>
-        <h1>RoboSyn<span class="title-suffix">Challenge</span></h1>
-        <p class="project-subtitle">Ten bimanual manipulation tasks on real hardware</p>
-        <p class="project-author">
-          <a href="../../index.html">Haiwei Chen</a>
-          <span>Team report co-author<br />PiPER platform and deployment</span>
-        </p>
-        <div class="project-materials">
-          <a href="#results">Finals results</a>
-          <a href="#team-report">Report summary</a>
-          <a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT">Model weights</a>
-          <a href="../../assets/project/bell-2026-11-10.csv" download>Bell practice log</a>
+        <div class="title-copy">
+          <p class="project-venue"><span>NeurIPS competition</span><span><time datetime="2026-08">Aug</time>–<time datetime="2026-11">Nov 2026</time></span></p>
+          <h1 lang="en">RoboSyn<span>Challenge</span></h1>
+          <p class="project-subtitle">Ten bimanual manipulation tasks on real hardware</p>
+          <p class="project-author"><a href="../../index.html">Haiwei Chen</a><span>PiPER deployment · Team report co-author</span></p>
+          <div class="hero-links"><a href="#demo">Watch the film <span aria-hidden="true">↓</span></a><a href="#results">Finals results</a></div>
         </div>
+        <figure class="field-gallery" aria-label="Photographs from the real-robot evaluation">
+          <div class="field-images">
+            <img src="../../assets/project/piper-handover.webp" width="720" height="480" alt="Two PiPER arms meet above the table to pass a pen." data-caption="Pen handover" fetchpriority="high">
+            <img src="./grippers.webp" width="720" height="480" alt="A close view of the grippers and wrist cameras." data-caption="Grippers and wrist cameras" hidden loading="lazy">
+            <img src="./table.webp" width="640" height="480" alt="The overhead camera shows the utensils beside the plate." data-caption="Table rearrangement · Overhead view" hidden loading="lazy">
+          </div>
+          <figcaption class="gallery-caption">
+            <span class="photo-info" aria-live="polite" aria-atomic="true"><span class="photo-position" hidden>01 / 03</span><span class="photo-name">Pen handover</span></span>
+            <span class="photo-controls" hidden><button type="button" aria-label="Previous photo" data-step="-1">←</button><button type="button" aria-label="Next photo" data-step="1">→</button></span>
+          </figcaption>
+        </figure>
       </header>
+      <div class="contents project-contents">
+        <nav aria-label="Project contents">
+            <a href="#demo">Robot demo</a><a href="#method">Platform & method</a
+            ><a href="#team-report">Report summary</a><a href="#results">Evaluation</a
+            ><a href="#replays">Task recordings</a><a href="#data-coverage">Data retrospective</a>
+          </nav>
+      </div>
       <section id="demo" class="project-screen" aria-label="Hardware demonstration">
         <figure>
           <video
@@ -90,13 +100,6 @@
           </figcaption>
         </figure>
       </section>
-      <div class="contents project-contents">
-        <nav aria-label="Project contents">
-            <a href="#demo">Robot demo</a><a href="#method">Platform & method</a
-            ><a href="#team-report">Report summary</a><a href="#results">Evaluation</a
-            ><a href="#replays">Task recordings</a><a href="#data-coverage">Data retrospective</a>
-          </nav>
-      </div>
       <div class="project-reading">
         <section id="method">
           <h2>Platform and method</h2>
@@ -134,6 +137,7 @@
             at some edge placements and regressions at others. I co-authored the report and generated
             the table-rearrangement simulations.
           </p>
+          <p class="resource-links"><a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT">Final-round model weights ↗</a></p>
         </section>
         <section id="results">
           <h2>Competition results</h2>
