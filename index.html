@@ -1,511 +1,273 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>Haiwei Chen · Robot manipulation &amp; embedded systems</title>
-    <meta
-      name="description"
-      content="Haiwei Chen, MSc student at the Institute of Computing Technology, Chinese Academy of Sciences. Robot learning on real hardware, research reports and embedded systems."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Haiwei Chen · Robot manipulation &amp; embedded systems" />
-    <meta
-      property="og:description"
-      content="Haiwei Chen, MSc student at the Institute of Computing Technology, Chinese Academy of Sciences. Robot learning on real hardware, research reports and embedded systems."
-    />
-    <meta property="og:image" content="https://tutuwai.github.io/assets/images/haiwei-photo.webp" />
-    <meta property="og:url" content="https://tutuwai.github.io/" />
-    <link rel="canonical" href="https://tutuwai.github.io/" />
-    <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/zh.html" />
-    <link rel="icon" type="image/webp" href="./assets/images/haiwei-portrait.webp" />
-    <link rel="stylesheet" href="./assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./assets/css/home.css?v=academic3" />
-    <script defer src="./assets/profile.js?v=grid3"></script>
-    <script defer src="./assets/project-previews.js"></script>
-  </head>
-  <body data-project-page="./research/robosyn/index.html">
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="page">
-      <header class="mast">
-        <a class="wordmark" href="#main">Haiwei Chen</a>
-        <nav aria-label="Homepage navigation">
-          <a href="#writing">Research</a><a href="#projects">Projects</a><a href="#about">Experience</a>
-          <a href="./Resume.pdf" type="application/pdf" hreflang="zh-CN"
-            >CV (PDF) <span aria-hidden="true">↗</span></a
-          >
-          <a class="language" href="./zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换为中文"
-            >中文</a
-          >
-        </nav>
-      </header>
-      <main id="main">
-        <section class="hero" aria-labelledby="name">
-          <div class="intro">
-            <p class="field">Embodied AI &amp; robot learning</p>
-            <h1 id="name" lang="en">Haiwei Chen <span lang="zh-CN">陈海崴</span></h1>
-            <p class="lead">
-              I’m a master’s student at the Institute of Computing Technology, Chinese Academy of
-              Sciences, advised by Yunji Chen. I study how embodied agents learn from data and act in the
-              physical world. My recent work spans robot learning, simulation, and hardware deployment.
-            </p>
-            <p class="previous">Previously, I developed production firmware at Xiaomi.</p>
-            <div class="links">
-              <a href="mailto:chenhaiwai@foxmail.com">Email</a>
-              <a href="https://github.com/tutuwai">GitHub</a>
-              <a href="./Resume.pdf" type="application/pdf">CV (Chinese PDF)</a>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Haiwei Chen's Personal Website</title>
+    <meta name="description" content="Computer Science Student | Embodied AI | Embedded Systems Background">
+
+    <link rel="canonical" href="https://tutuwai.github.io/">
+    <link rel="stylesheet" href="./assets/css/spring-home.css">
+    <script defer src="./assets/legacy-home-links.js"></script>
+</head>
+
+<body>
+    <main class="page-content" id="main">
+        <div class="container">
+            <!-- 个人信息头部 -->
+            <div class="profile-header">
+                <table class="profile-table">
+                    <tr>
+                        <td class="profile-info">
+                            <h1 class="name">Haiwei Chen<span class="chinese-name">（陈海崴）</span></h1>
+                            <div class="badges">
+                                <img src="https://img.shields.io/badge/%F0%9F%8E%93-Computer%20Science%20Student-blue?style=flat-square" alt="Student Badge">
+                                <img src="https://img.shields.io/badge/%F0%9F%A6%BE-Embodied%20AI-green?style=flat-square" alt="Embodied AI Badge">
+                                <img src="https://img.shields.io/badge/%F0%9F%92%BB-Embedded%20Engineer-orange?style=flat-square" alt="Engineer Badge">
+                                <img src="https://img.shields.io/badge/%F0%9F%9A%97-Firmware%20%26%20OTA-red?style=flat-square" alt="Firmware Badge">
+                                <img src="https://img.shields.io/badge/%F0%9F%93%8A-Python%20%7C%20C%2FC%2B%2B-purple?style=flat-square" alt="Skills Badge">
+                            </div>
+
+                            <div class="status-updates">
+                                <p style="color: #3498db; margin: 0.3rem 0; font-size: 0.95rem;">📚 Preparing for graduate study in embodied intelligence</p>
+                                <p style="color: #3498db; margin: 0.3rem 0; font-size: 0.95rem;">🎓 Former Embedded Software Engineer at Xiaomi Home Appliances</p>
+                                <p style="color: #3498db; margin: 0.3rem 0; font-size: 0.95rem;">🚀 Focused on practical AI systems for real-world products</p>
+                            </div>
+
+                            <div class="contact-links" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <a href="mailto:chenhaiwai@foxmail.com" title="Email" style="display: inline-flex; align-items: center; font-size: 20px;">✉️</a>
+                                <a href="https://github.com/tutuwai" title="GitHub" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                    </svg>
+                                </a>
+                                <a href="javascript:void(0)" title="WeChat" onclick="openWechatModal()" style="display: inline-flex; align-items: center;">
+                                    <img src="./assets/images/wechat.png" alt="WeChat" width="20" height="20">
+                                </a>
+                                <a href="./Resume.pdf" title="Resume PDF" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center;">📄</a>
+                            </div>
+                        </td>
+                        <td class="profile-avatar">
+                            <img src="./assets/images/头像.jpg" alt="Haiwei Chen" class="avatar-img">
+                        </td>
+                    </tr>
+                </table>
             </div>
-          </div>
-          <img
-            class="portrait"
-            src="./assets/images/haiwei-photo.webp"
-            width="510"
-            height="700"
-            alt="Portrait of Haiwei Chen"
-          />
-        </section>
-        <section id="writing" class="section" aria-labelledby="writing-title">
-          <div class="section-name">
-            <h2 id="writing-title">Research &amp; patents</h2>
-            <span lang="zh-CN">研究成果与专利</span>
-          </div>
-          <div class="writing-list">
-            <article class="writing-row" id="team-report">
-              <div class="entry-main">
-                <h3>
-                  <a href="./research/robosyn/index.html#team-report"
-                    >Synthetic Data Coverage and Two-Stage Adaptation of π0.5 for RoboSynChallenge</a
-                  >
-                </h3>
-                <p class="authors">
-                  Zeshi Zhang, Yihang Zhang, <strong>Haiwei Chen</strong>, Xinzhe Wei, Haoxuan Wu
-                </p>
-                <p>Team technical report · NeurIPS 2026 RoboSynChallenge</p>
-                <div class="resource-links">
-                  <a href="./research/robosyn/index.html#team-report">Report summary</a>
-                  <a href="./research/robosyn/index.html#results">Competition results</a>
-                  <a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT"
-                    >Model checkpoints</a
-                  >
-                </div>
-              </div>
-              <time datetime="2026">2026</time>
-            </article>
-          </div>
-          <div class="patents" id="patents">
-            <h3>Patents</h3>
-            <article class="writing-row">
-              <div class="entry-main">
-                <h4>
-                  <a href="https://eureka.patsnap.com/patent/CN120466783B"
-                    >Silent software updates for air conditioners</a
-                  >
-                </h4>
-                <p>CN120466783B · Granted · First inventor</p>
-              </div>
-              <time datetime="2026-09-11">2026</time>
-            </article>
-            <article class="writing-row">
-              <div class="entry-main">
-                <h4>
-                  <a href="https://eureka.patsnap.com/patent/CN120751358A"
-                    >NFC-based control parameter updates</a
-                  >
-                </h4>
-                <p>CN120751358A · Published application · First inventor</p>
-              </div>
-              <time datetime="2025-10-03">2025</time>
-            </article>
-          </div>
-          <details class="reveal related-writing">
-            <summary>Research notes and thesis</summary>
-            <div class="writing-list">
-              <article class="writing-row" id="data-coverage">
-                <time>2026</time>
-                <div class="entry-main">
-                  <div class="entry-type"><span>Research note</span></div>
-                  <h3>
-                    <a href="./research/robosyn/index.html#data-coverage"
-                      >Which pairs of object placements survived filtering?</a
-                    >
-                  </h3>
-                  <p>Mixer task · An audit of 600 simulated demonstrations</p>
-                </div>
-              </article>
-              <article class="writing-row">
-                <time>2024</time>
-                <div class="entry-main">
-                  <div class="entry-type"><span>Bachelor’s thesis</span></div>
-                  <h3>
-                    <a
-                      href="./assets/project/Graduation_Project/%E9%99%88%E6%B5%B7%E5%B4%B4-%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%E7%AD%94%E8%BE%A9.pdf"
-                      >Design and implementation of a knowledge-graph system for patent valuation</a
-                    >
-                  </h3>
-                  <p>Haiwei Chen · Southwest Jiaotong University · Thesis defense</p>
-                </div>
-              </article>
-            </div>
-          </details>
-        </section>
-        <section id="projects" class="section" aria-labelledby="project-title">
-          <div class="section-name">
-            <h2 id="project-title">Selected work</h2>
-            <button
-              class="motion-toggle"
-              type="button"
-              hidden
-              data-play="Play previews"
-              data-pause="Pause previews"
-            >
-              Play previews
-            </button>
-          </div>
-          <div class="entries">
-            <a id="robosynchallenge" class="entry" href="./research/robosyn/index.html">
-              <video
-                class="project-preview"
-                width="400"
-                height="266"
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="./assets/project/robosyn-basket.webp"
-                aria-hidden="true"
-              >
-                <source src="./assets/project/robosyn-motion.mp4" type="video/mp4" />
-              </video>
-              <div>
-                <h3 lang="en">RoboSynChallenge</h3>
-                <p>NeurIPS bimanual manipulation challenge · Finals silver</p>
-              </div>
-              <time datetime="2026">2026</time><span class="arrow" aria-hidden="true">↗</span>
-            </a>
-            <a id="openvla" class="entry" href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning">
-              <video
-                class="project-preview"
-                width="400"
-                height="266"
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="./assets/images/previews/openvla.webp"
-                aria-hidden="true"
-              >
-                <source src="./assets/project/openvla-motion.mp4" type="video/mp4" />
-              </video>
-              <div>
-                <h3 lang="en">OpenVLA-OFT × RoboTwin</h3>
-                <p>Bimanual policy training · 83% success in simulation</p>
-              </div>
-              <time datetime="2026">2026</time><span class="arrow" aria-hidden="true">↗</span>
-            </a>
-            <a id="smart-car" class="entry" href="https://www.bilibili.com/video/BV1eRfGBgEpp/">
-              <img
-                width="104"
-                height="64"
-                loading="lazy"
-                src="./assets/images/previews/car.webp"
-                alt="Onboard camera and electronics on the competition vehicle"
-              />
-              <div>
-                <h3 lang="en">Intelligent Vehicle Competition</h3>
-                <p>Baidu Creative Track · National second prize</p>
-              </div>
-              <time datetime="2023">2023</time><span class="arrow" aria-hidden="true">↗</span>
-            </a>
-            <details class="reveal supplemental">
-              <summary>Project notes and demos</summary>
-              <div class="project-list">
-                <article class="project-note">
-                  <h3>RoboSynChallenge</h3>
-                  <p>
-                    Our team placed third in the global preliminaries and earned silver in the finals. I
-                    led the table rearrangement, basket handling and water pouring tasks. The first two
-                    each scored 20/20 for outright first place. Pouring scored 15/20 and tied for first.
-                  </p>
-                  <p>
-                    I aligned three camera views with the robot’s 14-dimensional state to fine-tune π0.5
-                    for the PiPER arms.
-                  </p>
-                  <div class="resource-links">
-                    <a href="./research/robosyn/index.html">Project page</a>
-                    <a href="./research/robosyn/index.html#demo">46-second film</a>
-                    <a href="./research/robosyn/index.html#results">Results</a>
-                    <a href="./research/robosyn/index.html?task=basket#recordings">Basket replay</a>
-                  </div>
-                </article>
-                <article class="project-note">
-                  <h3>OpenVLA-OFT × RoboTwin</h3>
-                  <p>
-                    I trained a robot to pick up a hammer and strike a randomly placed block. I generated
-                    over 500 expert demonstrations in RoboTwin and fine-tuned OpenVLA-OFT (7.5B) on four
-                    RTX 4090s. The policy reached an 83% success rate on the simulation test set.
-                  </p>
-                  <p>
-                    The arm sometimes repeated the same motion as it approached the block. While
-                    investigating those episodes, I found that the 25-step action-window sampler
-                    discarded the final 24 observation starts of each long trajectory. I kept those
-                    observations and filled the remaining action slots with the last recorded action.
-                  </p>
-                  <div class="resource-links">
-                    <a href="./assets/project/vla/cover.gif">Simulation replay</a
-                    ><a href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning">Training code</a
-                    ><a
-                      href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning/blob/56dfd56edae0aa235b73158e913f3ba2792f05f7/assets/files/%E4%BC%98%E5%8C%96%E5%89%8D.gif"
-                      >Before the fix</a
-                    ><a
-                      href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning/blob/56dfd56edae0aa235b73158e913f3ba2792f05f7/assets/files/%E4%BC%98%E5%8C%96%E5%90%8E.gif"
-                      >After the fix</a
-                    ><a
-                      href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning/blob/56dfd56edae0aa235b73158e913f3ba2792f05f7/envs/beat_block_hammer.py#L82-L87"
-                      >Success criterion</a
-                    >
-                  </div>
-                </article>
-                <article class="project-note">
-                  <h3>National Intelligent Vehicle Competition</h3>
-                  <p>
-                    I collected on-track images and deployed the detector on our competition vehicle.
-                    With distillation and pruning, our team took inference from 3 to 30 frames per second
-                    on the car.
-                  </p>
-                  <p>
-                    When commands came in rapid succession, the vehicle sometimes missed or misread them.
-                    I revised the serial protocol, used DMA interrupts for transmission and reception,
-                    and built a Vue3 interface to tune PID gains while watching the live video. A
-                    teammate implemented the Flask relay that forwarded commands to the STM32.
-                  </p>
-                  <div class="resource-links">
-                    <a href="https://www.bilibili.com/video/BV1eRfGBgEpp/">Watch the vehicle</a>
-                  </div>
-                </article>
-              </div>
-            </details>
-            <details class="reveal more-work">
-              <summary>More projects<span class="summary-note">HIL-SERL · Neo4j · ESP32</span></summary>
-              <div class="project-list">
-                <article id="hil-serl">
-                  <h3>HIL-SERL on PiPER</h3>
-                  <p>
-                    I adapted the Franka baseline for gear insertion. I converted 19 demonstrations into
-                    3,740 replay transitions, checked offline learner loading and validated the visual
-                    reward on hardware using gripper state and a three-frame check.
-                  </p>
-                </article>
-                <article id="knowledge-graph">
-                  <h3>Industry knowledge graph</h3>
-                  <p>
-                    I built a Django and Neo4j system for exploring industry-chain relationships, with
-                    Python data processing and an interactive Vue frontend.
-                  </p>
-                  <div class="resource-links">
-                    <a
-                      href="./assets/project/Graduation_Project/%E9%99%88%E6%B5%B7%E5%B4%B4-%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%E7%AD%94%E8%BE%A9.pdf"
-                      >Defense slides</a
-                    ><a href="https://github.com/tutuwai/industry-knowledge-graph-neo4j">Code</a
-                    ><a href="https://www.bilibili.com/video/BV1bwfVBvEZx/">Demo</a>
-                  </div>
-                </article>
-                <article id="metro-robot">
-                  <h3>Metro floating-slab cleaning robot</h3>
-                  <p>
-                    As electrical control lead, I designed an ESP32 main board integrating motor drivers
-                    and Wi-Fi for remotely steering the prototype beneath floating slabs.
-                  </p>
-                  <div class="resource-links">
-                    <a href="https://www.bilibili.com/video/BV1YRfGBgE7h/">Robot demo</a>
-                  </div>
-                </article>
-              </div>
-            </details>
-          </div>
-        </section>
-        <section id="about" class="section" aria-labelledby="background">
-          <div class="section-name">
-            <h2 id="background">Experience</h2>
-            <span lang="zh-CN">经历</span>
-          </div>
-          <div>
-            <dl class="history">
-              <div id="education">
-                <dt>2026.09 – present</dt>
-                <dd>
-                  <strong id="education-title">Institute of Computing Technology, CAS</strong>
-                  <p>MSc in Artificial Intelligence, expected June 2029 · Advisor: Yunji Chen</p>
-                </dd>
-              </div>
-              <div id="experience">
-                <dt>2024.06 – 2025.05</dt>
-                <dd>
-                  <strong id="work-title">Xiaomi · Embedded Software Engineer</strong>
-                  <p>Wuhan · Home Appliances Software Platform</p>
-                </dd>
-              </div>
-              <div id="undergraduate">
-                <dt>2020.09 – 2024.06</dt>
-                <dd>
-                  <strong id="undergraduate-title">Southwest Jiaotong University</strong>
-                  <p>
-                    School of Computing and Artificial Intelligence · BSc in Computer Science and
-                    Technology
-                  </p>
-                </dd>
-              </div>
-            </dl>
-            <details class="reveal work-details">
-              <summary>Firmware, radar and hardware validation</summary>
-              <div class="reveal-body">
+
+            <!-- Biography -->
+            <div class="biography" id="about" style="margin-top: 2rem;">
+                <h2 class="section-title">About Me</h2>
                 <p>
-                  I worked on production air-conditioner firmware and dual millimeter-wave radar. I
-                  scheduled the sensors and merged their detections so airflow could follow a person’s
-                  position.
+                    Hello, I am <strong>Haiwei Chen</strong>, a Computer Science graduate from Southwest Jiaotong University.
+                    After graduation, I worked as an embedded software engineer in Xiaomi's home appliances team.
+                    I am currently preparing for graduate study, focusing on embodied intelligence.
                 </p>
-                <ul class="contributions">
-                  <li>
-                    <strong>Production firmware.</strong> Led software iteration and cross-platform
-                    migration for two A-grade production projects and contributed to Xiaomi’s first
-                    overseas AC line. Reworked seven core modules and resolved more than 40 firmware
-                    defects, including OTA timing issues.
-                  </li>
-                  <li>
-                    <strong>Dual-radar sensing.</strong> Designed the MCU serial protocol for two
-                    millimeter-wave radars. Time-shared the sensors to reduce interference, transformed
-                    detections into device coordinates and merged duplicates for person-following
-                    airflow.
-                  </li>
-                  <li>
-                    <strong>Hardware validation.</strong> Traced three low-level defects from 760 records
-                    across 44 I/O ports on a multi-split AC system and delivered 16 test reports. I was
-                    also the first inventor on two <a href="#patents">firmware upgrade inventions</a>,
-                    including a granted patent for scheduling over-the-air updates.
-                  </li>
-                </ul>
-                <div class="gallery">
-                  <a href="./assets/images/work/QQ2026219-18271.gif"
-                    ><img
-                      src="./assets/images/previews/radar.webp"
-                      alt="Air-conditioner airflow product demonstration"
-                      loading="lazy"
-                    /><span>Airflow demo</span></a
-                  >
-                  <a href="./assets/images/work/QQ2026219-183840.gif"
-                    ><img
-                      src="./assets/images/previews/ota.webp"
-                      alt="Over-the-air software update demonstration"
-                      loading="lazy"
-                    /><span>OTA demo</span></a
-                  >
-                  <a href="./assets/images/work/PixPin_2026-02-19_18-43-06.png"
-                    ><img
-                      src="./assets/images/previews/firmware.webp"
-                      alt="Firmware development workflow"
-                      loading="lazy"
-                    /><span>Engineering workflow</span></a
-                  >
-                  <a href="./assets/images/work/jijun.jpg"
-                    ><img
-                      src="./assets/images/previews/innovation.webp"
-                      alt="Xiaomi product innovation award"
-                      loading="lazy"
-                    /><span>Innovation award</span></a
-                  >
+                <p>
+                    During university, I built a solid foundation in software engineering and participated in multiple
+                    competitions and innovation projects. I received a national second prize in an intelligent vehicle
+                    competition and a national third prize in a service outsourcing innovation competition.
+                </p>
+                <p>
+                    At Xiaomi, I contributed to core product development, including overseas product delivery,
+                    software upgrades, reliability testing, and smart control modules. I also filed two invention patents
+                    and gained end-to-end experience from requirements to implementation and validation.
+                </p>
+                <p>
+                    I enjoy hands-on engineering and fast learning. My long-term goal is to build reliable,
+                    intelligent systems that connect software, hardware, and real-world applications.
+                </p>
+            </div>
+
+            <!-- Education Background -->
+            <section class="education" id="education">
+                <h2 class="section-title">Education</h2>
+
+                <div class="education-item">
+                    <table class="institution-table work-table">
+                        <tr>
+                            <td class="institution-logo">
+                                <img src="./assets/images/southwest-jiaotong-university-logo-1024px.png" alt="SWJTU Logo" class="logo-img">
+                            </td>
+                            <td class="institution-info">
+                                <h3><strong>Southwest Jiaotong University</strong></h3>
+                                <h4><strong>School of Computing and Artificial Intelligence</strong></h4>
+                                <p>Bachelor of Computer Science and Technology<br>
+                                    Sep. 2020 - Jun. 2024</p>
+                            </td>
+                        </tr>
+                    </table>
                 </div>
-              </div>
-            </details>
-          </div>
-        </section>
-        <section id="honors" class="section" aria-labelledby="honors-title">
-          <div class="section-name">
-            <h2 id="honors-title">Qualifications</h2>
-            <span lang="zh-CN">荣誉与技能</span>
-          </div>
-          <div class="qualifications">
-            <details class="reveal record-group" id="awards">
-              <summary>Awards &amp; honors</summary>
-              <div class="reveal-body">
-                <dl class="records">
-                  <dt>2026</dt>
-                  <dd>
-                    RoboSynChallenge · finals silver award and third place in the global simulation
-                    preliminaries.
-                  </dd>
-                  <dt>2025</dt>
-                  <dd>Xiaomi Home Appliances Product Innovation Competition · third place.</dd>
-                  <dt>2023</dt>
-                  <dd>
-                    National Intelligent Vehicle Competition · national second prize. 14th China
-                    University Service Outsourcing Innovation Competition · national third prize in the
-                    industry-sponsored track, project lead.
-                  </dd>
-                  <dt>2021</dt>
-                  <dd>
-                    Southwest Jiaotong University · comprehensive scholarship (third class) and excellent
-                    student cadre.
-                  </dd>
-                </dl>
-              </div>
-            </details>
-            <details class="reveal record-group" id="skills">
-              <summary>Technical skills</summary>
-              <div class="reveal-body">
-                <dl class="records">
-                  <dt>Robot learning</dt>
-                  <dd>
-                    Python, PyTorch, JAX, ROS/ROS 2, MuJoCo, Isaac Sim, RoboTwin, RLDS, FSDP and LoRA;
-                    policy training, demonstration processing and PiPER deployment.
-                  </dd>
-                  <dt>Embedded systems</dt>
-                  <dd>
-                    C/C++, Linux, FreeRTOS, STM32 and ESP32; CAN, UART, I²C and SPI; logic-analyzer
-                    debugging and PCB design in Altium Designer.
-                  </dd>
-                </dl>
-              </div>
-            </details>
-          </div>
-        </section>
-      </main>
-      <footer id="contact">
-        <div>
-          <p>Open to internships and collaborations in embodied AI.</p>
-          <a href="mailto:chenhaiwai@foxmail.com">chenhaiwai@foxmail.com</a>
+            </section>
+
+            <!-- Work Experience -->
+            <section class="research" id="experience">
+                <h2 class="section-title">Work Experience</h2>
+
+                <div class="research-item">
+                    <table class="institution-table work-table">
+                        <tr>
+                            <td class="institution-logo">
+                                <img src="./assets/images/logo-mi2.png" alt="Xiaomi Logo" class="logo-img">
+                            </td>
+                            <td class="institution-info">
+                                <h3><strong>Xiaomi Corp. (Wuhan)</strong></h3>
+                                <p><strong>Embedded Software Engineer, Home Appliances Software Team</strong><br>
+                                    <em>Product delivery, software upgrades, reliability testing, smart feature integration</em><br>
+                                    Jul. 2024 - Apr. 2025</p>
+                                <ul>
+                                    <li><strong>Overseas product delivery:</strong> Developed embedded software for Xiaomi's first overseas AC product line; completed major module updates across 7 core functions and resolved 40+ firmware/plugin issues through structured review cycles.</li>
+                                    <li><strong>Core product upgrades:</strong> Supported cross-platform software migration and module adaptation, fixed OTA stability and upgrade-timing issues, and delivered reliability test reports for key release changes.</li>
+                                    <li><strong>Smart feature development:</strong> Implemented communication and data conversion logic for new sensing-based control features in Pro models.</li>
+                                    <li><strong>Reliability validation:</strong> Led IO testing for multi-split systems (44 ports, 760 test records), identified 3 critical issues, and delivered comprehensive indoor/outdoor test reports.</li>
+                                    <li><strong>Award:</strong> Won <strong>Third Place</strong> in the 2024 Xiaomi Home Appliances Product Innovation Design Competition.</li>
+                                    <li><strong>Patent output:</strong> Independently filed two invention patents (<strong>CN120751358A</strong>, <strong>CN120466783A</strong>).</li>
+                                </ul>
+
+                                <!-- 横向滚动图片展示区域 -->
+                                <div class="scroll-gallery-wrapper">
+                                    <div>
+                                        <a href="./assets/images/work/QQ2026219-18271.gif" target="_blank" style="flex: 0 0 auto;">
+                                            <img src="./assets/images/work/QQ2026219-18271.gif" alt="Xiaomi Work Demo">
+                                        </a>
+                                        <a href="./assets/images/work/QQ2026219-183840.gif" target="_blank" style="flex: 0 0 auto;">
+                                            <img src="./assets/images/work/QQ2026219-183840.gif" alt="Xiaomi Work Demo">
+                                        </a>
+                                        <a href="./assets/images/work/PixPin_2026-02-19_18-43-06.png" target="_blank" style="flex: 0 0 auto;">
+                                            <img src="./assets/images/work/PixPin_2026-02-19_18-43-06.png" alt="Xiaomi Work Screenshot">
+                                        </a>
+                                        <a href="./assets/images/work/jijun.jpg" target="_blank" style="flex: 0 0 auto;">
+                                            <img src="./assets/images/work/jijun.jpg" alt="Xiaomi Work Image">
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Featured Projects -->
+            <section class="projects" id="projects">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="work-achievements">
+                    <div class="achievements-grid">
+                        <!-- 1. VLA / 多模态机器人控制 -->
+                        <div class="achievement-item">
+                            <div class="achievement-media">
+                                <a href="./assets/project/vla/cover.gif" target="_blank" title="VLA Project Cover">
+                                    <img src="./assets/project/vla/cover.gif" alt="VLA Project Cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect fill=%22%233498db%22 width=%22160%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22%3EVLA%3C/text%3E%3C/svg%3E'">
+                                </a>
+                            </div>
+                            <div class="achievement-content">
+                                <div class="achievement-title">OpenVLA-OFT Reproduction for Bimanual Manipulation</div>
+                                <div class="achievement-description">
+                                    Reproduced an end-to-end robot control pipeline based on OpenVLA-OFT, including simulation data generation, RLDS conversion, distributed LoRA training, and evaluation. Built ~500 expert trajectories with domain randomization, trained a 7.5B model using 4×4090 + FSDP, and reached 83% success in simulation. Fixed the terminal-action truncation issue in data loading to remove end-stage action stagnation and keep success rate stable above 80%.
+                                </div>
+                                <div style="margin-top: 1rem;">
+                                    <a href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning" class="achievement-link" target="_blank" rel="noreferrer">GitHub Repo</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2. 智能汽车竞赛 -->
+                        <div class="achievement-item">
+                            <div class="achievement-media">
+                                <a href="https://www.bilibili.com/video/BV1eRfGBgEpp/?spm_id_from=333.1387.homepage.video_card.click" target="_blank" title="Demo Video" rel="noreferrer">
+                                    <img src="./assets/project/Intelligent_Vehicle/cover.jpg" alt="Intelligent Vehicle Demo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect fill=%22%233498db%22 width=%22160%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22%3E▶ Demo%3C/text%3E%3C/svg%3E'">
+                                </a>
+                            </div>
+                            <div class="achievement-content">
+                                <div class="achievement-title">18th National Intelligent Vehicle Competition (Baidu Creative Track)</div>
+                                <div class="achievement-description">
+                                    <strong>National 2nd Prize.</strong> Full-stack role: edge deployment, embedded comms, telemetry. Deployed YOLOv3-MobileNetV3 on embedded device; knowledge distillation + pruning boosted inference from 3 FPS to 30 FPS. Refactored UART with DMA + idle IRQ to fix packet sticking; CRC for reliability. Built Vue3+Flask telemetry platform for WiFi video streaming and PID hot-reload, cutting debug time by ~3x.
+                                </div>
+                                <div style="margin-top: 1rem;">
+                                    <a href="https://www.bilibili.com/video/BV1eRfGBgEpp/?spm_id_from=333.1387.homepage.video_card.click" class="achievement-link" target="_blank" rel="noreferrer">Watch Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 3. 毕业设计 -->
+                        <div class="achievement-item" id="writing">
+                            <div class="achievement-media">
+                                <a href="./assets/project/Graduation_Project/陈海崴-毕业设计答辩.pdf" target="_blank" title="Defense Slides">
+                                    <img src="./assets/project/Graduation_Project/cover.png" alt="Graduation Project" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect fill=%22%23e8eef4%22 width=%22160%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%233498db%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2212%22%3EThesis%3C/text%3E%3C/svg%3E'">
+                                </a>
+                            </div>
+                            <div class="achievement-content">
+                                <div class="achievement-title">Industry Knowledge Graph Graduation Project (Neo4j)</div>
+                                <div class="achievement-description">
+                                    Bachelor's thesis project based on <strong>Django + Neo4j</strong>, with a Vue3 visualization frontend and Python data processing scripts. The system supports industry-chain graph construction, relationship retrieval, and visual analysis.
+                                </div>
+                                <div style="margin-top: 1rem;">
+                                    <a href="./assets/project/Graduation_Project/陈海崴-毕业设计答辩.pdf" class="achievement-link" target="_blank">Defense Slides (PDF)</a>
+                                    <span style="margin: 0 0.5rem;">|</span>
+                                    <a href="https://www.bilibili.com/video/BV1bwfVBvEZx/?vd_source=15b30811ebad16d1dff1eb569e2cd9da" class="achievement-link" target="_blank" rel="noreferrer">Watch Demo</a>
+                                    <span style="margin: 0 0.5rem;">|</span>
+                                    <a href="https://github.com/tutuwai/industry-knowledge-graph-neo4j" class="achievement-link" target="_blank" rel="noreferrer">GitHub Repo</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 4. SRTP / 地铁浮置板清洁机器人 -->
+                        <div class="achievement-item">
+                            <div class="achievement-media">
+                                <a href="https://www.bilibili.com/video/BV1YRfGBgE7h/?spm_id_from=333.1387.homepage.video_card.click" target="_blank" title="Demo Video" rel="noreferrer">
+                                    <img src="./assets/project/Srtp/cover.jpg" alt="SRTP Demo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect fill=%22%233498db%22 width=%22160%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22%3E▶ Demo%3C/text%3E%3C/svg%3E'">
+                                </a>
+                            </div>
+                            <div class="achievement-content">
+                                <div class="achievement-title">Metro Floating Slab Cleaning Robot (Campus Innovation Project)</div>
+                                <div class="achievement-description">
+                                    <strong>Role: Electrical Control Lead.</strong> Designed an ESP32-based main control PCB, integrating multi-channel motor drivers and a WiFi module. The system enables precise remote motion control in narrow subway floating-slab environments.
+                                </div>
+                                <div style="margin-top: 1rem;">
+                                    <a href="https://www.bilibili.com/video/BV1YRfGBgE7h/?spm_id_from=333.1387.homepage.video_card.click" class="achievement-link" target="_blank" rel="noreferrer">Watch Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Awards & Honors（空） -->
+            <section class="awards" id="awards">
+                <h2 class="section-title">Awards & Honors</h2>
+                <ul class="awards-list">
+                    <li><strong>2025/01</strong> - Xiaomi Home Appliances Product Innovation Competition, <strong>Third Place</strong></li>
+                    <li><strong>2023/08</strong> - 18th National Intelligent Vehicle Competition (Baidu Creative Track), <strong>National Second Prize</strong></li>
+                    <li><strong>2023/05</strong> - 14th China University Service Outsourcing Innovation Competition, <strong>National Third Prize</strong></li>
+                    <li><strong>2021</strong> - Southwest Jiaotong University, <strong>Comprehensive Scholarship (Third Class)</strong> & <strong>Excellent Student Cadre</strong></li>
+                </ul>
+            </section>
+
+            <!-- Last Update -->
+            <div class="last-update" id="contact">
+                <p><em>Last updated: Feb 2026</em></p>
+                <p><a href="./Resume.pdf" target="_blank" rel="noreferrer">Download Resume (PDF)</a></p>
+                <p>© 2026 Haiwei Chen</p>
+            </div>
         </div>
-        <div class="footer-actions">
-          <button type="button" id="show-wechat">WeChat</button><a href="#main">Back to top ↑</a>
+    </main>
+
+    <div id="wechatModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; align-items:center; justify-content:center;" onclick="closeWechatModal()">
+        <div style="background:#fff; border-radius:10px; padding:12px; max-width:90vw; max-height:90vh;" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:14px;">WeChat</strong>
+                <button onclick="closeWechatModal()" style="border:none; background:transparent; font-size:18px; cursor:pointer;">×</button>
+            </div>
+            <img src="./assets/images/wechat.jpg" alt="WeChat QR" style="max-width:80vw; max-height:75vh; display:block;">
         </div>
-      </footer>
     </div>
-    <dialog id="wechat" aria-labelledby="wechat-title">
-      <div class="dialog-head">
-        <h2 id="wechat-title">WeChat</h2>
-        <button type="button" id="close-wechat" aria-label="Close">
-          <svg
-            class="icon"
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="m5 5 14 14M19 5 5 19"></path>
-          </svg>
-        </button>
-      </div>
-      <img
-        loading="lazy"
-        width="260"
-        height="350"
-        src="./assets/images/wechat.jpg"
-        alt="Scan to contact Haiwei Chen on WeChat"
-      />
-    </dialog>
-  </body>
+
+    <script>
+      function openWechatModal() {
+        var modal = document.getElementById('wechatModal');
+        modal.style.display = 'flex';
+      }
+      function closeWechatModal() {
+        var modal = document.getElementById('wechatModal');
+        modal.style.display = 'none';
+      }
+    </script>
+</body>
+
 </html>
