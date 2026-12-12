@@ -22,14 +22,12 @@ body {
   scroll-margin-top: 24px;
 }
 a,
-summary,
 button {
   color: var(--blue);
   text-decoration: none;
   cursor: pointer;
 }
 a:hover,
-summary:hover,
 button:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -270,31 +268,6 @@ figcaption b {
   font-size: 13px;
   font-weight: 400;
   margin-left: auto;
-}
-.note {
-  margin-top: 13px;
-  font-size: 14px;
-}
-.note summary {
-  display: inline-block;
-  list-style: none;
-  color: var(--ink);
-  font:
-    italic 18px/1.5 Georgia,
-    serif;
-}
-.note summary:after {
-  content: " ＋";
-  font: 13px "Segoe UI";
-  color: var(--blue);
-}
-.note[open] summary:after {
-  content: " −";
-}
-.note p {
-  font-size: 15px;
-  margin: 7px 0 12px;
-  max-width: 76ch;
 }
 .mini {
   overflow: auto;
