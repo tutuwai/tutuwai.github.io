@@ -88,8 +88,6 @@ header {
   display: block;
   width: 100%;
   height: auto;
-  transform: scale(1.21);
-  transform-origin: 50% 55%;
 }
 h1 {
   margin-bottom: 5px;
