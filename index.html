@@ -9,9 +9,9 @@
       content="Haiwei Chen, MSc student at the Institute of Computing Technology, Chinese Academy of Sciences. Embodied AI, robot learning, and embedded systems."
     />
     <link rel="canonical" href="https://tutuwai.github.io/" />
-    <link rel="stylesheet" href="./assets/css/academic-home.css?v=portrait-c" />
+    <link rel="stylesheet" href="./assets/css/academic-home.css?v=link-c" />
     <script defer src="./assets/legacy-home-links.js"></script>
-    <script defer src="./assets/home.js"></script>
+    <script defer src="./assets/home.js?v=link-c"></script>
   </head>
   <body>
     <main id="main">
@@ -34,10 +34,27 @@
           I study how robots can learn in simulation and perform reliably in the real world. Before graduate
           school, I wrote embedded software at Xiaomi.
         </p>
-        <nav>
-          <a href="mailto:chenhaiwai@foxmail.com">Email</a><a href="https://github.com/tutuwai">GitHub ↗</a
-          ><a href="./Resume.pdf?v=34cb35b3">CV (中文) ↗</a
-          ><button hidden id="aboutToggle" aria-controls="about" aria-expanded="false">More about me</button>
+        <nav class="icon-links">
+          <a href="mailto:chenhaiwai@foxmail.com"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+              <path d="M2 5h20v14H2z M2 6l10 7 10-7" /></svg
+            ><span>Email</span></a
+          >
+          <a href="https://github.com/tutuwai"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+              <path
+                d="M8 19c-4 1.5-4-2-6-2m12 5v-3.5c0-1 .1-1.6-.5-2.2 3.4-.4 7-1.7 7-7.4 0-1.6-.6-3-1.6-4.1.2-.5.7-2.2-.1-3.8 0 0-1.3-.4-4.4 1.6A14 14 0 0 0 8 2.6C4.9.6 3.6 1 3.6 1c-.8 1.6-.3 3.3-.1 3.8C2.5 5.9 2 7.3 2 8.9c0 5.7 3.6 7 7 7.4-.6.6-.9 1.3-.9 2.3V22"
+              /></svg
+            ><span>GitHub</span></a
+          ><a href="./Resume.pdf?v=34cb35b3"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+              <path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h6" /></svg
+            ><span>CV (中文)</span></a
+          ><button hidden id="aboutToggle" aria-controls="about" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+              <path d="M20 21a8 7 0 0 0-16 0 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0" /></svg
+            ><span>More about me</span>
+          </button>
         </nav>
         <div id="about">
           <p>
@@ -136,9 +153,19 @@
               <figcaption>Water pouring <b>15/20</b></figcaption>
             </figure>
           </div>
-          <div class="links">
-            <a href="./research/robosyn/">Project ↗</a><a href="./research/robosyn/#demo">Demo (46s)</a
-            ><a href="./research/robosyn/#team-report">Report summary</a
+          <div class="links icon-links">
+            <a href="./research/robosyn/"
+              ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                <path d="M2 5h8l2 3h10v12H2z" /></svg
+              ><span>Project</span></a
+            ><a href="./research/robosyn/#demo"
+              ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M10 8l6 4-6 4z" /></svg
+              ><span>Demo (46s)</span></a
+            ><a href="./research/robosyn/#team-report"
+              ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                <path d="M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5" /></svg
+              ><span>Report summary</span></a
             ><span class="rate">Clips at 2.5× speed</span>
           </div>
           <details class="note">
@@ -171,8 +198,14 @@
               I fine-tuned a 7.5B policy on over 500 simulated demonstrations. It reached
               <strong>83% success</strong> on the test set.
             </p>
-            <div class="links">
-              <a href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning">Code ↗</a>
+            <div class="links icon-links">
+              <a href="https://github.com/tutuwai/OpenVLA-RoboTwin-Finetuning"
+                ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                  <path
+                    d="M8 19c-4 1.5-4-2-6-2m12 5v-3.5c0-1 .1-1.6-.5-2.2 3.4-.4 7-1.7 7-7.4 0-1.6-.6-3-1.6-4.1.2-.5.7-2.2-.1-3.8 0 0-1.3-.4-4.4 1.6A14 14 0 0 0 8 2.6C4.9.6 3.6 1 3.6 1c-.8 1.6-.3 3.3-.1 3.8C2.5 5.9 2 7.3 2 8.9c0 5.7 3.6 7 7 7.4-.6.6-.9 1.3-.9 2.3V22"
+                  /></svg
+                ><span>Code</span></a
+              >
             </div>
           </div>
         </article>
@@ -192,7 +225,13 @@
               sticking; CRC for reliability. Built Vue3+Flask telemetry platform for WiFi video streaming and
               PID hot-reload, cutting debug time by ~3x.
             </p>
-            <div class="links"><a href="https://www.bilibili.com/video/BV1eRfGBgEpp/">Watch Demo</a></div>
+            <div class="links icon-links">
+              <a href="https://www.bilibili.com/video/BV1eRfGBgEpp/"
+                ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M10 8l6 4-6 4z" /></svg
+                ><span>Watch Demo</span></a
+              >
+            </div>
           </div>
         </article>
         <article class="mini earlier" id="writing">
@@ -206,10 +245,22 @@
               frontend and Python data processing scripts. The system supports industry-chain graph
               construction, relationship retrieval, and visual analysis.
             </p>
-            <div class="links">
-              <a href="./assets/project/Graduation_Project/陈海崴-毕业设计答辩.pdf">Defense Slides (PDF)</a
-              ><a href="https://www.bilibili.com/video/BV1bwfVBvEZx/">Watch Demo</a
-              ><a href="https://github.com/tutuwai/industry-knowledge-graph-neo4j">GitHub Repo</a>
+            <div class="links icon-links">
+              <a href="./assets/project/Graduation_Project/陈海崴-毕业设计答辩.pdf"
+                ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                  <path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h6" /></svg
+                ><span>Defense Slides (PDF)</span></a
+              ><a href="https://www.bilibili.com/video/BV1bwfVBvEZx/"
+                ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M10 8l6 4-6 4z" /></svg
+                ><span>Watch Demo</span></a
+              ><a href="https://github.com/tutuwai/industry-knowledge-graph-neo4j"
+                ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                  <path
+                    d="M8 19c-4 1.5-4-2-6-2m12 5v-3.5c0-1 .1-1.6-.5-2.2 3.4-.4 7-1.7 7-7.4 0-1.6-.6-3-1.6-4.1.2-.5.7-2.2-.1-3.8 0 0-1.3-.4-4.4 1.6A14 14 0 0 0 8 2.6C4.9.6 3.6 1 3.6 1c-.8 1.6-.3 3.3-.1 3.8C2.5 5.9 2 7.3 2 8.9c0 5.7 3.6 7 7 7.4-.6.6-.9 1.3-.9 2.3V22"
+                  /></svg
+                ><span>GitHub Repo</span></a
+              >
             </div>
           </div>
         </article>
@@ -224,7 +275,13 @@
               integrating multi-channel motor drivers and a WiFi module. The system enables precise remote
               motion control in narrow subway floating-slab environments.
             </p>
-            <div class="links"><a href="https://www.bilibili.com/video/BV1YRfGBgE7h/">Watch Demo</a></div>
+            <div class="links icon-links">
+              <a href="https://www.bilibili.com/video/BV1YRfGBgE7h/"
+                ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M10 8l6 4-6 4z" /></svg
+                ><span>Watch Demo</span></a
+              >
+            </div>
           </div>
         </article>
         <div class="links earlier"><a href="#robosyn">Show selected work only</a></div>

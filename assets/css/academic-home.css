@@ -134,10 +134,31 @@ nav {
   font-size: 15px;
   align-items: baseline;
 }
-#aboutToggle:after {
+.icon-links > :is(a, button):not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #35414a;
+  white-space: nowrap;
+}
+.icon-links > :is(a, button):is(:hover, :focus-visible):not([hidden]) {
+  color: #0d191b;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.icon-links svg {
+  flex: none;
+  stroke: #67747c;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+#aboutToggle span::after {
+  color: #738087;
   content: " +";
 }
-#aboutToggle[aria-expanded="true"]:after {
+#aboutToggle[aria-expanded="true"] span::after {
   content: " −";
 }
 #about {
@@ -469,5 +490,43 @@ footer {
   }
   nav {
     gap: 6px 10px;
+  }
+}
+
+@media (min-width: 711px) and (max-width: 760px) {
+  nav.icon-links {
+    column-gap: 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 500px) {
+  .icon-links {
+    gap: 8px 12px;
+    font-size: 13px;
+  }
+  .icon-links > :is(a, button):not([hidden]) {
+    gap: 4px;
+  }
+  .icon-links svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (max-width: 389px) {
+  nav.icon-links {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 10px 28px;
+    justify-items: start;
+    font-size: 14px;
+  }
+  #robosyn .icon-links {
+    column-gap: 8px;
+  }
+}
+@media (max-width: 339px) {
+  #robosyn .icon-links {
+    font-size: 12px;
+    column-gap: 6px;
   }
 }

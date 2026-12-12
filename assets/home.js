@@ -3,7 +3,7 @@ const bioButton = document.getElementById("aboutToggle");
 function showBio(open) {
   bio.hidden = !open;
   bioButton.setAttribute("aria-expanded", String(open));
-  bioButton.textContent = open ? "Less about me" : "More about me";
+  bioButton.querySelector("span").textContent = open ? "Less about me" : "More about me";
 }
 bioButton.hidden = false;
 showBio(location.hash === "#about");
