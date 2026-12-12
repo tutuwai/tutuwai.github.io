@@ -43,7 +43,7 @@
                                 <a href="javascript:void(0)" title="WeChat" onclick="openWechatModal()" style="display: inline-flex; align-items: center;">
                                     <img src="./assets/images/wechat.png" alt="WeChat" width="20" height="20">
                                 </a>
-                                <a href="./Resume.pdf" title="Resume PDF" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center;">📄</a>
+                                <a href="./Resume.pdf?v=34cb35b3" title="Resume PDF" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center;">📄</a>
                             </div>
                         </td>
                         <td class="profile-avatar">
@@ -152,6 +152,24 @@
                 <h2 class="section-title">Featured Projects</h2>
                 <div class="work-achievements">
                     <div class="achievements-grid">
+                        <div class="achievement-item" id="robosyn">
+                            <div class="achievement-media">
+                                <a href="./research/robosyn/#demo" aria-label="Watch the RoboSynChallenge hardware demo">
+                                    <video muted playsinline loop preload="none" poster="./assets/project/robosyn-basket.webp" style="width: 184px; height: 148px; object-fit: cover; object-position: center 56%;" aria-label="PiPER basket handling demonstration" src="./assets/project/robosyn-motion.mp4"></video>
+                                </a>
+                            </div>
+                            <div class="achievement-content">
+                                <div class="achievement-title">NeurIPS 2026 RoboSynChallenge · Sim-to-Real Manipulation</div>
+                                <div class="achievement-description">
+                                    I deployed π<sub>0.5</sub> on two PiPER arms across ten tasks. Smoothing the trajectories and limiting each joint step reduced direction reversals by <strong>69%</strong>. In the finals, the three tasks I led scored <strong>20/20</strong> for table rearrangement, <strong>20/20</strong> for basket handling and <strong>15/20</strong> for pouring water.
+                                </div>
+                                <div>
+                                    <a class="achievement-link" href="./research/robosyn/">Project</a> ·
+                                    <a class="achievement-link" href="./research/robosyn/#demo">Demo (46s)</a> ·
+                                    <a class="achievement-link" href="./research/robosyn/#team-report">Report summary</a>
+                                </div>
+                            </div>
+                        </div>
                         <!-- 1. VLA / 多模态机器人控制 -->
                         <div class="achievement-item">
                             <div class="achievement-media">
@@ -232,6 +250,7 @@
             <section class="awards" id="awards">
                 <h2 class="section-title">Awards & Honors</h2>
                 <ul class="awards-list">
+                    <li><strong>2026/11</strong> - <a href="./research/robosyn/#results">NeurIPS RoboSynChallenge</a>, <strong>Silver Medal</strong> in the finals, 3rd of 47 teams in the preliminaries</li>
                     <li><strong>2025/01</strong> - Xiaomi Home Appliances Product Innovation Competition, <strong>Third Place</strong></li>
                     <li><strong>2023/08</strong> - 18th National Intelligent Vehicle Competition (Baidu Creative Track), <strong>National Second Prize</strong></li>
                     <li><strong>2023/05</strong> - 14th China University Service Outsourcing Innovation Competition, <strong>National Third Prize</strong></li>
@@ -242,7 +261,7 @@
             <!-- Last Update -->
             <div class="last-update" id="contact">
                 <p><em>Last updated: December 2026</em></p>
-                <p><a href="./Resume.pdf" target="_blank" rel="noreferrer">Download Resume (PDF)</a></p>
+                <p><a href="./Resume.pdf?v=34cb35b3" target="_blank" rel="noreferrer">Download Resume (PDF)</a></p>
                 <p>© 2026 Haiwei Chen</p>
             </div>
         </div>
@@ -259,6 +278,15 @@
     </div>
 
     <script>
+      const basketClip = document.querySelector('#robosyn video');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+        const clipObserver = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) basketClip.play().catch(() => {});
+          else basketClip.pause();
+        });
+        clipObserver.observe(basketClip);
+      }
+
       function openWechatModal() {
         var modal = document.getElementById('wechatModal');
         modal.style.display = 'flex';
