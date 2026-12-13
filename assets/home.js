@@ -22,36 +22,85 @@ window.addEventListener("hashchange", () => {
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const toggle = document.getElementById("motion");
-const clips = Array.from(document.querySelectorAll("#projects video"));
+const clips = Array.from(document.querySelectorAll("#projects .view video, #projects .mini video"));
+const more = document.getElementById("more-tasks");
+const tasksButton = document.getElementById("tasks-toggle");
+const viewer = document.getElementById("clip-viewer");
+const player = viewer.querySelector("video");
 let enabled = !motion.matches && !navigator.connection?.saveData;
-function updateButton() {
-  const playing = clips.some((clip) => !clip.paused);
-  toggle.dataset.paused = String(!playing);
-  toggle.textContent = playing ? "Pause videos" : "Play videos";
-}
+
 function syncPlayback() {
+  toggle.dataset.paused = String(!enabled);
+  toggle.textContent = enabled ? "Pause videos" : "Play videos";
   for (const clip of clips) {
-    if (!enabled || document.hidden) {
+    if (!enabled || document.hidden || viewer.open || !clip.getClientRects().length) {
       clip.pause();
-    } else {
+    } else if (clip.paused) {
       clip.muted = true;
-      clip.play().catch(updateButton);
+      clip.play().catch(() => {
+        // A browser can block autoplay. Keep both the poster and manual play available.
+        if (enabled && !document.hidden && !viewer.open && clips.every(v => v.paused)) {
+          enabled = false;
+          syncPlayback();
+        }
+      });
     }
   }
-  updateButton();
-}
-for (const clip of clips) {
-  clip.addEventListener("play", updateButton);
-  clip.addEventListener("pause", updateButton);
 }
 toggle.addEventListener("click", () => {
-  enabled = clips.every((clip) => clip.paused);
+  enabled = !enabled;
   syncPlayback();
 });
+tasksButton.addEventListener("click", () => {
+  const before = tasksButton.getBoundingClientRect().top;
+  more.hidden = !more.hidden;
+  tasksButton.setAttribute("aria-expanded", String(!more.hidden));
+  tasksButton.querySelector("span").textContent = more.hidden ? "All 10 tasks" : "Show top 3";
+  if (more.hidden) {
+    window.scrollBy(0, tasksButton.getBoundingClientRect().top - before);
+  }
+  syncPlayback();
+});
+if (typeof viewer.showModal === "function") {
+  for (const link of document.querySelectorAll("#robosyn .view")) {
+    const caption = link.nextElementSibling;
+    const title = caption.firstChild.textContent.trim();
+    link.setAttribute("aria-label", "Play " + title + " clip");
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const clip = link.querySelector("video");
+      document.getElementById("clip-name").textContent =
+        title + (caption.querySelector(".attempt") ? " · Unsuccessful attempt" : "");
+      document.getElementById("recording-link").href = link.href;
+      player.poster = clip.poster;
+      player.src = clip.src;
+      viewer.showModal();
+      syncPlayback();
+      player.play().catch(() => {}); // Native controls remain available.
+    });
+  }
+  viewer.querySelector("button").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target !== viewer) return;
+    const box = viewer.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  });
+  viewer.addEventListener("close", () => {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+    syncPlayback();
+  });
+}
+window.addEventListener("hashchange", syncPlayback);
 document.addEventListener("visibilitychange", syncPlayback);
 motion.addEventListener("change", () => {
   enabled = !motion.matches;
   syncPlayback();
 });
 toggle.hidden = false;
+tasksButton.hidden = false;
 syncPlayback();
