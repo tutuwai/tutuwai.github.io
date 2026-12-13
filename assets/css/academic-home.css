@@ -299,7 +299,8 @@ figcaption b {
   max-height: 48px;
   object-fit: contain;
 }
-.entry p {
+.entry p,
+.entry .role {
   font-size: 14px;
 }
 footer {
@@ -312,8 +313,7 @@ footer {
 
 /* Existing deep links and the footer reveal the extended lists. */
 #projects:not(:target) .earlier:not(:target),
-#awards:not(:target),
-#experience:not(:target) .history {
+#awards:not(:target) {
   display: none;
 }
 .history {
@@ -502,9 +502,6 @@ footer {
   }
 }
 
-.more-tasks[hidden] {
-  display: none;
-}
 .more-tasks {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   row-gap: 16px;
@@ -519,11 +516,8 @@ footer {
   font-size: 12px;
   font-style: italic;
 }
-#tasks-toggle[aria-expanded=true] svg {
-  transform: scaleY(-1);
-}
 .preview,
-.preview video {
+.preview img {
   display: block;
 }
 .preview,
@@ -580,7 +574,7 @@ footer {
     float: right;
     margin: 0 0 8px 12px;
   }
-  .mini .preview video {
+  .mini .preview img {
     float: none;
     width: 100%;
     margin: 0;
@@ -600,5 +594,80 @@ footer {
   .attempt {
     margin-left: 3px;
     font-size: 11px;
+  }
+}
+
+/* The summary stays in place while its content opens below it. */
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+#task-list {
+  margin-top: 16px;
+}
+#task-list summary,
+.work-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #30556a;
+  font-size: 14px;
+  font-weight: 500;
+}
+#task-list summary {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #f6f8f8;
+}
+#task-list summary:hover,
+#task-list summary:focus-visible {
+  background: #eef3f5;
+  border-color: #c9d5db;
+}
+#task-list:not([open]) .open-label,
+#task-list[open] .closed-label {
+  display: none;
+}
+#task-list summary::after,
+.work-label::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#task-list[open] summary::after,
+#experience[open] .work-label::after {
+  transform: translateY(2px) rotate(225deg);
+}
+#experience {
+  margin: 19px 0;
+}
+#experience summary {
+  margin: 0;
+}
+.work-label {
+  margin-left: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#experience summary:hover .work-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.entry .role {
+  display: block;
+  color: #394751;
+}
+@media (min-width: 711px) {
+  .history {
+    margin-left: 68px;
   }
 }

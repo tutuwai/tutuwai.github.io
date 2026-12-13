@@ -9,9 +9,9 @@
       content="Haiwei Chen, MSc student at the Institute of Computing Technology, Chinese Academy of Sciences. Embodied AI, robot learning, and embedded systems."
     />
     <link rel="canonical" href="https://tutuwai.github.io/" />
-    <link rel="stylesheet" href="./assets/css/academic-home.css?v=tasks1" />
+    <link rel="stylesheet" href="./assets/css/academic-home.css?v=disclosures2" />
     <script defer src="./assets/legacy-home-links.js"></script>
-    <script defer src="./assets/home.js?v=tasks1"></script>
+    <script defer src="./assets/home.js?v=disclosures2"></script>
   </head>
   <body>
     <main id="main">
@@ -153,64 +153,6 @@
               <figcaption>Water pouring <b>15/20</b></figcaption>
             </figure>
           </div>
-          <div class="frames more-tasks" id="more-tasks" hidden>
-            <figure>
-              <a href="./research/robosyn/?task=bell#recordings" class="view" aria-label="Bell ringing task recordings">
-                <video muted loop playsinline preload="none"
-                  poster="./assets/project/previews/bell.jpg"
-                  src="./assets/project/previews/bell.mp4"></video>
-              </a>
-              <figcaption>Bell ringing</figcaption>
-            </figure>
-            <figure>
-              <a href="./research/robosyn/?task=handover#recordings" class="view" aria-label="Pen handover task recordings">
-                <video muted loop playsinline preload="none"
-                  poster="./assets/project/previews/handover.jpg"
-                  src="./assets/project/previews/handover.mp4"></video>
-              </a>
-              <figcaption>Pen handover</figcaption>
-            </figure>
-            <figure>
-              <a href="./research/robosyn/?task=drawer#recordings" class="view" aria-label="Drawer placement task recordings">
-                <video muted loop playsinline preload="none"
-                  poster="./assets/project/previews/drawer.jpg"
-                  src="./assets/project/previews/drawer.mp4"></video>
-              </a>
-              <figcaption>Drawer placement</figcaption>
-            </figure>
-            <figure>
-              <a href="./research/robosyn/?task=mixer#recordings" class="view" aria-label="Mixer operation task recordings">
-                <video muted loop playsinline preload="none"
-                  poster="./assets/project/previews/mixer.jpg"
-                  src="./assets/project/previews/mixer.mp4"></video>
-              </a>
-              <figcaption>Mixer operation</figcaption>
-            </figure>
-            <figure>
-              <a href="./research/robosyn/?task=pipette#recordings" class="view" aria-label="Pipetting task recordings">
-                <video muted loop playsinline preload="none"
-                  poster="./assets/project/previews/pipette.jpg"
-                  src="./assets/project/previews/pipette.mp4"></video>
-              </a>
-              <figcaption>Pipetting</figcaption>
-            </figure>
-            <figure>
-              <a href="./research/robosyn/?task=loading#recordings" class="view" aria-label="Tube loading task recordings">
-                <video muted loop playsinline preload="none"
-                  poster="./assets/project/previews/loading.jpg"
-                  src="./assets/project/previews/loading.mp4"></video>
-              </a>
-              <figcaption>Tube loading</figcaption>
-            </figure>
-            <figure>
-              <a href="./research/robosyn/?task=assembly#recordings" class="view" aria-label="Tube assembly task recordings">
-                <video muted loop playsinline preload="none"
-                  poster="./assets/project/previews/assembly.jpg"
-                  src="./assets/project/previews/assembly.mp4"></video>
-              </a>
-              <figcaption>Tube assembly <span class="attempt">Failed run</span></figcaption>
-            </figure>
-          </div>
           <div class="links icon-links">
             <a href="./research/robosyn/"
               ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
@@ -224,14 +166,73 @@
               ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
                 <path d="M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5" /></svg
               ><span>Report summary</span></a
-            ><button id="tasks-toggle" type="button" aria-controls="more-tasks" aria-expanded="false" hidden>
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
-                <path d="M4 6h16M4 12h16M4 18h8M16 17l3 3 3-3" />
-              </svg>
-              <span>All 10 tasks</span>
-            </button>
+            >
             <span class="rate">Clips at 2.5× speed</span>
           </div>
+          <details id="task-list">
+            <summary>
+              <span class="closed-label">View all 10 tasks</span>
+              <span class="open-label">Show featured tasks only</span>
+            </summary>
+            <div class="frames more-tasks" id="more-tasks">
+              <figure>
+                <a href="./research/robosyn/?task=bell#recordings" class="view" aria-label="Bell ringing task recordings">
+                  <video muted loop playsinline preload="none"
+                    poster="./assets/project/previews/bell.jpg"
+                    src="./assets/project/previews/bell.mp4"></video>
+                </a>
+                <figcaption>Bell ringing</figcaption>
+              </figure>
+              <figure>
+                <a href="./research/robosyn/?task=handover#recordings" class="view" aria-label="Pen handover task recordings">
+                  <video muted loop playsinline preload="none"
+                    poster="./assets/project/previews/handover.jpg"
+                    src="./assets/project/previews/handover.mp4"></video>
+                </a>
+                <figcaption>Pen handover</figcaption>
+              </figure>
+              <figure>
+                <a href="./research/robosyn/?task=drawer#recordings" class="view" aria-label="Drawer placement task recordings">
+                  <video muted loop playsinline preload="none"
+                    poster="./assets/project/previews/drawer.jpg"
+                    src="./assets/project/previews/drawer.mp4"></video>
+                </a>
+                <figcaption>Drawer placement</figcaption>
+              </figure>
+              <figure>
+                <a href="./research/robosyn/?task=mixer#recordings" class="view" aria-label="Mixer operation task recordings">
+                  <video muted loop playsinline preload="none"
+                    poster="./assets/project/previews/mixer.jpg"
+                    src="./assets/project/previews/mixer.mp4"></video>
+                </a>
+                <figcaption>Mixer operation</figcaption>
+              </figure>
+              <figure>
+                <a href="./research/robosyn/?task=pipette#recordings" class="view" aria-label="Pipetting task recordings">
+                  <video muted loop playsinline preload="none"
+                    poster="./assets/project/previews/pipette.jpg"
+                    src="./assets/project/previews/pipette.mp4"></video>
+                </a>
+                <figcaption>Pipetting</figcaption>
+              </figure>
+              <figure>
+                <a href="./research/robosyn/?task=loading#recordings" class="view" aria-label="Tube loading task recordings">
+                  <video muted loop playsinline preload="none"
+                    poster="./assets/project/previews/loading.jpg"
+                    src="./assets/project/previews/loading.mp4"></video>
+                </a>
+                <figcaption>Tube loading</figcaption>
+              </figure>
+              <figure>
+                <a href="./research/robosyn/?task=assembly#recordings" class="view" aria-label="Tube assembly task recordings">
+                  <video muted loop playsinline preload="none"
+                    poster="./assets/project/previews/assembly.jpg"
+                    src="./assets/project/previews/assembly.mp4"></video>
+                </a>
+                <figcaption>Tube assembly <span class="attempt">Failed run</span></figcaption>
+              </figure>
+            </div>
+          </details>
           <dialog id="clip-viewer" aria-labelledby="clip-name">
             <div class="row">
               <h3 id="clip-name"></h3>
@@ -277,9 +278,9 @@
         </article>
         <article class="mini earlier">
           <a class="preview" href="https://www.bilibili.com/video/BV1eRfGBgEpp/" aria-label="Watch full demo: Intelligent vehicle">
-            <video muted loop playsinline preload="none" width="432" height="324"
-              poster="./assets/project/previews/car.jpg"
-              src="./assets/project/previews/car.mp4"></video>
+            <img width="256" height="192" alt=""
+              src="./assets/project/previews/car.jpg"
+              data-motion="./assets/project/previews/car.webp" />
           </a>
           <div>
             <h3>18th National Intelligent Vehicle Competition (Baidu Creative Track)</h3>
@@ -301,9 +302,9 @@
         </article>
         <article class="mini earlier" id="writing">
           <a class="preview" href="https://www.bilibili.com/video/BV1bwfVBvEZx/" aria-label="Watch full demo: Knowledge graph">
-            <video muted loop playsinline preload="none" width="432" height="324"
-              poster="./assets/project/previews/graph.jpg"
-              src="./assets/project/previews/graph.mp4"></video>
+            <img width="256" height="192" alt=""
+              src="./assets/project/previews/graph.jpg"
+              data-motion="./assets/project/previews/graph.webp" />
           </a>
           <div>
             <h3>Industry Knowledge Graph Graduation Project (Neo4j)</h3>
@@ -333,9 +334,9 @@
         </article>
         <article class="mini earlier">
           <a class="preview" href="https://www.bilibili.com/video/BV1YRfGBgE7h/" aria-label="Watch full demo: Cleaning robot">
-            <video muted loop playsinline preload="none" width="432" height="324"
-              poster="./assets/project/previews/crawler.jpg"
-              src="./assets/project/previews/crawler.mp4"></video>
+            <img width="256" height="192" alt=""
+              src="./assets/project/previews/crawler.jpg"
+              data-motion="./assets/project/previews/crawler.webp" />
           </a>
           <div>
             <h3>Metro Floating Slab Cleaning Robot (Campus Innovation Project)</h3>
@@ -365,13 +366,16 @@
           </div>
           <time>2026 – Present</time>
         </div>
-        <div class="entry" id="experience">
-          <img src="./assets/images/logo-mi2.png" alt="" />
-          <div>
-            <strong><a href="#experience" title="View work and demos">Xiaomi</a></strong>
-            <p>Embedded Software Engineer · Home Appliances</p>
-          </div>
-          <time>2024 – 2025</time>
+        <details id="experience">
+          <summary class="entry">
+            <img src="./assets/images/logo-mi2.png" alt="" />
+            <span>
+              <strong>Xiaomi</strong>
+              <span class="work-label">Work &amp; demos</span>
+              <span class="role">Embedded Software Engineer · Home Appliances</span>
+            </span>
+            <time>2024 – 2025</time>
+          </summary>
           <div class="history">
             <ul>
               <li>
@@ -422,9 +426,8 @@
                 ><img loading="lazy" src="./assets/images/work/jijun.jpg" alt="Xiaomi Work Image"
               /></a>
             </div>
-            <a href="#education">Show less</a>
           </div>
-        </div>
+        </details>
         <div class="entry">
           <img src="./assets/images/southwest-jiaotong-university-logo-1024px.png" alt="" />
           <div>

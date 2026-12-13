@@ -23,8 +23,22 @@ window.addEventListener("hashchange", () => {
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const toggle = document.getElementById("motion");
 const clips = Array.from(document.querySelectorAll("#projects .view video, #projects .mini video"));
-const more = document.getElementById("more-tasks");
-const tasksButton = document.getElementById("tasks-toggle");
+const covers = document.querySelectorAll(".preview img[data-motion]");
+const tasks = document.getElementById("task-list");
+const experience = document.getElementById("experience");
+
+function openLinkedExperience() {
+  if (location.hash === "#experience") experience.open = true;
+}
+openLinkedExperience();
+window.addEventListener("hashchange", openLinkedExperience);
+
+for (const cover of covers) {
+  cover.dataset.still = cover.getAttribute("src");
+  cover.addEventListener("error", () => {
+    if (cover.getAttribute("src") === cover.dataset.motion) cover.src = cover.dataset.still;
+  });
+}
 const viewer = document.getElementById("clip-viewer");
 const player = viewer.querySelector("video");
 let enabled = !motion.matches && !navigator.connection?.saveData;
@@ -32,14 +46,20 @@ let enabled = !motion.matches && !navigator.connection?.saveData;
 function syncPlayback() {
   toggle.dataset.paused = String(!enabled);
   toggle.textContent = enabled ? "Pause videos" : "Play videos";
+  for (const cover of covers) {
+    const animate = enabled && !viewer.open && cover.getClientRects().length;
+    const src = animate ? cover.dataset.motion : cover.dataset.still;
+    if (cover.getAttribute("src") !== src) cover.src = src;
+  }
   for (const clip of clips) {
-    if (!enabled || document.hidden || viewer.open || !clip.getClientRects().length) {
+    const folded = !tasks.open && tasks.contains(clip);
+    if (!enabled || document.hidden || viewer.open || folded || !clip.getClientRects().length) {
       clip.pause();
     } else if (clip.paused) {
       clip.muted = true;
-      clip.play().catch(() => {
+      clip.play().catch(error => {
         // A browser can block autoplay. Keep both the poster and manual play available.
-        if (enabled && !document.hidden && !viewer.open && clips.every(v => v.paused)) {
+        if (error.name === "NotAllowedError" && !document.hidden && !viewer.open && clips.every(v => v.paused)) {
           enabled = false;
           syncPlayback();
         }
@@ -51,16 +71,8 @@ toggle.addEventListener("click", () => {
   enabled = !enabled;
   syncPlayback();
 });
-tasksButton.addEventListener("click", () => {
-  const before = tasksButton.getBoundingClientRect().top;
-  more.hidden = !more.hidden;
-  tasksButton.setAttribute("aria-expanded", String(!more.hidden));
-  tasksButton.querySelector("span").textContent = more.hidden ? "All 10 tasks" : "Show top 3";
-  if (more.hidden) {
-    window.scrollBy(0, tasksButton.getBoundingClientRect().top - before);
-  }
-  syncPlayback();
-});
+tasks.addEventListener("toggle", syncPlayback);
+window.addEventListener("pageshow", syncPlayback);
 if (typeof viewer.showModal === "function") {
   for (const link of document.querySelectorAll("#robosyn .view")) {
     const caption = link.nextElementSibling;
@@ -102,5 +114,4 @@ motion.addEventListener("change", () => {
   syncPlayback();
 });
 toggle.hidden = false;
-tasksButton.hidden = false;
 syncPlayback();
