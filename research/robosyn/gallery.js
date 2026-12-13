@@ -46,6 +46,27 @@ function syncPreviews() {
     ? (zh ? "暂停预览" : "Pause previews")
     : (zh ? "播放预览" : "Play previews");
 }
+// A partial response can fail before the video decoder gets the MP4 header.
+// Retry only the affected short preview as a complete file, at most twice.
+for (const clip of previews) {
+  clip.addEventListener("error", async () => {
+    const source = new URL(clip.src);
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      source.searchParams.set("retry", attempt);
+      try {
+        const response = await fetch(source, { cache: "no-store" });
+        if (response.status !== 200) continue;
+        const file = await response.blob();
+        if (!file.size || !file.type.startsWith("video/")) continue;
+        clip.src = URL.createObjectURL(file);
+        syncPreviews();
+        return;
+      } catch {
+        // Keep the poster and the link to the task if the network is offline.
+      }
+    }
+  }, { once: true });
+}
 motionButton.addEventListener("click", () => {
   enabled = motionButton.dataset.paused === "true";
   if (enabled) film.pause();
