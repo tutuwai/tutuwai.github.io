@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1a1b18" />
+    <meta name="theme-color" content="#fefefc" />
     <title>RoboSynChallenge · Bimanual manipulation on real hardware</title>
     <meta
       name="description"
@@ -20,25 +20,17 @@
     <link rel="canonical" href="https://tutuwai.github.io/research/robosyn/" />
     <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/research/robosyn/" />
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
-    <link rel="icon" type="image/webp" href="../../assets/images/haiwei-portrait.webp" />
-    <link rel="stylesheet" href="../../assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./project.css?v=gallery1" />
+    <link rel="icon" type="image/webp" href="../../assets/images/haiwei-coastal.webp" />
+    <link rel="stylesheet" href="./project.css?v=paper2" />
     <script defer src="../../assets/profile.js?v=folio1"></script>
     <script defer src="../../assets/sequence.js?v=5"></script>
-    <script defer src="gallery.js"></script>
+    <script defer src="gallery.js?v=paper2"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="wrap mast-inner">
-        <a class="brand" href="../../index.html#main"
-          ><span class="monogram" aria-hidden="true">hc<span>.</span></span
-          ><span>Haiwei Chen</span></a
-        >
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="../../index.html#projects">Projects</a><a href="../../index.html#writing">Research</a
-          ><a href="../../index.html#about">About</a>
-        </nav>
+        <a class="brand" href="../../#robosyn"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Haiwei Chen</a>
         <div class="languages" role="group" aria-label="Page language">
           <a class="language" href="./zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换为中文">中文</a
           ><span aria-hidden="true" class="slash">/</span><span lang="en" aria-current="true">EN</span>
@@ -47,12 +39,51 @@
     </header>
     <main id="main" class="case-page">
       <header class="project-title">
-        <div class="title-copy">
-          <p class="project-venue"><span>NeurIPS competition</span><span><time datetime="2026-08">Aug</time>–<time datetime="2026-11">Nov 2026</time></span></p>
-          <h1 lang="en">RoboSyn<span>Challenge</span></h1>
-          <p class="project-subtitle">Ten bimanual manipulation tasks on real hardware</p>
-          <p class="project-author"><a href="../../index.html">Haiwei Chen</a><span>PiPER deployment · Team report co-author</span></p>
-          <div class="hero-links"><a href="#demo">Watch the film <span aria-hidden="true">↓</span></a><a href="#results">Finals results</a></div>
+        <p class="venue">
+          <span>NeurIPS 2026</span>
+          <strong><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="15" r="6.5"/><path d="M8 10 3 2h6l4 6m2 1 5-7h-5l-3 4"/></svg>Silver medal</strong>
+          <span>3rd of 47 in the preliminaries</span>
+        </p>
+        <h1 lang="en">RoboSynChallenge</h1>
+        <p class="lead">I built a system to run π<sub>0.5</sub> on two PiPER arms across ten tasks. <span>In the finals, I led the three tasks shown below.</span></p>
+        <nav class="resources" aria-label="Project resources">
+          <a href="#demo"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4Z"/></svg>Demo (46s)</a>
+          <a href="#recordings"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg>All 10 tasks</a>
+          <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg>Results</a>
+          <a href="#team-report"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6m-6 4h6"/></svg>Report summary</a>
+          <a href="#data-coverage"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Data analysis</a>
+        </nav>
+      </header>
+      <section class="highlights" aria-label="Real-robot finals scores and sample runs">
+        <div class="previews">
+          <a href="?task=table#recordings">
+            <video muted playsinline loop preload="none" width="640" height="420"
+              poster="../../assets/project/previews/table.jpg" src="../../assets/project/previews/table.mp4"></video>
+            <span>Table setting <b>20<small>/20</small></b></span>
+          </a>
+          <a href="?task=basket#recordings">
+            <video muted playsinline loop preload="none" width="640" height="420"
+              poster="../../assets/project/basket-still.jpg" src="../../assets/project/basket-loop.mp4"></video>
+            <span>Basket handling <b>20<small>/20</small></b></span>
+          </a>
+          <a href="?task=pour#recordings">
+            <video muted playsinline loop preload="none" width="640" height="420"
+              poster="../../assets/project/pour-still.jpg" src="../../assets/project/pour-loop.mp4"></video>
+            <span>Water pouring <b>15<small>/20</small></b></span>
+          </a>
+        </div>
+        <div class="preview-line">
+          <span>Finals scores · Sample runs at 2.5× speed</span>
+          <button type="button" id="motion" hidden>Pause previews</button>
+        </div>
+      </section>
+      <section id="method">
+        <div>
+          <h2>Platform and method</h2>
+          <p class="byline">Haiwei Chen · Aug–Nov 2026</p>
+          <p>Bypassing video decoding and frame buffering brought inference time to 0.28 seconds per 50-action chunk. Minimum-jerk smoothing and a 0.3-radian limit per joint step reduced the frequency of direction reversals by 69%. I tuned the gripper closing threshold and hysteresis for each task.</p>
+          <p>We built a failure-driven training loop for ten bimanual tasks. We traced failed runs back to the expert scripts, revised them and screened the resulting trajectories using both images and actions before fine-tuning π0.5. Across development, the team generated more than 20,000 simulated trajectories in EmbodiChain.</p>
+          <p>I aligned three RGB views, the 14-dimensional robot state and the action sequences for training. We began with alignment pretraining, mixed in real-robot demonstrations, then fine-tuned for individual tasks. During training we sometimes withheld the robot state or the overhead view to help the policy cope with missing observations.</p>
         </div>
         <figure class="field-gallery" aria-label="Photographs from the real-robot evaluation">
           <div class="field-images">
@@ -65,14 +96,7 @@
             <span class="photo-controls" hidden><button type="button" aria-label="Previous photo" data-step="-1">←</button><button type="button" aria-label="Next photo" data-step="1">→</button></span>
           </figcaption>
         </figure>
-      </header>
-      <div class="contents project-contents">
-        <nav aria-label="Project contents">
-            <a href="#demo">Robot demo</a><a href="#method">Platform & method</a
-            ><a href="#team-report">Report summary</a><a href="#results">Evaluation</a
-            ><a href="#replays">Task recordings</a><a href="#data-coverage">Data retrospective</a>
-          </nav>
-      </div>
+      </section>
       <section id="demo" class="project-screen" aria-label="Hardware demonstration">
         <figure>
           <video
@@ -101,27 +125,6 @@
         </figure>
       </section>
       <div class="project-reading">
-        <section id="method">
-          <h2>Platform and method</h2>
-          <p>
-            We built a failure-driven training loop for ten bimanual tasks. We traced failed runs back to
-            the expert scripts, revised them and screened the resulting trajectories using both images and
-            actions before fine-tuning π0.5. Across development, the team generated more than 20,000
-            simulated trajectories in EmbodiChain.
-          </p>
-          <p>
-            I aligned three RGB views, the 14-dimensional robot state and the action sequences for training.
-            We began with alignment pretraining, mixed in real-robot demonstrations, then fine-tuned for
-            individual tasks. During training we sometimes withheld the robot state or the overhead view to
-            help the policy cope with missing observations.
-          </p>
-          <p>
-            I built the PiPER deployment and evaluation system for all ten tasks. Bypassing video decoding
-            and frame buffering brought inference time to 0.28 seconds per 50-action chunk. Minimum-jerk
-            smoothing and a 0.3-radian limit per joint step reduced the frequency of direction reversals
-            by 69%. I tuned the gripper closing threshold and hysteresis for each task.
-          </p>
-        </section>
         <section id="team-report">
           <p class="study-type">Team technical report summary</p>
           <h2>Synthetic data coverage and two-stage adaptation</h2>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1a1b18" />
+    <meta name="theme-color" content="#fefefc" />
     <title>RoboSynChallenge · 十项双臂操作任务的真机部署与评测</title>
     <meta
       name="description"
@@ -20,25 +20,17 @@
     <link rel="canonical" href="https://tutuwai.github.io/research/robosyn/zh.html" />
     <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/research/robosyn/" />
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
-    <link rel="icon" type="image/webp" href="../../assets/images/haiwei-portrait.webp" />
-    <link rel="stylesheet" href="../../assets/css/style.css?v=grid3" />
-    <link rel="stylesheet" href="./project.css?v=gallery1" />
+    <link rel="icon" type="image/webp" href="../../assets/images/haiwei-coastal.webp" />
+    <link rel="stylesheet" href="./project.css?v=paper2" />
     <script defer src="../../assets/profile.js?v=folio1"></script>
     <script defer src="../../assets/sequence.js?v=5"></script>
-    <script defer src="gallery.js"></script>
+    <script defer src="gallery.js?v=paper2"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
     <header class="masthead">
       <div class="wrap mast-inner">
-        <a class="brand" href="../../zh.html#main"
-          ><span class="monogram" aria-hidden="true">hc<span>.</span></span
-          ><span>陈海崴</span></a
-        >
-        <nav class="main-nav" aria-label="主导航">
-          <a href="../../zh.html#projects">项目</a><a href="../../zh.html#writing">论文与报告</a
-          ><a href="../../zh.html#about">经历</a>
-        </nav>
+        <a class="brand" href="../../#robosyn"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M20 12H4m7-7-7 7 7 7"/></svg>陈海崴</a>
         <div class="languages" role="group" aria-label="页面语言">
           <span lang="zh-CN" aria-current="true">中文</span><span aria-hidden="true" class="slash">/</span
           ><a class="language" href="./index.html" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -47,12 +39,51 @@
     </header>
     <main id="main" class="case-page">
       <header class="project-title">
-        <div class="title-copy">
-          <p class="project-venue"><span>NeurIPS 竞赛</span><span><time datetime="2026-08">2026 年 8</time>—<time datetime="2026-11">11 月</time></span></p>
-          <h1 lang="en">RoboSyn<span>Challenge</span></h1>
-          <p class="project-subtitle">十项双臂操作任务的真机部署与评测</p>
-          <p class="project-author"><a href="../../zh.html">陈海崴</a><span>PiPER 真机部署 · 团队技术报告共同作者</span></p>
-          <div class="hero-links"><a href="#demo">观看演示 <span aria-hidden="true">↓</span></a><a href="#results">决赛成绩</a></div>
+        <p class="venue">
+          <span>NeurIPS 2026</span>
+          <strong><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="15" r="6.5"/><path d="M8 10 3 2h6l4 6m2 1 5-7h-5l-3 4"/></svg>决赛银奖</strong>
+          <span>预赛第 3 名 / 47 支队伍</span>
+        </p>
+        <h1 lang="en">RoboSynChallenge</h1>
+        <p class="lead">我为两台 PiPER 机械臂搭建了部署与评测平台，用 π<sub>0.5</sub> 执行十项任务。<span>决赛时，我负责下方三项真机任务。</span></p>
+        <nav class="resources" aria-label="项目资源">
+          <a href="#demo"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4Z"/></svg>演示（46 秒）</a>
+          <a href="#recordings"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg>十项任务回放</a>
+          <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg>比赛成绩</a>
+          <a href="#team-report"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6m-6 4h6"/></svg>报告摘要</a>
+          <a href="#data-coverage"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>数据复盘</a>
+        </nav>
+      </header>
+      <section class="highlights" aria-label="真机决赛成绩与任务示例">
+        <div class="previews">
+          <a href="?task=table#recordings">
+            <video muted playsinline loop preload="none" width="640" height="420"
+              poster="../../assets/project/previews/table.jpg" src="../../assets/project/previews/table.mp4"></video>
+            <span>餐桌整理 <b>20<small>/20</small></b></span>
+          </a>
+          <a href="?task=basket#recordings">
+            <video muted playsinline loop preload="none" width="640" height="420"
+              poster="../../assets/project/basket-still.jpg" src="../../assets/project/basket-loop.mp4"></video>
+            <span>提篮 <b>20<small>/20</small></b></span>
+          </a>
+          <a href="?task=pour#recordings">
+            <video muted playsinline loop preload="none" width="640" height="420"
+              poster="../../assets/project/pour-still.jpg" src="../../assets/project/pour-loop.mp4"></video>
+            <span>倒水 <b>15<small>/20</small></b></span>
+          </a>
+        </div>
+        <div class="preview-line">
+          <span>决赛得分 · 示例录像以 2.5 倍速播放</span>
+          <button type="button" id="motion" hidden>暂停预览</button>
+        </div>
+      </section>
+      <section id="method">
+        <div>
+          <h2>平台与方法</h2>
+          <p class="byline">陈海崴 · 2026 年 8–11 月</p>
+          <p>跳过视频解码和帧缓存后，每个 50 步动作块的推理用时为 0.28 秒。通过最小加加速度平滑和 0.3 弧度的关节单步限幅，关节运动方向的反转频率降低了 69%。我也按任务调整了夹爪闭合阈值与迟滞控制。</p>
+          <p>我们针对十项双臂任务复盘失败回合，修订专家脚本，再结合图像和动作筛选轨迹，用来微调 π0.5。整个开发期间，团队基于 EmbodiChain 生成了超过 20,000 条仿真轨迹。</p>
+          <p>我负责对齐三视角 RGB、14 维本体状态与动作序列。训练从对齐预训练开始，随后混入真机示范共训，最后针对单项任务专训。我们在训练时随机移除本体状态或顶视图像，让策略在观测缺失时也能利用其余信息。</p>
         </div>
         <figure class="field-gallery" aria-label="真机评测照片">
           <div class="field-images">
@@ -65,14 +96,7 @@
             <span class="photo-controls" hidden><button type="button" aria-label="上一张照片" data-step="-1">←</button><button type="button" aria-label="下一张照片" data-step="1">→</button></span>
           </figcaption>
         </figure>
-      </header>
-      <div class="contents project-contents">
-        <nav aria-label="项目页目录">
-            <a href="#demo">真机演示</a><a href="#method">平台与方法</a><a href="#team-report">技术报告摘要</a
-            ><a href="#results">评测结果</a><a href="#replays">任务回放</a
-            ><a href="#data-coverage">数据复盘</a>
-          </nav>
-      </div>
+      </section>
       <section id="demo" class="project-screen" aria-label="真机演示">
         <figure>
           <video
@@ -100,18 +124,6 @@
         </figure>
       </section>
       <div class="project-reading">
-        <section id="method">
-          <h2>平台与方法</h2>
-          <p>
-            我们针对十项双臂任务复盘失败回合，修订专家脚本，再结合图像和动作筛选轨迹，用来微调 π0.5。整个开发期间，团队基于 EmbodiChain 生成了超过 20,000 条仿真轨迹。
-          </p>
-          <p>
-            我负责对齐三视角 RGB、14 维本体状态与动作序列。训练从对齐预训练开始，随后混入真机示范共训，最后针对单项任务专训。我们在训练时随机移除本体状态或顶视图像，让策略在观测缺失时也能利用其余信息。
-          </p>
-          <p>
-            我搭建了覆盖十项任务的 PiPER 双臂真机部署与评测平台，跳过视频解码和帧缓存后，每个 50 步动作块的推理用时为 0.28 秒。通过最小加加速度平滑和 0.3 弧度的关节单步限幅，关节运动方向的反转频率降低了 69%。我也按任务调整了夹爪闭合阈值与迟滞控制。
-          </p>
-        </section>
         <section id="team-report">
           <p class="study-type">团队技术报告摘要</p>
           <h2>合成数据覆盖与两阶段适配</h2>
