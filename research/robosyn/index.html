@@ -7,13 +7,13 @@
     <title>RoboSynChallenge · Bimanual manipulation on real hardware</title>
     <meta
       name="description"
-      content="RoboSynChallenge 2026 finals silver award. Results from three real-robot tasks, a ten-task PiPER deployment platform and recordings of bimanual manipulation."
+      content="We used failures on two PiPER arms to revise simulated demonstrations and retrain the policy. Explore successful runs from all ten RoboSynChallenge tasks."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="RoboSynChallenge · Bimanual manipulation on real hardware" />
     <meta
       property="og:description"
-      content="RoboSynChallenge 2026 finals silver award. Results from three real-robot tasks, a ten-task PiPER deployment platform and recordings of bimanual manipulation."
+      content="We used failures on two PiPER arms to revise simulated demonstrations and retrain the policy. Explore successful runs from all ten RoboSynChallenge tasks."
     />
     <meta property="og:image" content="https://tutuwai.github.io/assets/project/piper-handover.webp" />
     <meta property="og:url" content="https://tutuwai.github.io/research/robosyn/" />
@@ -21,10 +21,11 @@
     <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/research/robosyn/" />
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
     <link rel="icon" type="image/webp" href="../../assets/images/haiwei-coastal.webp" />
-    <link rel="stylesheet" href="./project.css?v=paper2" />
+    <link rel="stylesheet" href="./project.css?v=runs4" />
     <script defer src="../../assets/profile.js?v=folio1"></script>
-    <script defer src="../../assets/sequence.js?v=5"></script>
-    <script defer src="gallery.js?v=paper3"></script>
+    <script defer src="../../assets/robot-media.js?v=runs4"></script>
+    <script defer src="../../assets/sequence.js?v=runs4"></script>
+    <script defer src="gallery.js?v=runs4"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -45,49 +46,128 @@
           <span>3rd of 47 in the preliminaries</span>
         </p>
         <h1 lang="en">RoboSynChallenge</h1>
-        <p class="lead">I built a system to run π<sub>0.5</sub> on two PiPER arms across ten tasks. <span>In the finals, I led the three tasks shown below.</span></p>
+        <p class="lead">We used real-robot failures to decide which demonstrations to generate next. <span>I built the PiPER deployment system and helped fine-tune π<sub>0.5</sub>.</span></p>
         <nav class="resources" aria-label="Project resources">
+          <a href="#flywheel"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10a9 9 0 0 1 15-4l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 4l-3-3m0 6v-6h6"/></svg>Data flywheel</a>
           <a href="#demo"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4Z"/></svg>Demo (46s)</a>
           <a href="#recordings"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg>All 10 tasks</a>
           <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg>Results</a>
           <a href="#team-report"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6m-6 4h6"/></svg>Report summary</a>
-          <a href="#data-coverage"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Data analysis</a>
         </nav>
       </header>
-      <section class="highlights" aria-label="Real-robot finals scores and sample runs">
-        <div class="previews">
-          <a href="?task=table#recordings">
-            <video muted playsinline loop preload="none" width="640" height="420"
-              poster="../../assets/project/previews/table.jpg" src="../../assets/project/previews/table.mp4"></video>
-            <span>Table setting <b>20<small>/20</small></b></span>
-          </a>
-          <a href="?task=basket#recordings">
-            <video muted playsinline loop preload="none" width="640" height="420"
-              poster="../../assets/project/basket-still.jpg" src="../../assets/project/basket-loop.mp4"></video>
-            <span>Basket handling <b>20<small>/20</small></b></span>
-          </a>
-          <a href="?task=pour#recordings">
-            <video muted playsinline loop preload="none" width="640" height="420"
-              poster="../../assets/project/pour-still.jpg" src="../../assets/project/pour-loop.mp4"></video>
-            <span>Water pouring <b>15<small>/20</small></b></span>
-          </a>
+      <section id="recordings" aria-label="Ten real-robot demonstrations">
+        <div id="replays">
+          <div class="task-picker">
+            <button type="button" data-jump="-1" aria-label="Previous task">←</button>
+            <select id="replay-task" aria-label="Select a task">
+              <option value="bell">01　Bell ringing</option>
+              <option value="table">02　Table setting</option>
+              <option value="pour">03　Water pouring</option>
+              <option value="basket" selected>04　Basket handling</option>
+              <option value="handover">05　Pen handover</option>
+              <option value="drawer">06　Drawer placement</option>
+              <option value="mixer">07　Mixer operation</option>
+              <option value="assembly">08　Tube assembly</option>
+              <option value="pipette">09　Pipetting</option>
+              <option value="loading">10　Tube loading</option>
+            </select>
+            <button type="button" data-jump="1" aria-label="Next task">→</button>
+          </div>
+          <div class="stage">
+            <video id="task-video" controls loop muted playsinline width="960" height="480" preload="none"
+              aria-label="Basket handling" poster="../../assets/project/robosyn/basket.jpg"
+              src="../../assets/project/robosyn/basket.mp4"></video>
+            <img id="task-fallback" hidden alt="Task replay" width="480" height="240" />
+          </div>
+          <div class="playbar" hidden>
+            <button type="button" id="play-task" aria-label="Play">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="paused" d="M6 3.5v17L20 12Z"/><path class="playing" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+              </svg>
+            </button>
+            <input id="frame" type="range" aria-label="Video frame" min="0" max="1" step="1" value="0">
+            <output id="frame-time" aria-live="off" for="frame">0:00</output>
+            <button type="button" id="previous-frame" title="Previous frame" aria-label="Previous frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-14L9 12l10 7z"/></svg></button>
+            <button type="button" id="next-frame" title="Next frame" aria-label="Next frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7z"/></svg></button>
+            <button type="button" id="expand-video" title="Full screen" aria-label="Full screen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+          </div>
+          <div class="run-label">
+            <span id="run-result" aria-live="polite">π0.5 · Successful run · 4×</span>
+            <a id="save-gif" href="../../assets/project/robosyn/basket.gif" download>Download GIF ↓</a>
+          </div>
         </div>
-        <div class="preview-line">
-          <span>Finals scores · Sample runs at 2.5× speed</span>
-          <button type="button" id="motion" hidden>Pause previews</button>
+        <nav id="competition-tasks" aria-label="Select a task">
+          <a href="?task=bell#recordings" data-task="bell"><span>01</span>Bell ringing</a>
+          <a href="?task=table#recordings" data-task="table"><span>02</span>Table setting</a>
+          <a href="?task=pour#recordings" data-task="pour"><span>03</span>Water pouring</a>
+          <a href="?task=basket#recordings" data-task="basket" aria-current="true"><span>04</span>Basket handling</a>
+          <a href="?task=handover#recordings" data-task="handover"><span>05</span>Pen handover</a>
+          <a href="?task=drawer#recordings" data-task="drawer"><span>06</span>Drawer placement</a>
+          <a href="?task=mixer#recordings" data-task="mixer"><span>07</span>Mixer operation</a>
+          <a href="?task=assembly#recordings" data-task="assembly"><span>08</span>Tube assembly</a>
+          <a href="?task=pipette#recordings" data-task="pipette"><span>09</span>Pipetting</a>
+          <a href="?task=loading#recordings" data-task="loading"><span>10</span>Tube loading</a>
+        </nav>
+      </section>
+      <section id="flywheel">
+        <div class="section-heading">
+          <h2>Data flywheel</h2>
+          <button type="button" id="motion" hidden>Pause clips</button>
         </div>
+        <p class="case-intro">The right arm failed to lift the basket. We traced the problem back to an earlier motion, when the left gripper knocked over the carton before closing.</p>
+        <div class="case-strip">
+          <figure>
+            <img src="../../assets/project/robosyn/carton-slip.jpg" data-motion="../../assets/project/robosyn/carton-slip.webp"
+              alt="The left gripper tips over the carton next to the basket." loading="lazy" width="360" height="270" />
+            <figcaption>
+              <span>01　Real robot</span>
+              <strong>Locate the first error</strong>
+              We checked the approach angle against the carton position in the overhead and wrist views.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/project/robosyn/carton-sim.jpg" data-motion="../../assets/project/robosyn/carton-sim.webp"
+              alt="In simulation, the gripper puts the carton in the basket and moves clear." loading="lazy" width="360" height="270" />
+            <figcaption>
+              <span>02　Simulation</span>
+              <strong>Revise the grasp</strong>
+              We recreated the setup and adjusted when the left gripper closed and when the arm moved clear of the handle.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/project/robosyn/carton-lift.jpg" data-motion="../../assets/project/robosyn/carton-lift.webp"
+              alt="The right arm lifts the basket with the carton inside." loading="lazy" width="360" height="270" />
+            <figcaption>
+              <span>03　Real robot</span>
+              <strong>Retest the lift</strong>
+              We retrained with the corrected demonstrations and real runs. The carton stayed inside as the right arm lifted the basket.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="case-note">The clips show three separate runs at 4× speed.</p>
+        <p class="loop-close">After each change, we tested both policies from the same starting positions. Each new failure gave us a case to investigate in the next round.</p>
+        <details class="diagnosis">
+          <summary>How we chose what to change</summary>
+          <p>We recorded both successes and failures under fixed conditions. A language model helped us identify possible causes. We then checked the footage and command logs to locate the first action that went wrong.</p>
+          <dl>
+            <dt>Data</dt><dd>Did our demonstrations cover the failure? For example, a robot that misses the rack needs to see how to bring the tube back over the opening.</dd>
+            <dt>Supervision</dt><dd>Which part of the motion should the policy learn? We kept the off-target observation and trained on the correction, excluding the deliberate offset from the loss.</dd>
+            <dt>Execution</dt><dd>Did the gripper follow the plan? We aligned policy predictions, commands and sensor feedback with the video to find the first mismatch.</dd>
+          </dl>
+          <p>We changed one thing per round and used the same random seeds for paired tests in simulation.</p>
+        </details>
       </section>
       <section id="method">
         <div>
-          <h2>Platform and method</h2>
+          <h2>Training and deployment</h2>
           <p class="byline">Haiwei Chen · Aug–Nov 2026</p>
-          <p>Bypassing video decoding and frame buffering brought inference time to 0.28 seconds per 50-action chunk. Minimum-jerk smoothing and a 0.3-radian limit per joint step reduced the frequency of direction reversals by 69%. I tuned the gripper closing threshold and hysteresis for each task.</p>
-          <p>We built a failure-driven training loop for ten bimanual tasks. We traced failed runs back to the expert scripts, revised them and screened the resulting trajectories using both images and actions before fine-tuning π0.5. Across development, the team generated more than 20,000 simulated trajectories in EmbodiChain.</p>
-          <p>I aligned three RGB views, the 14-dimensional robot state and the action sequences for training. We began with alignment pretraining, mixed in real-robot demonstrations, then fine-tuned for individual tasks. During training we sometimes withheld the robot state or the overhead view to help the policy cope with missing observations.</p>
+          <p>I aligned the overhead and wrist camera feeds with robot states and actions. When two demonstrations looked alike, we compared their motion and checked whether removing one would leave a gap in the training data.</p>
+          <p>On the two PiPER arms, I smoothed joint trajectories and tuned gripper closure for each task. In basket handling, we checked whether the left gripper was holding the carton before letting the right arm move.</p>
+          <p><a href="#data-coverage">See how we checked placement coverage ↓</a></p>
         </div>
         <figure class="field-gallery" aria-label="Photographs from the real-robot evaluation">
           <div class="field-images">
-            <img src="../../assets/project/piper-handover.webp" width="720" height="480" alt="Two PiPER arms meet above the table to pass a pen." data-caption="Pen handover" fetchpriority="high">
+            <img src="../../assets/project/piper-handover.webp" width="720" height="480" alt="Two PiPER arms meet above the table to pass a pen." data-caption="Pen handover" loading="lazy">
             <img src="./grippers.webp" width="720" height="480" alt="A close view of the grippers and wrist cameras." data-caption="Grippers and wrist cameras" hidden loading="lazy">
             <img src="./table.webp" width="640" height="480" alt="The overhead camera shows the utensils beside the plate." data-caption="Table rearrangement · Overhead view" hidden loading="lazy">
           </div>
@@ -128,28 +208,18 @@
         <section id="team-report">
           <p class="study-type">Team technical report summary</p>
           <h2>Synthetic data coverage and two-stage adaptation</h2>
-          <p>
-            For the training runs in our team report, each task used 1,000 simulated trajectories and
-            60 official real-robot demonstrations. Our scripted expert succeeded more often at some object
-            placements, so those placements dominated the training set. We varied object and camera poses
-            and lighting, then used Qwen offline to select demonstrations.
-          </p>
-          <p>
-            We mixed simulated and real demonstrations at a 77:23 sampling ratio to fine-tune π0.5.
-            For selected tasks, we continued training on real demonstrations alone. We saw improvements
-            at some edge placements and regressions at others. I co-authored the report and generated
-            the table-rearrangement simulations.
-          </p>
+          <p>Our expert scripts produced more successful demonstrations at some object positions than at others. We varied the object poses, camera views and lighting, then reviewed the trajectories. Before dropping a near-duplicate, we checked that another demonstration still covered that starting position.</p>
+          <p>We fine-tuned π<sub>0.5</sub> on simulated and real demonstrations together. For selected tasks we continued with real demonstrations alone. A change could help at one edge of the workspace and hurt at another, so we compared the same placements before and after each change. I generated the table-setting simulations and co-authored the report.</p>
           <p class="resource-links"><a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT">Final-round model weights ↗</a></p>
         </section>
         <section id="results">
           <h2>Competition results</h2>
-          <p>Our team won silver in the finals. I led three of the real-robot tasks.</p>
+          <p>Our team won silver in the finals. The clips above show individual runs. The table gives our official scores.</p>
           <table class="finals-scores">
-            <caption>Real-robot finals</caption>
+            <caption>Finals scores for the three tasks I led</caption>
             <thead><tr><th scope="col">Task</th><th scope="col">Score</th><th scope="col">Task rank</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Table rearrangement</th><td>20/20</td><td>1st outright</td></tr>
+              <tr><th scope="row">Table setting</th><td>20/20</td><td>1st outright</td></tr>
               <tr><th scope="row">Basket handling</th><td>20/20</td><td>1st outright</td></tr>
               <tr><th scope="row">Water pouring</th><td>15/20</td><td>Tied for 1st</td></tr>
             </tbody>
@@ -169,78 +239,6 @@
             the bell once at each placement. The operator recorded 20 successes in 20 practice trials.
             <a href="../../assets/project/bell-2026-11-10.csv" download>Download the trial log (CSV)</a>.
           </p>
-        </section>
-        <section id="replays">
-          <h2>Ten tasks, frame by frame</h2>
-          <p>
-            Each task shows one real-robot run. Choose a task and move the slider to inspect its
-            synchronized overhead and wrist views.
-          </p>
-          <details id="recordings" class="recording-panel">
-            <summary>Choose a task and explore frames</summary>
-            <figure class="replay-figure">
-              <div class="viewer-stage">
-                <img
-                  id="still"
-                  src="../../assets/project/robosyn-table.webp"
-                  width="960"
-                  height="480"
-                  alt="Overhead and wrist views of two arms arranging cutlery around a plate."
-                /><canvas
-                  id="sequence"
-                  width="768"
-                  height="384"
-                  hidden
-                  role="img"
-                  aria-label="Selected frame from a real PiPER evaluation, shown from three cameras."
-                ></canvas>
-              </div>
-              <div class="viewer-controls" id="controls" hidden>
-                <label class="replay-task" for="replay-task"
-                  >Task
-                  <select id="replay-task">
-                    <option value="bell">Ring a bell</option>
-                    <option value="table" selected>Set a table</option>
-                    <option value="pour">Pour water</option>
-                    <option value="basket">Load and lift a basket</option>
-                    <option value="handover">Pass a pen into a holder</option>
-                    <option value="drawer">Put a tomato in a drawer</option>
-                    <option value="mixer">Operate a mixer</option>
-                    <option value="assembly">Join centrifuge tube parts</option>
-                    <option value="pipette">Operate a pipette</option>
-                    <option value="loading">Load a tube into a rack</option>
-                  </select></label
-                >
-                <div class="scrub">
-                  <label for="frame">Frame</label
-                  ><input id="frame" type="range" min="0" max="11" value="8" step="1" /><output
-                    id="frame-time"
-                    for="frame"
-                    >28.1 s</output
-                  >
-                </div>
-              </div>
-              <figcaption>
-                Overhead and wrist cameras, synchronized. Each task shows one selected run.
-                <span id="run-result" aria-live="polite"></span>
-              </figcaption>
-            </figure>
-          </details>
-          <details id="competition-tasks" class="reveal catalog">
-            <summary>Tasks supported by the platform</summary>
-            <ul>
-              <li><a href="?task=bell#recordings">Ring a bell</a></li>
-              <li><a href="?task=table#recordings">Set a table</a></li>
-              <li><a href="?task=pour#recordings">Pour water</a></li>
-              <li><a href="?task=basket#recordings">Load and lift a basket</a></li>
-              <li><a href="?task=handover#recordings">Pass a pen into a holder</a></li>
-              <li><a href="?task=drawer#recordings">Put a tomato in a drawer</a></li>
-              <li><a href="?task=mixer#recordings">Operate a mixer</a></li>
-              <li><a href="?task=assembly#recordings">Join centrifuge tube parts</a></li>
-              <li><a href="?task=pipette#recordings">Operate a pipette</a></li>
-              <li><a href="?task=loading#recordings">Load a tube into a rack</a></li>
-            </ul>
-          </details>
         </section>
         <section id="data-coverage">
           <p class="study-type">Post-competition research note</p>

@@ -239,17 +239,15 @@ article {
 }
 .view {
   display: block;
-  aspect-ratio: 640/420;
+  aspect-ratio: 2;
   overflow: hidden;
   background: #e9ecef;
   border-radius: 5px;
 }
-.view video {
+.view img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   display: block;
-  object-position: 50% 53%;
 }
 figcaption {
   font-size: 14px;
@@ -414,9 +412,6 @@ footer {
   .frames {
     gap: 6px;
   }
-  .view {
-    aspect-ratio: 1.35;
-  }
   figcaption {
     font-size: 12px;
     display: block;
@@ -427,9 +422,6 @@ footer {
   .links {
     font-size: 13px;
     gap: 7px 14px;
-  }
-  .rate {
-    margin-left: 0;
   }
   .row,
   .mini {
@@ -491,16 +483,8 @@ footer {
     justify-items: start;
     font-size: 14px;
   }
-  #robosyn .icon-links {
-    column-gap: 8px;
-  }
 }
-@media (max-width: 339px) {
-  #robosyn .icon-links {
-    font-size: 12px;
-    column-gap: 6px;
-  }
-}
+
 
 .more-tasks {
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -511,10 +495,6 @@ footer {
 }
 .more-tasks figure:nth-child(n+4) {
   grid-column: span 3;
-}
-.attempt {
-  font-size: 12px;
-  font-style: italic;
 }
 .preview,
 .preview img {
@@ -535,11 +515,21 @@ footer {
   background: #17242da6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / contain;
   opacity: 0;
 }
+.view::after {
+  inset: auto auto 8px 8px;
+}
 :is(.preview, .view):is(:hover, :focus-visible)::after {
   opacity: 1;
 }
+#robosyn { scroll-margin-top: 24px; }
+#clip-meta {
+  margin-right: auto;
+  color: var(--mute);
+  font-size: 13px;
+  white-space: nowrap;
+}
 #clip-viewer {
-  width: min(680px, 94vw);
+  width: min(996px, 96vw);
   padding: 18px;
   border: 0;
   border-radius: 8px;
@@ -549,7 +539,7 @@ footer {
 #clip-viewer::backdrop {
   background: #10202ac2;
 }
-#clip-viewer button {
+#clip-viewer .row button {
   color: var(--ink);
   font: 26px/1 sans-serif;
   min-width: 32px;
@@ -558,17 +548,30 @@ footer {
   display: flex;
   align-items: center;
 }
-#clip-viewer video {
+#clip-viewer video:not([hidden]),
+#clip-viewer .gif-fallback:not([hidden]) {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 65vh;
   margin: 14px 0;
   background: #101619;
 }
 #clip-viewer .links {
-  justify-content: space-between;
+  gap: 8px 20px;
+}
+#clip-viewer .links > :last-child {
+  margin-left: auto;
+}
+#clip-viewer .links > [hidden] {
+  display: none;
 }
 @media (max-width: 710px) {
+  #clip-viewer { padding: 12px; }
+  #clip-viewer .row { gap: 7px; }
+  #clip-viewer h3 { font-size: 17px; }
+  #clip-meta { font-size: 12px; }
+  #clip-viewer .links { gap: 6px 12px; }
   .mini .preview {
     width: 116px;
     float: right;
@@ -583,17 +586,10 @@ footer {
     grid-column: span 6;
   }
   .more-tasks {
-    row-gap: 8px;
+    row-gap: 12px;
   }
   .more-tasks figcaption {
     line-height: 1.35;
-  }
-  #robosyn .icon-links {
-    row-gap: 10px;
-  }
-  .attempt {
-    margin-left: 3px;
-    font-size: 11px;
   }
 }
 
@@ -670,4 +666,72 @@ summary::-webkit-details-marker {
   .history {
     margin-left: 68px;
   }
+}
+
+@media (max-width: 619px) {
+  #robosyn .rate { display: none; }
+}
+
+/* Keep the two wrist views legible even on a narrow screen. */
+@media (max-width: 540px) {
+  #robosyn .frames {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #robosyn figure {
+    display: grid;
+    grid-template-columns: 53% 1fr;
+    align-items: center;
+    position: relative;
+    gap: 15px;
+  }
+  #robosyn .view {
+    position: static;
+  }
+  #robosyn .view::after {
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: none;
+    border-radius: 0;
+    opacity: 1;
+  }
+  #robosyn .view img {
+    border-radius: 5px;
+  }
+  #robosyn figcaption {
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 500;
+    margin: 0;
+  }
+  #robosyn figcaption b {
+    margin-top: 4px;
+    color: var(--mute);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  #robosyn figcaption b::before {
+    content: "Finals  ·  ";
+    white-space: pre;
+  }
+  #robosyn .icon-links {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 5px 25px;
+    font-size: 14px;
+  }
+  #robosyn .icon-links a {
+    min-height: 32px;
+  }
+  #task-list {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #robosyn figure { gap: 11px; }
+  #robosyn figcaption { font-size: 14px; }
+  #robosyn .icon-links { font-size: 13px; gap: 5px 16px; }
 }

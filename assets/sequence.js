@@ -1,80 +1,155 @@
-const tasks = {
-  bell: { prefix: 20, success: true, times: [0, 3.5, 6.9, 10.3, 13.8, 17.3, 20.7, 24.1, 27.6, 31.1, 34.5, 37.9] },
-  table: { prefix: 15, success: true, times: [0, 3.5, 7, 10.5, 14.1, 17.5, 21.1, 24.5, 28.1, 31.6, 35.1, 38.6] },
-  pour: { prefix: 10, success: true, times: [0, 4, 7.9, 11.9, 15.9, 19.9, 23.9, 27.8, 31.8, 35.8, 39.7, 43.7] },
-  basket: { prefix: 15, success: true, times: [0, 3.4, 6.9, 10.3, 13.7, 17.1, 20.5, 24, 27.4, 30.8, 34.3, 37.7] },
-  handover: { prefix: 20, success: true, times: [0, 3.4, 6.8, 10.2, 13.6, 17, 20.3, 23.7, 27.1, 30.5, 33.9, 37.3] },
-  drawer: { prefix: 10, success: true, times: [0, 3.5, 6.9, 10.4, 13.9, 17.3, 20.7, 24.2, 27.7, 31.1, 34.6, 38.1] },
-  mixer: { prefix: 20, success: true, times: [0, 3.5, 7, 10.5, 14.1, 17.6, 21.1, 24.6, 28.1, 31.7, 35.1, 38.7] },
-  assembly: { prefix: 15, success: false, times: [0, 5.7, 11.4, 17.1, 22.8, 28.5, 34.2, 39.9, 45.6, 51.3, 57, 62.7] },
-  pipette: { prefix: 15, success: true, times: [0, 4.7, 9.5, 14.3, 19, 23.7, 28.5, 33.3, 38, 42.7, 47.5, 52.3] },
-  loading: { prefix: 10, success: true, times: [0, 4.9, 9.8, 14.7, 19.6, 24.5, 29.4, 34.3, 39.2, 44.1, 49, 53.9] }
-};
-const canvas = document.querySelector("#sequence");
-const context = canvas.getContext("2d");
-const frame = document.querySelector("#frame");
-const output = document.querySelector("#frame-time");
-const selector = document.querySelector("#replay-task");
-const result = document.querySelector("#run-result");
-const viewer = document.querySelector("#recordings");
-const controls = document.querySelector("#controls");
-const still = document.querySelector("#still");
-const isChinese = document.documentElement.lang.startsWith("zh");
-let current = "table";
-let loadedImage;
-let pending = 0;
+(() => {
+  const byId = id => document.getElementById(id);
+  const video = byId("task-video");
+  const media = new URL(".", video.src);
+  const select = byId("replay-task");
+  const links = Array.from(document.querySelectorAll("#competition-tasks [data-task]"));
+  const download = byId("save-gif");
+  const fallback = byId("task-fallback");
+  const controls = document.querySelector(".playbar");
+  const play = byId("play-task");
+  const frame = byId("frame");
+  const clock = byId("frame-time");
+  const expand = byId("expand-video");
+  const film = document.querySelector("#demo video");
+  const zh = document.documentElement.lang.startsWith("zh");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const fps = 20; // Every MP4 uses the same time base as the slide animations.
+  let active;
+  let inView = false;
+  let wantsPlay = !reduced.matches && !navigator.connection?.saveData;
 
-function draw() {
-  if (!loadedImage) return;
-  const i = Number(frame.value);
-  const t = tasks[current].times[i].toFixed(1) + " s";
-  context.drawImage(loadedImage, (i % 4) * 768, Math.floor(i / 4) * 384, 768, 384, 0, 0, 768, 384);
-  const taskName = selector.querySelector('option[value="' + current + '"]').textContent;
-  canvas.setAttribute("aria-label", taskName + " · " + t);
-  output.value = t;
-  frame.setAttribute("aria-valuetext", t);
-}
-async function selectTask(id, updateUrl) {
-  const request = ++pending;
-  const img = new Image();
-  img.src = new URL(id + "-sequence.webp", still.src).href;
-  try {
-    await img.decode();
-  } catch {
-    if (request !== pending) return;
-    selector.value = current;
-    result.textContent = isChinese ? "该回合画面加载失败，可重新选择任务。" : "This recording did not load. Choose a task to retry.";
-    return;
-  }
-  if (request !== pending) return;
-  current = id;
-  selector.value = id;
-  loadedImage = img;
-  const {prefix, success} = tasks[id];
-  result.textContent = isChinese
-    ? "本回合由操作员判为" + (success ? "成功" : "失败") + "。π0.5 每个动作块预测 50 步，本场配置为执行前 " + prefix + " 步。"
-    : "Operator marked this run as " + (success ? "successful" : "unsuccessful") + ". π0.5 predicted 50 actions per chunk. This run was configured to execute the first " + prefix + ".";
-  draw();
-  canvas.hidden = false;
-  still.hidden = true;
-  if (updateUrl && location.protocol.startsWith("http")) {
-    const url = new URL(location.href);
-    url.searchParams.set("task", id);
-    url.hash = "recordings";
-    history.replaceState(history.state, "", url);
-    syncLanguageLink();
-  }
-}
-function loadSelected() {
-  const requested = new URLSearchParams(location.search).get("task");
-  selectTask(Object.hasOwn(tasks, requested) ? requested : "table", false);
-}
-selector.addEventListener("change", () => selectTask(selector.value, true));
-frame.addEventListener("input", draw);
-if (context) {
-  controls.hidden = false;
-  if (viewer.open) loadSelected();
-  viewer.addEventListener("toggle", () => {
-    if (viewer.open && !loadedImage) loadSelected();
+  const player = robotPlayer(video, () => {
+    video.hidden = controls.hidden = true;
+    fallback.src = download.href;
+    fallback.hidden = false;
   });
-}
+  function shouldPlay() {
+    return wantsPlay && inView && !document.hidden && film.paused && !video.hidden;
+  }
+  function sync() {
+    if (shouldPlay()) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+  function toggle() {
+    wantsPlay = video.paused;
+    if (wantsPlay) film.pause();
+    sync();
+  }
+  function updateButton() {
+    const label = video.paused ? (zh ? "播放" : "Play") : (zh ? "暂停" : "Pause");
+    play.dataset.playing = String(!video.paused);
+    play.setAttribute("aria-label", label);
+    play.title = label;
+  }
+  function currentFrame() {
+    return Math.min(Number(frame.max), Math.floor(video.currentTime * fps + 0.0001));
+  }
+  function updateFrame() {
+    const number = currentFrame();
+    frame.value = number;
+    const time = (number / fps).toFixed(2) + " s";
+    clock.textContent = time;
+    frame.setAttribute("aria-valuetext", (zh ? "第 " + (number + 1) + " 帧" : "Frame " + (number + 1)) + ", " + time);
+  }
+  function seek(number) {
+    wantsPlay = false;
+    video.pause();
+    const target = Math.max(0, Math.min(Number(frame.max), number));
+    player.seek((target + 0.1) / fps);
+    updateFrame();
+  }
+  function choose(key, userInitiated = false) {
+    const link = links.find(item => item.dataset.task === key) || links.find(item => item.dataset.task === "basket");
+    active = select.value = link.dataset.task;
+    if (userInitiated) {
+      const url = new URL(location.href);
+      url.searchParams.set("task", active);
+      url.hash = "recordings";
+      history.replaceState(null, "", url);
+      syncLanguageLink();
+    }
+    for (const item of links) {
+      if (item === link) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    }
+    const name = link.lastChild.textContent.trim();
+    video.setAttribute("aria-label", name);
+    fallback.alt = name;
+    byId("run-result").textContent = taskPolicy(active) + (zh ? " · 成功回合 · 4 倍速" : " · Successful run · 4×");
+    download.href = new URL(active + ".gif", media);
+    video.hidden = controls.hidden = false;
+    fallback.hidden = true;
+    fallback.removeAttribute("src");
+    video.controls = false;
+    frame.max = 1;
+    frame.disabled = true;
+    player.load(new URL(active + ".mp4", media), new URL(active + ".jpg", media), shouldPlay);
+    updateFrame();
+    updateButton();
+  }
+  function fromURL() {
+    const requested = new URL(location.href).searchParams.get("task") || "basket";
+    if (requested !== active) choose(requested);
+  }
+  for (const link of links) {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      choose(link.dataset.task, true);
+    });
+  }
+  select.addEventListener("change", () => choose(select.value, true));
+  for (const button of document.querySelectorAll("[data-jump]")) {
+    button.addEventListener("click", () => {
+      const n = (select.selectedIndex + Number(button.dataset.jump) + links.length) % links.length;
+      choose(links[n].dataset.task, true);
+    });
+  }
+
+  video.addEventListener("loadedmetadata", () => {
+    frame.max = Math.max(0, Math.round(video.duration * fps) - 1);
+    frame.disabled = false;
+    updateFrame();
+  });
+  video.addEventListener("play", updateButton);
+  video.addEventListener("pause", updateButton);
+  video.addEventListener("timeupdate", updateFrame);
+  video.addEventListener("seeked", updateFrame);
+  video.addEventListener("click", () => { if (!video.controls) toggle(); });
+  play.addEventListener("click", toggle);
+  frame.addEventListener("input", () => seek(Number(frame.value)));
+  byId("previous-frame").addEventListener("click", () => seek(currentFrame() - 1));
+  byId("next-frame").addEventListener("click", () => seek(currentFrame() + 1));
+  expand.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
+  expand.addEventListener("click", () => {
+    if (document.fullscreenEnabled) video.requestFullscreen().catch(() => {});
+    else video.webkitEnterFullscreen?.();
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (video.controls) wantsPlay = !video.paused;
+    video.controls = document.fullscreenElement === video;
+  });
+  reduced.addEventListener("change", () => {
+    wantsPlay = !reduced.matches && !navigator.connection?.saveData;
+    sync();
+  });
+  document.addEventListener("visibilitychange", sync);
+  window.addEventListener("popstate", fromURL);
+  window.addEventListener("pageshow", sync);
+  film.addEventListener("play", sync);
+  film.addEventListener("pause", sync);
+  fromURL();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(video);
+  } else {
+    inView = true;
+    sync();
+  }
+})();

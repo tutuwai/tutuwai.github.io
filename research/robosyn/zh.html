@@ -7,13 +7,13 @@
     <title>RoboSynChallenge · 十项双臂操作任务的真机部署与评测</title>
     <meta
       name="description"
-      content="RoboSynChallenge 2026 决赛银奖。记录三项决赛真机成绩、十任务 PiPER 双臂部署平台与实机回放。"
+      content="我们从 PiPER 双臂真机失败回合中定位问题，在仿真中修正示范，重训后再回到真机验证。查看十项任务的成功回放。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="RoboSynChallenge · 十项双臂操作任务的真机部署与评测" />
     <meta
       property="og:description"
-      content="RoboSynChallenge 2026 决赛银奖。记录三项决赛真机成绩、十任务 PiPER 双臂部署平台与实机回放。"
+      content="我们从 PiPER 双臂真机失败回合中定位问题，在仿真中修正示范，重训后再回到真机验证。查看十项任务的成功回放。"
     />
     <meta property="og:image" content="https://tutuwai.github.io/assets/project/piper-handover.webp" />
     <meta property="og:url" content="https://tutuwai.github.io/research/robosyn/zh.html" />
@@ -21,10 +21,11 @@
     <link rel="alternate" hreflang="en" href="https://tutuwai.github.io/research/robosyn/" />
     <link rel="alternate" hreflang="zh-CN" href="https://tutuwai.github.io/research/robosyn/zh.html" />
     <link rel="icon" type="image/webp" href="../../assets/images/haiwei-coastal.webp" />
-    <link rel="stylesheet" href="./project.css?v=paper2" />
+    <link rel="stylesheet" href="./project.css?v=runs4" />
     <script defer src="../../assets/profile.js?v=folio1"></script>
-    <script defer src="../../assets/sequence.js?v=5"></script>
-    <script defer src="gallery.js?v=paper3"></script>
+    <script defer src="../../assets/robot-media.js?v=runs4"></script>
+    <script defer src="../../assets/sequence.js?v=runs4"></script>
+    <script defer src="gallery.js?v=runs4"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -45,49 +46,128 @@
           <span>预赛第 3 名 / 47 支队伍</span>
         </p>
         <h1 lang="en">RoboSynChallenge</h1>
-        <p class="lead">我为两台 PiPER 机械臂搭建了部署与评测平台，用 π<sub>0.5</sub> 执行十项任务。<span>决赛时，我负责下方三项真机任务。</span></p>
+        <p class="lead">我们从真机上第一次出错的动作入手，决定下一轮要补哪些示范。<span>我负责 PiPER 双臂部署与评测，并参与数据飞轮搭建和 π<sub>0.5</sub> 微调。</span></p>
         <nav class="resources" aria-label="项目资源">
+          <a href="#flywheel"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10a9 9 0 0 1 15-4l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 4l-3-3m0 6v-6h6"/></svg>数据飞轮</a>
           <a href="#demo"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4Z"/></svg>演示（46 秒）</a>
           <a href="#recordings"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg>十项任务回放</a>
           <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg>比赛成绩</a>
           <a href="#team-report"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6m-6 4h6"/></svg>报告摘要</a>
-          <a href="#data-coverage"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>数据复盘</a>
         </nav>
       </header>
-      <section class="highlights" aria-label="真机决赛成绩与任务示例">
-        <div class="previews">
-          <a href="?task=table#recordings">
-            <video muted playsinline loop preload="none" width="640" height="420"
-              poster="../../assets/project/previews/table.jpg" src="../../assets/project/previews/table.mp4"></video>
-            <span>餐桌整理 <b>20<small>/20</small></b></span>
-          </a>
-          <a href="?task=basket#recordings">
-            <video muted playsinline loop preload="none" width="640" height="420"
-              poster="../../assets/project/basket-still.jpg" src="../../assets/project/basket-loop.mp4"></video>
-            <span>提篮 <b>20<small>/20</small></b></span>
-          </a>
-          <a href="?task=pour#recordings">
-            <video muted playsinline loop preload="none" width="640" height="420"
-              poster="../../assets/project/pour-still.jpg" src="../../assets/project/pour-loop.mp4"></video>
-            <span>倒水 <b>15<small>/20</small></b></span>
-          </a>
+      <section id="recordings" aria-label="十项真机演示">
+        <div id="replays">
+          <div class="task-picker">
+            <button type="button" data-jump="-1" aria-label="上一项">←</button>
+            <select id="replay-task" aria-label="选择任务">
+              <option value="bell">01　按铃</option>
+              <option value="table">02　餐具摆放</option>
+              <option value="pour">03　倒水</option>
+              <option value="basket" selected>04　装盒提篮</option>
+              <option value="handover">05　交接笔入筒</option>
+              <option value="drawer">06　开抽屉放物</option>
+              <option value="mixer">07　操作搅拌器</option>
+              <option value="assembly">08　部件对接</option>
+              <option value="pipette">09　移液器操作</option>
+              <option value="loading">10　试管入架</option>
+            </select>
+            <button type="button" data-jump="1" aria-label="下一项">→</button>
+          </div>
+          <div class="stage">
+            <video id="task-video" controls loop muted playsinline width="960" height="480" preload="none"
+              aria-label="装盒提篮" poster="../../assets/project/robosyn/basket.jpg"
+              src="../../assets/project/robosyn/basket.mp4"></video>
+            <img id="task-fallback" hidden alt="任务回放" width="480" height="240" />
+          </div>
+          <div class="playbar" hidden>
+            <button type="button" id="play-task" aria-label="播放">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="paused" d="M6 3.5v17L20 12Z"/><path class="playing" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+              </svg>
+            </button>
+            <input id="frame" type="range" aria-label="播放帧" min="0" max="1" step="1" value="0">
+            <output id="frame-time" aria-live="off" for="frame">0:00</output>
+            <button type="button" id="previous-frame" title="上一帧" aria-label="上一帧"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-14L9 12l10 7z"/></svg></button>
+            <button type="button" id="next-frame" title="下一帧" aria-label="下一帧"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7z"/></svg></button>
+            <button type="button" id="expand-video" title="全屏" aria-label="全屏"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+          </div>
+          <div class="run-label">
+            <span id="run-result" aria-live="polite">π0.5 · 成功回合 · 4 倍速</span>
+            <a id="save-gif" href="../../assets/project/robosyn/basket.gif" download>下载 GIF ↓</a>
+          </div>
         </div>
-        <div class="preview-line">
-          <span>决赛得分 · 示例录像以 2.5 倍速播放</span>
-          <button type="button" id="motion" hidden>暂停预览</button>
+        <nav id="competition-tasks" aria-label="选择任务">
+          <a href="?task=bell#recordings" data-task="bell"><span>01</span>按铃</a>
+          <a href="?task=table#recordings" data-task="table"><span>02</span>餐具摆放</a>
+          <a href="?task=pour#recordings" data-task="pour"><span>03</span>倒水</a>
+          <a href="?task=basket#recordings" data-task="basket" aria-current="true"><span>04</span>装盒提篮</a>
+          <a href="?task=handover#recordings" data-task="handover"><span>05</span>交接笔入筒</a>
+          <a href="?task=drawer#recordings" data-task="drawer"><span>06</span>开抽屉放物</a>
+          <a href="?task=mixer#recordings" data-task="mixer"><span>07</span>操作搅拌器</a>
+          <a href="?task=assembly#recordings" data-task="assembly"><span>08</span>部件对接</a>
+          <a href="?task=pipette#recordings" data-task="pipette"><span>09</span>移液器操作</a>
+          <a href="?task=loading#recordings" data-task="loading"><span>10</span>试管入架</a>
+        </nav>
+      </section>
+      <section id="flywheel">
+        <div class="section-heading">
+          <h2>数据飞轮</h2>
+          <button type="button" id="motion" hidden>暂停动图</button>
         </div>
+        <p class="case-intro">有一次，右臂没能提起篮子。我们逐帧回看，发现左夹爪还没合拢就碰倒了奶盒。于是我们回到仿真里，先改左臂的抓取动作。</p>
+        <div class="case-strip">
+          <figure>
+            <img src="../../assets/project/robosyn/carton-slip.jpg" data-motion="../../assets/project/robosyn/carton-slip.webp"
+              alt="左夹爪碰倒了篮子旁的奶盒。" loading="lazy" width="360" height="270" />
+            <figcaption>
+              <span>01　真机</span>
+              <strong>定位第一次偏差</strong>
+              对照顶视和腕部画面，核对奶盒摆位、相机视角和左夹爪接近奶盒的方向。
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/project/robosyn/carton-sim.jpg" data-motion="../../assets/project/robosyn/carton-sim.webp"
+              alt="仿真中，左夹爪放入奶盒后撤离。" loading="lazy" width="360" height="270" />
+            <figcaption>
+              <span>02　仿真</span>
+              <strong>修正抓取与撤手时机</strong>
+              在仿真中还原摆位，调整夹爪闭合时机。奶盒放进篮子后，左臂要及时撤开，给右臂留出提篮空间。
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/project/robosyn/carton-lift.jpg" data-motion="../../assets/project/robosyn/carton-lift.webp"
+              alt="右臂提起篮子，奶盒留在里面。" loading="lazy" width="360" height="270" />
+            <figcaption>
+              <span>03　真机</span>
+              <strong>重新验证双臂配合</strong>
+              用修正后的示范和真机数据重训。复测时，左臂把奶盒放入篮中，右臂提起篮子，奶盒仍留在里面。
+            </figcaption>
+          </figure>
+        </div>
+        <p class="case-note">三段动图来自不同回合，均为 4 倍速。</p>
+        <p class="loop-close">每次修改后，我们在相同摆位下对比新旧策略，再决定是否保留改动。复测中出现的新失败，就是下一轮要排查的案例。</p>
+        <details class="diagnosis">
+          <summary>我们怎样决定下一轮改什么</summary>
+          <p>我们在固定条件下记录成功和失败的回合，用大语言模型辅助分析可能的原因，再对照录像和日志，找出第一个偏离预期的动作。</p>
+          <dl>
+            <dt>数据</dt><dd>示范里有没有机器人出错后见到的状态？例如试管偏到孔沿时，需要补上从偏移位置重新对准的示范。</dd>
+            <dt>训练监督</dt><dd>模型应该学哪段动作？保留偏离后的观测，计算损失时只监督纠正动作，排除有意制造偏差的那一段。</dd>
+            <dt>执行</dt><dd>夹爪是否按计划动作？把模型输出、实际下发的指令和传感器反馈与录像对齐，找到第一次不一致的时刻。</dd>
+          </dl>
+          <p>每轮只调整一处。仿真复测时，我们固定随机种子，将修改前后的回合一一配对。</p>
+        </details>
       </section>
       <section id="method">
         <div>
-          <h2>平台与方法</h2>
+          <h2>训练与真机部署</h2>
           <p class="byline">陈海崴 · 2026 年 8–11 月</p>
-          <p>跳过视频解码和帧缓存后，每个 50 步动作块的推理用时为 0.28 秒。通过最小加加速度平滑和 0.3 弧度的关节单步限幅，关节运动方向的反转频率降低了 69%。我也按任务调整了夹爪闭合阈值与迟滞控制。</p>
-          <p>我们针对十项双臂任务复盘失败回合，修订专家脚本，再结合图像和动作筛选轨迹，用来微调 π0.5。整个开发期间，团队基于 EmbodiChain 生成了超过 20,000 条仿真轨迹。</p>
-          <p>我负责对齐三视角 RGB、14 维本体状态与动作序列。训练从对齐预训练开始，随后混入真机示范共训，最后针对单项任务专训。我们在训练时随机移除本体状态或顶视图像，让策略在观测缺失时也能利用其余信息。</p>
+          <p>我将顶视、双腕相机画面与机器人状态和动作对齐。两条示范的画面相近时，我们还会比较动作轨迹，检查删掉一条后会不会遗漏某种摆位。</p>
+          <p>在两台 PiPER 机械臂上，我对关节轨迹做了平滑处理，并针对不同任务调整夹爪的闭合控制。提篮时，我们先确认左夹爪是否持有奶盒，再让右臂接续动作。</p>
+          <p><a href="#data-coverage">查看我们如何检查摆位覆盖 ↓</a></p>
         </div>
         <figure class="field-gallery" aria-label="真机评测照片">
           <div class="field-images">
-            <img src="../../assets/project/piper-handover.webp" width="720" height="480" alt="两台 PiPER 机械臂在桌面上方交接一支笔。" data-caption="双臂交接笔" fetchpriority="high">
+            <img src="../../assets/project/piper-handover.webp" width="720" height="480" alt="两台 PiPER 机械臂在桌面上方交接一支笔。" data-caption="双臂交接笔" loading="lazy">
             <img src="./grippers.webp" width="720" height="480" alt="两台机械臂末端的夹爪和手眼相机特写。" data-caption="夹爪与手眼相机" hidden loading="lazy">
             <img src="./table.webp" width="640" height="480" alt="顶视相机记录了盘子两侧的餐具和夹爪。" data-caption="餐具摆放 · 顶视相机" hidden loading="lazy">
           </div>
@@ -127,23 +207,19 @@
         <section id="team-report">
           <p class="study-type">团队技术报告摘要</p>
           <h2>合成数据覆盖与两阶段适配</h2>
-          <p>
-            团队技术报告中的训练配置为每项任务 1,000 条仿真轨迹和 60 条官方真机示范。专家脚本在部分摆位更容易成功，这些摆位在训练集中也出现得更频繁。我们随机化物体位姿、相机和光照，再用 Qwen 离线筛选示范。
-          </p>
-          <p>
-            我们按 77∶23 混合采样仿真与真机示范来微调 π0.5，部分任务随后仅用真机示范续训。部分边界摆位的表现有所改善，其他摆位有时出现退化。我参与撰写了技术报告，并负责生成桌面整理任务的仿真轨迹。
-          </p>
+          <p>专家脚本在某些摆位更容易成功，生成的示范也集中在这些位置。我们调整物体位姿、相机视角和光照，再筛选轨迹。删除相似示范前，我们会确认这个起点还有其他样本。</p>
+          <p>我们先混合仿真与真机示范微调 π<sub>0.5</sub>，再对部分任务单独用真机示范继续训练。同一次修改可能改善工作区一侧的表现，却让另一侧变差，因此我们用相同摆位对比新旧策略。我负责生成餐具摆放的仿真轨迹，并参与撰写团队报告。</p>
           <p class="resource-links"><a href="https://huggingface.co/asiazyh/IAII-IICS-RoboSynChallenge-Final-Round-CKPT">决赛模型权重 ↗</a></p>
         </section>
         <section id="results">
           <h2>比赛成绩</h2>
-          <p>团队获得决赛银奖。我主要负责其中三项真机任务。</p>
+          <p>团队获得决赛银奖。上面展示的是各任务的单次成功回放，正式评测得分见下表。</p>
           <table class="finals-scores">
-            <caption>决赛真机评测</caption>
+            <caption>我负责的三项任务的决赛得分</caption>
             <thead><tr><th scope="col">任务</th><th scope="col">得分</th><th scope="col">单项排名</th></tr></thead>
             <tbody>
-              <tr><th scope="row">餐桌整理</th><td>20/20</td><td>独占第 1</td></tr>
-              <tr><th scope="row">提篮</th><td>20/20</td><td>独占第 1</td></tr>
+              <tr><th scope="row">餐具摆放</th><td>20/20</td><td>独占第 1</td></tr>
+              <tr><th scope="row">装盒提篮</th><td>20/20</td><td>独占第 1</td></tr>
               <tr><th scope="row">倒水</th><td>15/20</td><td>并列第 1</td></tr>
             </tbody>
           </table>
@@ -158,74 +234,6 @@
             11 月 10 日，我们用 π0.5 和左臂下压补偿在 4 行 × 5 列的网格上测试按铃，每个摆位测试一次，操作员记录 20 次练习全部成功。
             <a href="../../assets/project/bell-2026-11-10.csv" download>下载逐次记录（CSV）</a>。
           </p>
-        </section>
-        <section id="replays">
-          <h2>十项任务的逐帧回放</h2>
-          <p>每项任务选取一个真机回合。选择任务后，拖动滑块查看同一时刻的顶视画面和双腕画面。</p>
-          <details id="recordings" class="recording-panel">
-            <summary>选择任务并查看回放</summary>
-            <figure class="replay-figure">
-              <div class="viewer-stage">
-                <img
-                  alt="双臂围绕盘子整理餐具的顶视与腕部画面"
-                  height="480"
-                  id="still"
-                  src="../../assets/project/robosyn-table.webp"
-                  width="960"
-                /><canvas
-                  aria-label="PiPER 真机评测的三机位同步画面"
-                  height="384"
-                  hidden=""
-                  id="sequence"
-                  role="img"
-                  width="768"
-                ></canvas>
-              </div>
-              <div class="viewer-controls" hidden="" id="controls">
-                <label class="replay-task" for="replay-task"
-                  >选择任务
-                  <select id="replay-task">
-                    <option value="bell">按铃</option>
-                    <option value="table" selected>桌面整理</option>
-                    <option value="pour">倒水</option>
-                    <option value="basket">装奶盒并提篮</option>
-                    <option value="handover">交接笔入筒</option>
-                    <option value="drawer">开抽屉放番茄</option>
-                    <option value="mixer">操作搅拌器</option>
-                    <option value="assembly">离心管对接</option>
-                    <option value="pipette">操作移液器</option>
-                    <option value="loading">试管入架</option>
-                  </select></label
-                >
-                <div class="scrub">
-                  <label for="frame">回放帧</label
-                  ><input id="frame" max="11" min="0" step="1" type="range" value="8" /><output
-                    for="frame"
-                    id="frame-time"
-                    >28.1 s</output
-                  >
-                </div>
-              </div>
-              <figcaption>
-                顶视与双腕相机同步录像，每项选取一个回合。<span id="run-result" aria-live="polite"></span>
-              </figcaption>
-            </figure>
-          </details>
-          <details id="competition-tasks" class="reveal catalog">
-            <summary>查看双臂平台支持的十项任务</summary>
-            <ul>
-              <li><a href="?task=bell#recordings">按铃</a></li>
-              <li><a href="?task=table#recordings">桌面整理</a></li>
-              <li><a href="?task=pour#recordings">倒水</a></li>
-              <li><a href="?task=basket#recordings">装奶盒并提篮</a></li>
-              <li><a href="?task=handover#recordings">交接笔入筒</a></li>
-              <li><a href="?task=drawer#recordings">开抽屉放番茄</a></li>
-              <li><a href="?task=mixer#recordings">操作搅拌器</a></li>
-              <li><a href="?task=assembly#recordings">离心管对接</a></li>
-              <li><a href="?task=pipette#recordings">操作移液器</a></li>
-              <li><a href="?task=loading#recordings">试管入架</a></li>
-            </ul>
-          </details>
         </section>
         <section id="data-coverage">
           <p class="study-type">赛后实验笔记</p>

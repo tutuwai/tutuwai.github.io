@@ -9,9 +9,10 @@
       content="Haiwei Chen, MSc student at the Institute of Computing Technology, Chinese Academy of Sciences. Embodied AI, robot learning, and embedded systems."
     />
     <link rel="canonical" href="https://tutuwai.github.io/" />
-    <link rel="stylesheet" href="./assets/css/academic-home.css?v=disclosures2" />
+    <link rel="stylesheet" href="./assets/css/academic-home.css?v=runs4" />
     <script defer src="./assets/legacy-home-links.js"></script>
-    <script defer src="./assets/home.js?v=disclosures2"></script>
+    <script defer src="./assets/robot-media.js?v=runs4"></script>
+    <script defer src="./assets/home.js?v=runs4"></script>
   </head>
   <body>
     <main id="main">
@@ -91,6 +92,7 @@
           <button type="button" id="motion" hidden>Pause videos</button>
         </div>
         <article id="robosyn">
+          <span id="all-tasks" hidden></span>
           <div class="row">
             <h3><a href="./research/robosyn/">RoboSynChallenge</a></h3>
             <time>Aug – Nov 2026</time>
@@ -100,57 +102,30 @@
             teams in the preliminaries</small
           >
           <p>
-            I built the system that ran π<sub>0.5</sub> on two PiPER arms across ten tasks. I led three of
-            them in the finals.
+            We turned real-world failures into new training examples for π<sub>0.5</sub>. I built the deployment
+            system for two PiPER arms and led three of the ten tasks in the finals.
           </p>
           <div class="frames">
             <figure>
-              <a
-                href="./research/robosyn/?task=table#recordings"
-                class="view"
-                aria-label="Table setting task recordings"
-                ><video
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  poster="./assets/project/previews/table.jpg"
-                  src="./assets/project/previews/table.mp4"
-                ></video
-              ></a>
-              <figcaption>Table setting <b>20/20</b></figcaption>
+              <a href="./research/robosyn/?task=table#recordings" class="view" aria-label="View table setting">
+                <img src="./assets/project/robosyn/table.jpg" width="400" height="200" alt=""
+                  data-motion="./assets/project/robosyn/table.webp" data-fallback="./assets/project/robosyn/table.gif" />
+              </a>
+              <figcaption>Table setting <b title="Finals score">20/20</b></figcaption>
             </figure>
             <figure>
-              <a
-                href="./research/robosyn/?task=basket#recordings"
-                class="view"
-                aria-label="Basket handling task recordings"
-                ><video
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  poster="./assets/project/basket-still.jpg"
-                  src="./assets/project/basket-loop.mp4"
-                ></video
-              ></a>
-              <figcaption>Basket handling <b>20/20</b></figcaption>
+              <a href="./research/robosyn/?task=basket#recordings" class="view" aria-label="View basket handling">
+                <img src="./assets/project/robosyn/basket.jpg" width="400" height="200" alt=""
+                  data-motion="./assets/project/robosyn/basket.webp" data-fallback="./assets/project/robosyn/basket.gif" />
+              </a>
+              <figcaption>Basket handling <b title="Finals score">20/20</b></figcaption>
             </figure>
             <figure>
-              <a
-                href="./research/robosyn/?task=pour#recordings"
-                class="view"
-                aria-label="Water pouring task recordings"
-                ><video
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  poster="./assets/project/pour-still.jpg"
-                  src="./assets/project/pour-loop.mp4"
-                ></video
-              ></a>
-              <figcaption>Water pouring <b>15/20</b></figcaption>
+              <a href="./research/robosyn/?task=pour#recordings" class="view" aria-label="View water pouring">
+                <img src="./assets/project/robosyn/pour.jpg" width="400" height="200" alt=""
+                  data-motion="./assets/project/robosyn/pour.webp" data-fallback="./assets/project/robosyn/pour.gif" />
+              </a>
+              <figcaption>Water pouring <b title="Finals score">15/20</b></figcaption>
             </figure>
           </div>
           <div class="links icon-links">
@@ -158,6 +133,10 @@
               ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
                 <path d="M2 5h8l2 3h10v12H2z" /></svg
               ><span>Project</span></a
+            ><a href="./research/robosyn/#flywheel"
+              ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                <path d="M3 10a9 9 0 0 1 15-4l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 4l-3-3m0 6v-6h6" /></svg
+              ><span>Data flywheel</span></a
             ><a href="./research/robosyn/#demo"
               ><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
                 <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M10 8l6 4-6 4z" /></svg
@@ -167,7 +146,7 @@
                 <path d="M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5" /></svg
               ><span>Report summary</span></a
             >
-            <span class="rate">Clips at 2.5× speed</span>
+            <span class="rate">4× playback</span>
           </div>
           <details id="task-list">
             <summary>
@@ -176,72 +155,68 @@
             </summary>
             <div class="frames more-tasks" id="more-tasks">
               <figure>
-                <a href="./research/robosyn/?task=bell#recordings" class="view" aria-label="Bell ringing task recordings">
-                  <video muted loop playsinline preload="none"
-                    poster="./assets/project/previews/bell.jpg"
-                    src="./assets/project/previews/bell.mp4"></video>
+                <a href="./research/robosyn/?task=bell#recordings" class="view" aria-label="View bell ringing">
+                  <img loading="lazy" src="./assets/project/robosyn/bell.jpg" width="400" height="200" alt=""
+                    data-motion="./assets/project/robosyn/bell.webp" data-fallback="./assets/project/robosyn/bell.gif" />
                 </a>
                 <figcaption>Bell ringing</figcaption>
               </figure>
               <figure>
-                <a href="./research/robosyn/?task=handover#recordings" class="view" aria-label="Pen handover task recordings">
-                  <video muted loop playsinline preload="none"
-                    poster="./assets/project/previews/handover.jpg"
-                    src="./assets/project/previews/handover.mp4"></video>
+                <a href="./research/robosyn/?task=handover#recordings" class="view" aria-label="View pen handover">
+                  <img loading="lazy" src="./assets/project/robosyn/handover.jpg" width="400" height="200" alt=""
+                    data-motion="./assets/project/robosyn/handover.webp" data-fallback="./assets/project/robosyn/handover.gif" />
                 </a>
                 <figcaption>Pen handover</figcaption>
               </figure>
               <figure>
-                <a href="./research/robosyn/?task=drawer#recordings" class="view" aria-label="Drawer placement task recordings">
-                  <video muted loop playsinline preload="none"
-                    poster="./assets/project/previews/drawer.jpg"
-                    src="./assets/project/previews/drawer.mp4"></video>
+                <a href="./research/robosyn/?task=drawer#recordings" class="view" aria-label="View drawer placement">
+                  <img loading="lazy" src="./assets/project/robosyn/drawer.jpg" width="400" height="200" alt=""
+                    data-motion="./assets/project/robosyn/drawer.webp" data-fallback="./assets/project/robosyn/drawer.gif" />
                 </a>
                 <figcaption>Drawer placement</figcaption>
               </figure>
               <figure>
-                <a href="./research/robosyn/?task=mixer#recordings" class="view" aria-label="Mixer operation task recordings">
-                  <video muted loop playsinline preload="none"
-                    poster="./assets/project/previews/mixer.jpg"
-                    src="./assets/project/previews/mixer.mp4"></video>
+                <a href="./research/robosyn/?task=mixer#recordings" class="view" aria-label="View mixer operation">
+                  <img loading="lazy" src="./assets/project/robosyn/mixer.jpg" width="400" height="200" alt=""
+                    data-motion="./assets/project/robosyn/mixer.webp" data-fallback="./assets/project/robosyn/mixer.gif" />
                 </a>
                 <figcaption>Mixer operation</figcaption>
               </figure>
               <figure>
-                <a href="./research/robosyn/?task=pipette#recordings" class="view" aria-label="Pipetting task recordings">
-                  <video muted loop playsinline preload="none"
-                    poster="./assets/project/previews/pipette.jpg"
-                    src="./assets/project/previews/pipette.mp4"></video>
+                <a href="./research/robosyn/?task=assembly#recordings" class="view" aria-label="View tube assembly">
+                  <img loading="lazy" src="./assets/project/robosyn/assembly.jpg" width="400" height="200" alt=""
+                    data-motion="./assets/project/robosyn/assembly.webp" data-fallback="./assets/project/robosyn/assembly.gif" />
+                </a>
+                <figcaption>Tube assembly</figcaption>
+              </figure>
+              <figure>
+                <a href="./research/robosyn/?task=pipette#recordings" class="view" aria-label="View pipetting">
+                  <img loading="lazy" src="./assets/project/robosyn/pipette.jpg" width="400" height="200" alt=""
+                    data-motion="./assets/project/robosyn/pipette.webp" data-fallback="./assets/project/robosyn/pipette.gif" />
                 </a>
                 <figcaption>Pipetting</figcaption>
               </figure>
               <figure>
-                <a href="./research/robosyn/?task=loading#recordings" class="view" aria-label="Tube loading task recordings">
-                  <video muted loop playsinline preload="none"
-                    poster="./assets/project/previews/loading.jpg"
-                    src="./assets/project/previews/loading.mp4"></video>
+                <a href="./research/robosyn/?task=loading#recordings" class="view" aria-label="View tube loading">
+                  <img loading="lazy" src="./assets/project/robosyn/loading.jpg" width="400" height="200" alt=""
+                    data-motion="./assets/project/robosyn/loading.webp" data-fallback="./assets/project/robosyn/loading.gif" />
                 </a>
                 <figcaption>Tube loading</figcaption>
               </figure>
-              <figure>
-                <a href="./research/robosyn/?task=assembly#recordings" class="view" aria-label="Tube assembly task recordings">
-                  <video muted loop playsinline preload="none"
-                    poster="./assets/project/previews/assembly.jpg"
-                    src="./assets/project/previews/assembly.mp4"></video>
-                </a>
-                <figcaption>Tube assembly <span class="attempt">Failed run</span></figcaption>
-              </figure>
             </div>
           </details>
-          <dialog id="clip-viewer" aria-labelledby="clip-name">
+          <dialog id="clip-viewer" aria-labelledby="clip-name" aria-describedby="clip-meta">
             <div class="row">
               <h3 id="clip-name"></h3>
+              <span id="clip-meta"></span>
               <button type="button" aria-label="Close video" autofocus>×</button>
             </div>
-            <video controls muted playsinline></video>
+            <video controls loop muted playsinline width="960" height="480"></video>
+            <img class="gif-fallback" hidden alt="Task playback" width="480" height="240" />
             <div class="links">
-              <a id="recording-link">View task recordings ↗</a>
-              <span class="rate">2.5× speed</span>
+              <a id="recording-link">Frame by frame ↗</a>
+              <button id="alternate-run" type="button" hidden>Angled layout</button>
+              <a id="save-gif" download>Download GIF ↓</a>
             </div>
           </dialog>
         </article>
